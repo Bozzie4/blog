@@ -1,0 +1,8 @@
+https://www.gwbasics.be/blog.nsf/dx/fedora-and-notes-client.htm
+https://www.gwbasics.be/blog.nsf/dx/isam-do-not-use-lacp-bonding-on-the-management-interface.htm
+https://www.gwbasics.be/blog.nsf/dx/isam-spnego-configuration.htm
+https://www.gwbasics.be/blog.nsf/dx/virtual-host-junctions-and-federation-on-isam.htm
+https://www.gwbasics.be/blog.nsf/dx/the-only-correct-way-to-setup-the-isam-rte-with-basic-users-for-the-userlookuphelper.htm
+https://www.gwbasics.be/blog.nsf/dx/27042019215050GASRAB.htm
+https://www.gwbasics.be/blog.nsf/dx/isam-with-virtualbox-and-vagrant-for-development.htm
+https://www.gwbasics.be/blog.nsf/dx/curriculum-vitae.htm

@@ -2,12 +2,9 @@
 layout: post
 title:  "content-security-policy with nonce in ISAM/ISVA for junction cookie"
 date:   2021-03-16 15:16:18 +0100
-categories: isva
+categories: isva isam
 author: Tom Bosmans
 ---
-Nonce
-=====
-
 I was trying to implement CSP in ISAM, specifically to add nonce protection for my client-side javascript code.
 
 This is specifically for Infomap authentication policies.  
@@ -15,9 +12,13 @@ This is specifically for Infomap authentication policies.
 
 The mechanism is as follows :
 
-\- add a header that includes a nonce (a random value that is different for every page)
+- add a header that includes a nonce (a random value that is different for every page)
+- add the (hash) nonce to the script tags
 
-\- add the nonce to the script tags
+<!--more-->
+
+Nonce
+=====
 
 I implemented this by generating a random value in the mapping rule for the infomap.
 I choose a 13 characters random string for no particular reason. Ideally, you'd make sure the nonce is unique and you would also verify it's unique (server-side).  
