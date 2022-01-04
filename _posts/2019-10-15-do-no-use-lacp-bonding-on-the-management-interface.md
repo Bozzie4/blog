@@ -11,10 +11,12 @@ This is a good idea for the "data" interfaces, IF
 - you are using the hardware appliance  
 - have only a single network you connect to (single subnet)  
 - you have a need for higher total throughput  
-- your network switch supports LACP ( 802.3ad )  
+- your network switch supports LACP ( 802.3ad )
+
   
 It is also possible to setup Dynamic Link Aggregation (lacp) for the management interfaces - although you can use the interfaces on the hardware appliance for whatever you want them to do, the first 2 are marked on the box as "management".
-<!-- more -->
+<!--more-->
+
 It sounded like a good idea to do this - create a bond between the first 2 interfaces (albeit a bit overkill, because there is no need for the higher throughput on the management interfaces).  
 
 But it turns out, it can be a bad idea in recovery situations (depending on how close you are with your network team ).
