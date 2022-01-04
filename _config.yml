@@ -19,11 +19,11 @@
 # in the templates via {{ site.myvariable }}.
 
 title: "tom's ibm security notes"
-email: blogmaster@gwbasics.be
+email: blogmastert@gwbasics.be
 description: >-
   Tips & tricks for installing and running IBM products from real-life experiences
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://www.gwbasics.be" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://blogs.gwbasics.be" # the base hostname & protocol for your site, e.g. http://example.com
 github_username:  bozzie4
 linkedin_username: tombosmans
 list_title: Blog posts
