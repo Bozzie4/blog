@@ -25,9 +25,13 @@ description: >- # this means to ignore newlines until "baseurl:"
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://www.gwbasics.be" # the base hostname & protocol for your site, e.g. http://example.com
 github_username:  bozzie4
+linkedin_username: tommekebosmans
 
 # Build settings
 theme: minima
+#theme: jekyll-theme-consulting #is not nice
+#theme: beautiful-jekyll-theme  #does not work
+#theme: minimal-mistakes-jekyll # blah
 plugins:
   - jekyll-feed
 
