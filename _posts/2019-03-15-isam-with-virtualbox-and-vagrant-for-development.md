@@ -3,7 +3,7 @@ layout: post
 title:  "How to run ISAM on Virtual Box (and how to run it using Vagrant)"
 date:   2019-03-15 13:36:28 +0100
 categories: isva
-tags: isam virtualbox vagrant howto ansible
+tags: isam virtualbox vagrant how-to ansible
 author: Tom Bosmans
 ---
 The goal of this post is to get IBM Security Access Manager running on Virtual Box ( [https://www.virtualbox.org/](https://www.virtualbox.org/) ), on my local machine.

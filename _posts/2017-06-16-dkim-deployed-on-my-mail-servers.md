@@ -11,9 +11,10 @@ Google was OK with my mails, although not ecstatic, but Yahoo and especially Mic
   
 I googled around, found a lot of crap information, but resolved the issue and improved my mail setup in the end.
 Turned out that I should be using TLS (for secure smtp) and DKIM (DomainKeys Identified Mail - [http://dkim.org/](http://dkim.org/) )  
-  
-The bad stuff
-==
+
+<!--more-->
+## The bad stuff
+
 *  There's a lot of links advising you to use Return Path (ao. here : [https://blog.returnpath.com/google-is-failing-your-perfectly-good-dkim-key-and-why-thats-a-good-thing/](https://blog.returnpath.com/google-is-failing-your-perfectly-good-dkim-key-and-why-thats-a-good-thing/)).
    Don't invest time here. It seems a service for spammers, I would say (they call it "email marketing").  You need to register and likely never get a response anyway.
 *  Domino does not support DKIM natively, and likely never will ([http://www-01.ibm.com/support/docview.wss?uid=swg21515751](http://www-01.ibm.com/support/docview.wss?uid=swg21515751))  
@@ -23,8 +24,8 @@ The bad stuff
 *  Postfix works with Letsencrypt certificates, but again , the information on the internet is sometimes incorrect or incomplete at best.  
 *  DKIM relies on DNS configuration, and that can be tricky (depending on your DNS provider or your DNS server)  
   
-The good information
-==
+## The good information
+
 *  Postfix support DKIM through the opendkim milter add-on ([http://www.opendkim.org/](http://www.opendkim.org/))  
 *  testing DKIM can be done using a tool like this : [http://www.appmaildev.com/en/dkim](http://www.appmaildev.com/en/dkim).  
    Very handy, fast, easy, no registration.  
@@ -32,8 +33,7 @@ The good information
 *  Letsencrypt and Postfix work together nicely once the setup is done correctly.  
   
  
-Let's get to work
-==
+## Let's get to work
  
 So what I had to do, in a nutshell :  
   
@@ -58,9 +58,8 @@ So what I had to do, in a nutshell :
 *   Test the mails you send out (use [http://www.appmaildev.com/en/dkim](http://www.appmaildev.com/en/dkim)).  Or use gmail to check.  
  
 
-Use Gmail to check your settings
-==
-  
+## Use Gmail to check your settings
+ 
 Gmail actually has the possibly by default to verify various settings.  
 Next to the "to me", click the dropdown button.  
 In the case that you have set up DKIM correctly, it will show a "signed-by" line. You can see TLS information here as well .  
@@ -77,8 +76,7 @@ This can contain a lot more options, btw. if you use DMARC as well, it will show
 For my domain, you see the SPF option.  
  
 
-Microsoft's domains
-==
+## Microsoft's domains
 
 Once you're certain DNS is setup correctly and you're no open relay, you can easily contact Microsoft directly to unblock your mail server(s) here :  
 This immediately works for hotmail.com, outlook.com and the other domains.  
