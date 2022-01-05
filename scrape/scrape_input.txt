@@ -14,3 +14,14 @@ https://www.gwbasics.be/blog.nsf/dx/27042019215050GASRAB.htm
 https://www.gwbasics.be/blog.nsf/dx/isam-with-virtualbox-and-vagrant-for-development.htm
 https://www.gwbasics.be/blog.nsf/dx/curriculum-vitae.htm
 ---
+https://www.gwbasics.be/blog.nsf/dx/using-atom-as-text-editor.htm
+https://www.gwbasics.be/blog.nsf/dx/logout-everywhere-for-oidcoauth2-on-isam.htm
+https://www.gwbasics.be/blog.nsf/dx/oauth-and-openid-connect-provider-configuration-for-reverse-proxy-instances-reuse-acl-option.htm
+https://www.gwbasics.be/blog.nsf/dx/add-a-header-x-lconn-userid-to-all-requests-in-connections.htm
+https://www.gwbasics.be/blog.nsf/dx/ibm-cloud-private-installation-filebeat-problem-centos7.htm
+https://www.gwbasics.be/blog.nsf/dx/synology-tftp-server-for-pxe-boot.htm
+https://www.gwbasics.be/blog.nsf/dx/letsencrypt-certificates-for-my-own-test-servers.htm
+https://www.gwbasics.be/blog.nsf/dx/websphere-liberty-docker-on-synology-nas.htm
+https://www.gwbasics.be/blog.nsf/dx/how-to-convert-notes-names-to-email-addresses-in-the-notes-client..htm
+https://www.gwbasics.be/blog.nsf/dx/vmware-workstation-command-line.htm
+https://www.gwbasics.be/blog.nsf/dx/ibm-connections-communities-replay-events.htm
