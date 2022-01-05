@@ -94,9 +94,9 @@ jekyll-archives:
     - categories
   layout: 'page'
   layouts:
-    year: year
-    month: month
-    tag: tag_and_category
+    year: tag_year
+    month: tag_month
+    tag: tag_category
   permalinks:
     year: '/:year/'
     month: '/:year/:month/'

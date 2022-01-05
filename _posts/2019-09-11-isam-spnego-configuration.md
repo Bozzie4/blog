@@ -36,7 +36,7 @@ Then , you can add these 2 parameters to the Defaults section in Kerberos config
     ignore\_acceptor\_hostname = true  
     rdns = false  
 
-![Image:ISAM SPNEGO configuration](../assets/img/kerberos.jpeg)  
+![Image:ISAM SPNEGO configuration](/assets/img/kerberos.jpeg)  
   
 ### References:
 [https://web.mit.edu/kerberos/krb5-1.12/doc/admin/conf\_files/krb5\_conf.html](https://web.mit.edu/kerberos/krb5-1.12/doc/admin/conf_files/krb5_conf.html)  
