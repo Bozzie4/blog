@@ -3,7 +3,7 @@ layout: post
 title:  "How to convert Notes names to email addresses in the Notes client"
 date:   2018-06-12 10:55:51 +0100
 categories: notes
-tags: notes formula domino
+tags: notes formula domino how-to
 author: Tom Bosmans
 ---
 

@@ -11,6 +11,8 @@ This will allow me to test the Ansible playbooks I'm preparing locally before co
 As a small addition, I have Vagrant , to quickly set up a new clean instance.
 Vagrant does not really bring a whole lot of value in this case, because ISAM is a locked down appliance and Vagrant can't really do a lot.
 
+<!--more-->
+
 Download the ISAM 9.0.6 ISO file
 ==
   
