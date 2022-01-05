@@ -79,8 +79,11 @@ defaults:
     values:
       image: true
 
+header_pages:
+  - about.md
+
 # Tags https://www.stefan.lu/blog/tag-cloud-in-jekyll-no-plugins/ -> incomplete
-tag_dir: tag
+#tag_dir: tag
 
 # Tag solution: https://markusbenning.de/blog/2018/07/22/building-a-tag-cloud-for-jekyll.html
 jekyll-archives:
