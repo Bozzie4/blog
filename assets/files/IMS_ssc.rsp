@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--The "acceptLicense" attribute has been deprecated. Use "-acceptLicense" command line option to accept license agreements.-->
+<agent-input temporary='true' clean='true'  acceptLicense='true'>
+
+<server>
+<!-- When the repository location is specified as a relative path, the path is interpreted relative to the location of this response file -->
+<repository location='/mnt/hgfs/hostroot/local/Downloads/IBM/Sametime/90_fixes/SametimeMeetingServer/STMeetings'/>
+</server>
+<profile installLocation='/opt/IBM/SametimeServer' id='IBM&#xAE; Sametime&#xAE; Server Platform'>
+<data key='user.installlocation' value='/opt/IBM/SametimeServer'/>
+<data key='user.com.ibm.lotus.sametime.meetingserver.existingWAS' value='TRUE'/>
+<data key='user.was.installlocation' value='/opt/IBM/WAS/AppServer'/>
+<data key='cic.selector.nl' value='en'/>
+<data key='user.com.ibm.lotus.sametime.meetingserver.SSChostname' value='stssc.tb.issc.ibm.com'/>
+<data key='user.com.ibm.lotus.sametime.meetingserver.SSCportnumber' value='9080'/>
+<data key='user.com.ibm.lotus.sametime.meetingserver.SSCusername' value='dmgrwasadmin'/>
+<data key='user.com.ibm.lotus.sametime.meetingserver.SSCpassword' value='rbN1IaMAWYYtQxLf6KdNyA=='/>
+<data key='user.com.ibm.lotus.sametime.meetingserver.SSC_SSLEnabled' value='false'/>
+<data key='user.com.ibm.lotus.sametime.meetingserver.SSCdepname' value='STMeeting1'/>
+<data key='user.com.ibm.lotus.sametime.meetingserver.job' value='INSTALL'/>
+<data key='user.nonWin.temp' value='/opt/IBM/WAS/STtemp'/>
+</profile>
+
+<install modify='false'>
+<offering profile='IBM&#xAE; Sametime&#xAE; Server Platform' features='CEMain,nossc,meeting,ssc' id='com.ibm.lotus.sametime.meetingserver'/>
+</install>
+<preference value='/home/was/IBM/IMShared' name='com.ibm.cic.common.core.preferences.eclipseCache'/>
+<preference value='false' name='offering.service.repositories.areUsed'/>
+
+</agent-input>

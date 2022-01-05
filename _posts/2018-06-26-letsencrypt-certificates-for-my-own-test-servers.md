@@ -19,7 +19,9 @@ The mechanism that is used, is similar to other verification mechanisms like DKI
   
 My usecase here is a test environment running ISAM - IBM Security Access Manager <https://www.ibm.com/us-en/marketplace/access-management>.
 Not having to trust the signer each time I access a page with a self-signed certificate , is a huge plus when demoing a solution :-)  
-  
+
+<!--more-->
+
 ###1. Prerequisites
 
 *   You need a recent version of certbot (that has the support for dns challenge, and the support for ACMEv2) , I'm using **certbot 0.24.0**

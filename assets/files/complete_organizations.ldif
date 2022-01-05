@@ -1,0 +1,364 @@
+version: 1
+
+dn: ou=Organization,DC=DEMOS,DC=IBM,DC=COM
+objectclass: top
+objectclass: organizationalUnit
+ou: Organization
+
+dn: cn=Office of the CEO,ou=Organization,dc=DEMOS,dc=IBM,dc=COM
+objectClass: organizationalUnit
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: top
+objectClass: person
+cn: Office of the CEO
+ou: 10
+sn: Office of the CEO - 10
+departmentNumber: 10
+description: Office of the CEO
+mail: organization.10.ceo@demos.connectionsww.ibm.com
+physicalDeliveryOfficeName: Central location
+searchGuide: http://connectionsww.demos.ibm.com/profiles/html/profileView.do
+ ?key=24d0e2a1-9716-4dc7-bbb1-d005b64c90c1&lang=en
+telexNumber: organization
+
+dn: cn=Corporate Communications - 2C1,ou=Organization,dc=DEMOS,dc=IBM,dc=COM
+objectClass: person
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: organizationalUnit
+cn: Corporate Communications - 2C1
+ou: 2C1
+sn: Corporate Communications
+departmentNumber: 2C1
+description: Corporate Communications
+mail: organization.2C1.comm@demos.connectionsww.ibm.com
+manager: cn=Office of the CEO,ou=Organization,DC=DEMOS,DC=IBM,DC=COM
+physicalDeliveryOfficeName: Corporate comminications!
+searchGuide: http://connectionsww.demos.ibm.com/profiles/html/profileView.do
+ ?email=organization.2C1@demos.connectionsww.ibm.com&lang=en
+secretary: cn=Vivian Hanley,DC=DEMOS,DC=IBM,DC=COM
+telephoneNumber: 12345
+telexNumber: organization
+
+dn: cn=Corporate communications - 2C2,ou=Organization,dc=DEMOS,dc=IBM,dc=COM
+objectClass: person
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: organizationalUnit
+cn: Corporate communications - 2C2
+ou: 2C2
+sn: Corporate Communications
+departmentNumber: 2C2
+description: Corporate Communications
+mail: organization.2C2@demos.connectionsww.ibm.com
+manager: cn=Corporate Communications - 2C1,ou=Organization,DC=DEMOS,DC=IBM,D
+ C=COM
+physicalDeliveryOfficeName: Office at the 3rd floor
+secretary: cn=Vivian Hanley,DC=DEMOS,DC=IBM,DC=COM
+telexNumber: organization
+
+dn: cn=Corporate Communications - 2C3,ou=Organization,dc=DEMOS,dc=IBM,dc=COM
+objectClass: person
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: organizationalUnit
+cn: Corporate Communications - 2C3
+ou: 2C3
+sn: Corporate Communications
+departmentNumber: 2C3
+description: Corporate Communications
+mail: organization.2C3@demos.connectionsww.ibm.com
+manager: cn=Corporate Communications - 2C2,ou=Organization,DC=DEMOS,DC=IBM,D
+ C=COM
+physicalDeliveryOfficeName: See Office of the CEO
+secretary: cn=Vivian Hanley,DC=DEMOS,DC=IBM,DC=COM
+telexNumber: organization
+
+dn: cn=Information Technology - 2C4,ou=Organization,dc=DEMOS,dc=IBM,dc=COM
+objectClass: person
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: organizationalUnit
+cn: Information Technology - 2C4
+ou: 2C4
+sn: Information Technology
+departmentNumber: 2C4
+description: Information Technology
+mail: organization.2C4@demos.connectionsww.ibm.com
+manager: cn=Office of the CEO,ou=Organization,DC=DEMOS,DC=IBM,DC=COM
+physicalDeliveryOfficeName: Basement of the main office
+secretary: cn=Betty Heinz,DC=DEMOS,DC=IBM,DC=COM
+telexNumber: organization
+
+dn: cn=Human Resources - 2H1,ou=Organization,dc=DEMOS,dc=IBM,dc=COM
+objectClass: person
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: organizationalUnit
+cn: Human Resources - 2H1
+ou: 2H1
+sn: Human Resources
+departmentNumber: 2H1
+description: Human Resources
+mail: organization.2H1@demos.connectionsww.ibm.com
+manager: cn=Office of the CEO,ou=Organization,DC=DEMOS,DC=IBM,DC=COM
+secretary: cn=Vaughn Clare,DC=DEMOS,DC=IBM,DC=COM
+telexNumber: organization
+
+dn: cn=Human Resources - 2H2,ou=Organization,dc=DEMOS,dc=IBM,dc=COM
+objectClass: person
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: organizationalUnit
+cn: Human Resources - 2H2
+ou: 2H2
+sn: Human Resources
+departmentNumber: 2H2
+description: Human Resources
+mail: organization.2H2@demos.connectionsww.ibm.com
+manager: cn=Human Resources - 2H1,ou=Organization,DC=DEMOS,DC=IBM,DC=COM
+telexNumber: organization
+
+dn: cn=Human Resources - 2H3,ou=Organization,dc=DEMOS,dc=IBM,dc=COM
+objectClass: person
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: organizationalUnit
+cn: Human Resources - 2H3
+ou: 2H3
+sn: Employee Programs
+departmentNumber: 2H3
+description: Employee Programs
+mail: organization.2H3@demos.connectionsww.ibm.com
+manager: cn=Human Resources - 2H1,ou=Organization,DC=DEMOS,DC=IBM,DC=COM
+telexNumber: organization
+
+dn: cn=Office of the General Counsel - 2L1,ou=Organization,dc=DEMOS,dc=IBM,d
+ c=COM
+objectClass: person
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: organizationalUnit
+cn: Office of the General Counsel - 2L1
+ou: 2L1
+sn: Office of the General Counsel
+departmentNumber: 2L1
+description: Office of the General Counsel
+mail: organization.2L1@demos.connectionsww.ibm.com
+manager: cn=Office of the CEO,ou=Organization,DC=DEMOS,DC=IBM,DC=COM
+telexNumber: organization
+
+dn: cn=World Trade - 2L2,ou=Organization,dc=DEMOS,dc=IBM,dc=COM
+objectClass: person
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: organizationalUnit
+cn: World Trade - 2L2
+ou: 2L2
+sn: World Trade
+departmentNumber: 2L2
+description: World Trade
+mail: organization.2L2@demos.connectionsww.ibm.com
+manager: cn=Office of the General Counsel - 2L1,ou=Organization,DC=DEMOS,DC=
+ IBM,DC=COM
+physicalDeliveryOfficeName: The World Trade Center
+telexNumber: organization
+
+dn: cn=Marketing and Merchandising Worldwide - 2M1,ou=Organization,dc=DEMOS,
+ dc=IBM,dc=COM
+objectClass: person
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: organizationalUnit
+cn: Marketing and Merchandising Worldwide - 2M1
+ou: 2M1
+sn: Marketing and Merchandising Worldwide
+departmentNumber: 2M1
+description: Marketing and Merchandising Worldwide
+mail: organization.2M1@demos.connectionsww.ibm.com
+manager: cn=Office of the CEO,ou=Organization,DC=DEMOS,DC=IBM,DC=COM
+telexNumber: organization
+
+dn: cn=Marketing and Merchandising Worldwide - 2M2,ou=Organization,dc=DEMOS,
+ dc=IBM,dc=COM
+objectClass: person
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: organizationalUnit
+cn: Marketing and Merchandising Worldwide - 2M2
+ou: 2M2
+sn: Marketing and Merchandising Worldwide
+departmentNumber: 2M2
+description: Marketing and Merchandising Worldwide
+mail: organization.2M2@demos.connectionsww.ibm.com
+manager: cn=Marketing and Merchandising Worldwide - 2M1,ou=Organization,DC=D
+ EMOS,DC=IBM,DC=COM
+telexNumber: organization
+
+dn: cn=Marketing - 2M3,ou=Organization,dc=DEMOS,dc=IBM,dc=COM
+objectClass: person
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: organizationalUnit
+cn: Marketing - 2M3
+ou: 2M3
+sn: Marketing
+departmentNumber: 2M3
+description: Marketing
+mail: organization.2M3@demos.connectionsww.ibm.com
+manager: cn=Marketing and Merchandising Worldwide - 2M1,ou=Organization,DC=D
+ EMOS,DC=IBM,DC=COM
+physicalDeliveryOfficeName: Top Floor of the main building
+telexNumber: organization
+
+dn: cn=Marketing - 2M4,ou=Organization,dc=DEMOS,dc=IBM,dc=COM
+objectClass: person
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: organizationalUnit
+cn: Marketing - 2M4
+ou: 2M4
+sn: Marketing
+departmentNumber: 2M4
+description: Marketing
+mail: organization.2M4@demos.connectionsww.ibm.com
+manager: cn=Marketing and Merchandising Worldwide - 2M1,ou=Organization,DC=D
+ EMOS,DC=IBM,DC=COM
+telexNumber:: b3JnYW5pemF0aW9uIA==
+
+dn: cn=Marketing - 2M5,ou=Organization,dc=DEMOS,dc=IBM,dc=COM
+objectClass: person
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: organizationalUnit
+cn: Marketing - 2M5
+ou: 2M5
+sn: Marketing
+departmentNumber: 2M5
+description: Marketing
+mail: organization.2M5@demos.connectionsww.ibm.com
+manager: cn=Marketing and Merchandising Worldwide - 2M1,ou=Organization,DC=D
+ EMOS,DC=IBM,DC=COM
+telexNumber: organization
+
+dn: cn=Marketing - 2M3A,ou=Organization,dc=DEMOS,dc=IBM,dc=COM
+objectClass: person
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: organizationalUnit
+cn: Marketing - 2M3A
+ou: 2M3A
+sn: Marketing
+departmentNumber: 2M3A
+description: Marketing
+mail: organization.2M3A@demos.connectionsww.ibm.com
+manager: cn=Marketing - 2M3,ou=Organization,DC=DEMOS,DC=IBM,DC=COM
+telexNumber: organization
+
+dn: cn=Operations Americas - 2O1,ou=Organization,dc=DEMOS,dc=IBM,dc=COM
+objectClass: person
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: organizationalUnit
+cn: Operations Americas - 2O1
+ou: 2O1
+sn: Operations Americas
+departmentNumber: 2O1
+description: Operations Americas
+mail: organization.2O1@demos.connectionsww.ibm.com
+manager: cn=Office of the CEO,ou=Organization,DC=DEMOS,DC=IBM,DC=COM
+telexNumber: organization
+
+dn: cn=Operations Americas - 2O2,ou=Organization,dc=DEMOS,dc=IBM,dc=COM
+objectClass: person
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: organizationalUnit
+cn: Operations Americas - 2O2
+ou: 2O2
+sn: Operations Americas
+departmentNumber: 2O2
+description: Operations Americas
+mail: organization.2O2@demos.connectionsww.ibm.com
+manager: cn=Office of the CEO,ou=Organization,DC=DEMOS,DC=IBM,DC=COM
+telexNumber: organization
+
+dn: cn=Store Operations Northeast - 2O3,ou=Organization,dc=DEMOS,dc=IBM,dc=C
+ OM
+objectClass: person
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: organizationalUnit
+cn: Store Operations Northeast - 2O3
+ou: 2O3
+sn: Store Operations Northeast
+departmentNumber: 2O3
+description: Store Operations Northeast
+mail: organization.2O3@demos.connectionsww.ibm.com
+manager: cn=Operations Americas - 2O1,ou=Organization,DC=DEMOS,DC=IBM,DC=COM
+telexNumber: organization
+
+dn: cn=Store Operations Northeast - 2O4,ou=Organization,dc=DEMOS,dc=IBM,dc=C
+ OM
+objectClass: person
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: organizationalUnit
+cn: Store Operations Northeast - 2O4
+ou: 2O4
+sn: Store Operations Northeast
+departmentNumber: 2O4
+description: Store Operations Northeast
+mail: organization.2O4@demos.connectionsww.ibm.com
+manager: cn=Operations Americas - 2O2,ou=Organization,DC=DEMOS,DC=IBM,DC=COM
+telexNumber: organization
+
+dn: cn=Sales Americas - 2S1,ou=Organization,dc=DEMOS,dc=IBM,dc=COM
+objectClass: person
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: organizationalUnit
+cn: Sales Americas - 2S1
+ou: 2S1
+sn: Sales Americas
+description: Sales Americas
+mail: organization.2S1@demos.connectionsww.ibm.com
+manager: cn=Office of the CEO,ou=Organization,DC=DEMOS,DC=IBM,DC=COM
+telexNumber: organization
+
+dn: cn=Sales Americas - 2S2,ou=Organization,dc=DEMOS,dc=IBM,dc=COM
+objectClass: person
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: organizationalUnit
+cn: Sales Americas - 2S2
+ou: 2S2
+sn: Sales Americas
+departmentNumber: 2S2
+description: Sales Americas
+mail: organization.2S2@demos.connectionsww.ibm.com
+manager: cn=Sales Americas - 2S1,ou=Organization,DC=DEMOS,DC=IBM,DC=COM
+telexNumber: organization
+
