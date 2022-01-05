@@ -39,6 +39,7 @@ plugins:
   - jekyll-feed
   - jekyll-sitemap
   - jekyll-seo-tag
+  - jekyll-archives
 
 # Exclude from processing.
 # The following items will not be processed, by default.
@@ -59,11 +60,42 @@ plugins:
 #   - vendor/cache/
 #   - vendor/gems/
 #   - vendor/ruby/
+exclude:
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - scrape/
+
 defaults:
   - scope:
       path: "assets/img"
     values:
       image: true
 
-# Tags https://www.stefan.lu/blog/tag-cloud-in-jekyll-no-plugins/
+# Tags https://www.stefan.lu/blog/tag-cloud-in-jekyll-no-plugins/ -> incomplete
 tag_dir: tag
+
+# Tag solution: https://markusbenning.de/blog/2018/07/22/building-a-tag-cloud-for-jekyll.html
+jekyll-archives:
+  enabled:
+    - year
+    - month
+    - tags
+    - categories
+  layout: 'page'
+  layouts:
+    year: year
+    month: month
+    tag: tag_and_category
+  permalinks:
+    year: '/:year/'
+    month: '/:year/:month/'
+    tag: '/tag/:name/'
+    category: '/category/:name/'
