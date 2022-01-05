@@ -1,0 +1,217 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><base href="https://www.gwbasics.be/blog.nsf/dx/" />
+<link rel="alternate" type="application/rss+xml" href="https://www.gwbasics.be/blog.nsf/feed.rss" title="RSS - IBM Security & IBM Collaboration Solutions Notes" />
+<meta name="DC.title" content="IBM Security & IBM Collaboration Solutions Notes" />
+<meta name="author" content="Tom Bosmans" />
+<meta name="description" content="Check limits on open files for running processes" />
+<meta name="keywords" content="linux websphere jvm java " />
+<meta content="en-us" http-equiv="Content-Language"/>
+<title>IBM Security & IBM Collaboration Solutions Notes</title><link type="text/css" rel="stylesheet" href="../default.css" /><link type="text/css" rel="stylesheet" href="../css/global.css" /><script type="text/javascript" src="../dxjs.js"></script><script type="text/javascript" src="../dxcommentjs.js"></script></head>
+<link rel="stylesheet" type="text/css" href="//cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.0.3/cookieconsent.min.css" />
+<script src="//cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.0.3/cookieconsent.min.js"></script>
+<script>
+window.addEventListener("load", function(){
+window.cookieconsent.initialise({
+  "palette": {
+    "popup": {
+      "background": "#237afc"
+    },
+    "button": {
+      "background": "#fff",
+      "text": "#237afc"
+    }
+  },
+  "position": "bottom-left"
+})});
+</script>
+<body class="blog "><div id="frame"><div id="header"> <div id="headerInner"><h1 style="display: none;"></h1><ul class="userlist"><li class="divide" ><a href="../webadmin?open&amp;login" title="Edit">Admin</a></li></ul></div></div>
+<div id="main"><table cellspacing="0" cellpadding="0" width="100%"><tr><td colspan="3"><div id="titleBar"><h2>Tips & tricks for installing and running IBM products</h2><form class="search" title="Search" method="get" id="searchForm" action="javascript:doSearch('','','','');">
+<input  title="Search" alt="Search" value="Search" name="s" id="Query" onblur="if(this.value=='') this.value='Search';" onfocus="if(this.value=='Search') this.value='';" /><input type="image" sRc="../search.gif" title="Search" alt="Search"/>
+</form></div>
+</td></tr><tr><td valign="top" class="colLeft"><div id="colLeft"><div class='container'><div class='inlinePersonCard'><div class='toggler left'>&nbsp;</div><div class='levelOne' id='person.fn_levelOne'><a href="/blog.nsf/dx/curriculum-vitae.htm">
+<img   id='id_photo' class='left' sRc='/blog.nsf/images/photo.gif/$file/photo.gif' alt='alt' title='' height='51' width='51' /></a><h4 class='fn'><a href="/blog.nsf/dx/curriculum-vitae.htm">Tom Bosmans</a></h4></div></div><div class='inlinePersonCardBottom'>&nbsp;</div></div>
+<div class="tabSection"><div class="tabContainer"><ul class="tabs narrow"><li class="selected"><a href="#">Tags</a></li></ul></div><div class="tabcontent section"><div class="tagCloud"><ul><li class="tag1"><a title="Tag: 32bit" href="../archive?openview&amp;title=32bit&amp;type=cat&amp;cat=32bit">32bit</a></li>
+<li class="tag1"><a title="Tag: 9.0.5.0" href="../archive?openview&amp;title=9.0.5.0&amp;type=cat&amp;cat=9.0.5.0">9.0.5.0</a></li>
+<li class="tag1"><a title="Tag: 9.0.6" href="../archive?openview&amp;title=9.0.6&amp;type=cat&amp;cat=9.0.6">9.0.6</a></li>
+<li class="tag1"><a title="Tag: ansible" href="../archive?openview&amp;title=ansible&amp;type=cat&amp;cat=ansible">ansible</a></li>
+<li class="tag1"><a title="Tag: apache" href="../archive?openview&amp;title=apache&amp;type=cat&amp;cat=apache">apache</a></li>
+<li class="tag1"><a title="Tag: applet" href="../archive?openview&amp;title=applet&amp;type=cat&amp;cat=applet">applet</a></li>
+<li class="tag1"><a title="Tag: atom" href="../archive?openview&amp;title=atom&amp;type=cat&amp;cat=atom">atom</a></li>
+<li class="tag1"><a title="Tag: authorization" href="../archive?openview&amp;title=authorization&amp;type=cat&amp;cat=authorization">authorization</a></li>
+<li class="tag1"><a title="Tag: autostart" href="../archive?openview&amp;title=autostart&amp;type=cat&amp;cat=autostart">autostart</a></li>
+<li class="tag1"><a title="Tag: bash" href="../archive?openview&amp;title=bash&amp;type=cat&amp;cat=bash">bash</a></li>
+<li class="tag1"><a title="Tag: basic-authentication" href="../archive?openview&amp;title=basic-authentication&amp;type=cat&amp;cat=basic-authentication">basic-authentication</a></li>
+<li class="tag1"><a title="Tag: bat" href="../archive?openview&amp;title=bat&amp;type=cat&amp;cat=bat">bat</a></li>
+<li class="tag1"><a title="Tag: bonding" href="../archive?openview&amp;title=bonding&amp;type=cat&amp;cat=bonding">bonding</a></li>
+<li class="tag1"><a title="Tag: Brave" href="../archive?openview&amp;title=Brave&amp;type=cat&amp;cat=Brave">Brave</a></li>
+<li class="tag1"><a title="Tag: caching" href="../archive?openview&amp;title=caching&amp;type=cat&amp;cat=caching">caching</a></li>
+<li class="tag1"><a title="Tag: ccm" href="../archive?openview&amp;title=ccm&amp;type=cat&amp;cat=ccm">ccm</a></li>
+<li class="tag3"><a title="Tag: centos" href="../archive?openview&amp;title=centos&amp;type=cat&amp;cat=centos">centos</a></li>
+<li class="tag1"><a title="Tag: centos6" href="../archive?openview&amp;title=centos6&amp;type=cat&amp;cat=centos6">centos6</a></li>
+<li class="tag1"><a title="Tag: centos7" href="../archive?openview&amp;title=centos7&amp;type=cat&amp;cat=centos7">centos7</a></li>
+<li class="tag1"><a title="Tag: certbot" href="../archive?openview&amp;title=certbot&amp;type=cat&amp;cat=certbot">certbot</a></li>
+<li class="tag1"><a title="Tag: certbot-auto" href="../archive?openview&amp;title=certbot-auto&amp;type=cat&amp;cat=certbot-auto">certbot-auto</a></li>
+<li class="tag1"><a title="Tag: certificates" href="../archive?openview&amp;title=certificates&amp;type=cat&amp;cat=certificates">certificates</a></li>
+<li class="tag1"><a title="Tag: chartjs" href="../archive?openview&amp;title=chartjs&amp;type=cat&amp;cat=chartjs">chartjs</a></li>
+<li class="tag1"><a title="Tag: chat" href="../archive?openview&amp;title=chat&amp;type=cat&amp;cat=chat">chat</a></li>
+<li class="tag1"><a title="Tag: cicd" href="../archive?openview&amp;title=cicd&amp;type=cat&amp;cat=cicd">cicd</a></li>
+<li class="tag1"><a title="Tag: cognos" href="../archive?openview&amp;title=cognos&amp;type=cat&amp;cat=cognos">cognos</a></li>
+<li class="tag1"><a title="Tag: communities" href="../archive?openview&amp;title=communities&amp;type=cat&amp;cat=communities">communities</a></li>
+<li class="tag1"><a title="Tag: community" href="../archive?openview&amp;title=community&amp;type=cat&amp;cat=community">community</a></li>
+<li class="tag4"><a title="Tag: connections" href="../archive?openview&amp;title=connections&amp;type=cat&amp;cat=connections">connections</a></li>
+<li class="tag1"><a title="Tag: connections-4.0" href="../archive?openview&amp;title=connections-4.0&amp;type=cat&amp;cat=connections-4.0">connections-4.0</a></li>
+<li class="tag1"><a title="Tag: connections-4.5" href="../archive?openview&amp;title=connections-4.5&amp;type=cat&amp;cat=connections-4.5">connections-4.5</a></li>
+<li class="tag1"><a title="Tag: connections-5.0" href="../archive?openview&amp;title=connections-5.0&amp;type=cat&amp;cat=connections-5.0">connections-5.0</a></li>
+<li class="tag2"><a title="Tag: connections-5.5" href="../archive?openview&amp;title=connections-5.5&amp;type=cat&amp;cat=connections-5.5">connections-5.5</a></li>
+<li class="tag1"><a title="Tag: connections-6" href="../archive?openview&amp;title=connections-6&amp;type=cat&amp;cat=connections-6">connections-6</a></li>
+<li class="tag1"><a title="Tag: connections-Pink" href="../archive?openview&amp;title=connections-Pink&amp;type=cat&amp;cat=connections-Pink">connections-Pink</a></li>
+<li class="tag1"><a title="Tag: connections " href="../archive?openview&amp;title=connections%20&amp;type=cat&amp;cat=connections%20">connections </a></li>
+<li class="tag1"><a title="Tag: container" href="../archive?openview&amp;title=container&amp;type=cat&amp;cat=container">container</a></li>
+<li class="tag1"><a title="Tag: crypto" href="../archive?openview&amp;title=crypto&amp;type=cat&amp;cat=crypto">crypto</a></li>
+<li class="tag1"><a title="Tag: crypto-mining" href="../archive?openview&amp;title=crypto-mining&amp;type=cat&amp;cat=crypto-mining">crypto-mining</a></li>
+<li class="tag1"><a title="Tag: csp content-security-policy nonce" href="../archive?openview&amp;title=csp%20content-security-policy%20nonce&amp;type=cat&amp;cat=csp%20content-security-policy%20nonce">csp content-security-policy nonce</a></li>
+<li class="tag1"><a title="Tag: customization" href="../archive?openview&amp;title=customization&amp;type=cat&amp;cat=customization">customization</a></li>
+<li class="tag1"><a title="Tag: datapower" href="../archive?openview&amp;title=datapower&amp;type=cat&amp;cat=datapower">datapower</a></li>
+<li class="tag2"><a title="Tag: db2" href="../archive?openview&amp;title=db2&amp;type=cat&amp;cat=db2">db2</a></li>
+<li class="tag1"><a title="Tag: distinguished name" href="../archive?openview&amp;title=distinguished%20name&amp;type=cat&amp;cat=distinguished%20name">distinguished name</a></li>
+<li class="tag1"><a title="Tag: dkim" href="../archive?openview&amp;title=dkim&amp;type=cat&amp;cat=dkim">dkim</a></li>
+<li class="tag1"><a title="Tag: dmgr" href="../archive?openview&amp;title=dmgr&amp;type=cat&amp;cat=dmgr">dmgr</a></li>
+<li class="tag1"><a title="Tag: dns" href="../archive?openview&amp;title=dns&amp;type=cat&amp;cat=dns">dns</a></li>
+<li class="tag1"><a title="Tag: dnsmasq" href="../archive?openview&amp;title=dnsmasq&amp;type=cat&amp;cat=dnsmasq">dnsmasq</a></li>
+<li class="tag1"><a title="Tag: docker" href="../archive?openview&amp;title=docker&amp;type=cat&amp;cat=docker">docker</a></li>
+<li class="tag3"><a title="Tag: domino" href="../archive?openview&amp;title=domino&amp;type=cat&amp;cat=domino">domino</a></li>
+<li class="tag1"><a title="Tag: dynamic dns" href="../archive?openview&amp;title=dynamic%20dns&amp;type=cat&amp;cat=dynamic%20dns">dynamic dns</a></li>
+<li class="tag1"><a title="Tag: edgerouter" href="../archive?openview&amp;title=edgerouter&amp;type=cat&amp;cat=edgerouter">edgerouter</a></li>
+<li class="tag1"><a title="Tag: editor" href="../archive?openview&amp;title=editor&amp;type=cat&amp;cat=editor">editor</a></li>
+<li class="tag1"><a title="Tag: encrypt" href="../archive?openview&amp;title=encrypt&amp;type=cat&amp;cat=encrypt">encrypt</a></li>
+<li class="tag1"><a title="Tag: ethereum" href="../archive?openview&amp;title=ethereum&amp;type=cat&amp;cat=ethereum">ethereum</a></li>
+<li class="tag1"><a title="Tag: exporter" href="../archive?openview&amp;title=exporter&amp;type=cat&amp;cat=exporter">exporter</a></li>
+<li class="tag1"><a title="Tag: federation" href="../archive?openview&amp;title=federation&amp;type=cat&amp;cat=federation">federation</a></li>
+<li class="tag1"><a title="Tag: fedora" href="../archive?openview&amp;title=fedora&amp;type=cat&amp;cat=fedora">fedora</a></li>
+<li class="tag1"><a title="Tag: filebeat" href="../archive?openview&amp;title=filebeat&amp;type=cat&amp;cat=filebeat">filebeat</a></li>
+<li class="tag1"><a title="Tag: free" href="../archive?openview&amp;title=free&amp;type=cat&amp;cat=free">free</a></li>
+<li class="tag1"><a title="Tag: ibm" href="../archive?openview&amp;title=ibm&amp;type=cat&amp;cat=ibm">ibm</a></li>
+<li class="tag1"><a title="Tag: icp" href="../archive?openview&amp;title=icp&amp;type=cat&amp;cat=icp">icp</a></li>
+<li class="tag1"><a title="Tag: ids" href="../archive?openview&amp;title=ids&amp;type=cat&amp;cat=ids">ids</a></li>
+<li class="tag1"><a title="Tag: ihs" href="../archive?openview&amp;title=ihs&amp;type=cat&amp;cat=ihs">ihs</a></li>
+<li class="tag1"><a title="Tag: impress" href="../archive?openview&amp;title=impress&amp;type=cat&amp;cat=impress">impress</a></li>
+<li class="tag1"><a title="Tag: infomap" href="../archive?openview&amp;title=infomap&amp;type=cat&amp;cat=infomap">infomap</a></li>
+<li class="tag1"><a title="Tag: installation-manager" href="../archive?openview&amp;title=installation-manager&amp;type=cat&amp;cat=installation-manager">installation-manager</a></li>
+<li class="tag1"><a title="Tag: interservice-url" href="../archive?openview&amp;title=interservice-url&amp;type=cat&amp;cat=interservice-url">interservice-url</a></li>
+<li class="tag4"><a title="Tag: isam" href="../archive?openview&amp;title=isam&amp;type=cat&amp;cat=isam">isam</a></li>
+<li class="tag1"><a title="Tag: java" href="../archive?openview&amp;title=java&amp;type=cat&amp;cat=java">java</a></li>
+<li class="tag1"><a title="Tag: javascript" href="../archive?openview&amp;title=javascript&amp;type=cat&amp;cat=javascript">javascript</a></li>
+<li class="tag1"><a title="Tag: jquery" href="../archive?openview&amp;title=jquery&amp;type=cat&amp;cat=jquery">jquery</a></li>
+<li class="tag1"><a title="Tag: junction" href="../archive?openview&amp;title=junction&amp;type=cat&amp;cat=junction">junction</a></li>
+<li class="tag1"><a title="Tag: jvm" href="../archive?openview&amp;title=jvm&amp;type=cat&amp;cat=jvm">jvm</a></li>
+<li class="tag1"><a title="Tag: jython" href="../archive?openview&amp;title=jython&amp;type=cat&amp;cat=jython">jython</a></li>
+<li class="tag1"><a title="Tag: kerberos" href="../archive?openview&amp;title=kerberos&amp;type=cat&amp;cat=kerberos">kerberos</a></li>
+<li class="tag1"><a title="Tag: kubernetes" href="../archive?openview&amp;title=kubernetes&amp;type=cat&amp;cat=kubernetes">kubernetes</a></li>
+<li class="tag1"><a title="Tag: kudos" href="../archive?openview&amp;title=kudos&amp;type=cat&amp;cat=kudos">kudos</a></li>
+<li class="tag1"><a title="Tag: lacp" href="../archive?openview&amp;title=lacp&amp;type=cat&amp;cat=lacp">lacp</a></li>
+<li class="tag1"><a title="Tag: ldap" href="../archive?openview&amp;title=ldap&amp;type=cat&amp;cat=ldap">ldap</a></li>
+<li class="tag1"><a title="Tag: ldd" href="../archive?openview&amp;title=ldd&amp;type=cat&amp;cat=ldd">ldd</a></li>
+<li class="tag1"><a title="Tag: letsencrypt" href="../archive?openview&amp;title=letsencrypt&amp;type=cat&amp;cat=letsencrypt">letsencrypt</a></li>
+<li class="tag1"><a title="Tag: Liberty" href="../archive?openview&amp;title=Liberty&amp;type=cat&amp;cat=Liberty">Liberty</a></li>
+<li class="tag3"><a title="Tag: linux" href="../archive?openview&amp;title=linux&amp;type=cat&amp;cat=linux">linux</a></li>
+<li class="tag1"><a title="Tag: logging" href="../archive?openview&amp;title=logging&amp;type=cat&amp;cat=logging">logging</a></li>
+<li class="tag1"><a title="Tag: logout" href="../archive?openview&amp;title=logout&amp;type=cat&amp;cat=logout">logout</a></li>
+<li class="tag1"><a title="Tag: meetings" href="../archive?openview&amp;title=meetings&amp;type=cat&amp;cat=meetings">meetings</a></li>
+<li class="tag1"><a title="Tag: metrics" href="../archive?openview&amp;title=metrics&amp;type=cat&amp;cat=metrics">metrics</a></li>
+<li class="tag1"><a title="Tag: mga" href="../archive?openview&amp;title=mga&amp;type=cat&amp;cat=mga">mga</a></li>
+<li class="tag1"><a title="Tag: multidisplay" href="../archive?openview&amp;title=multidisplay&amp;type=cat&amp;cat=multidisplay">multidisplay</a></li>
+<li class="tag1"><a title="Tag: netinstall" href="../archive?openview&amp;title=netinstall&amp;type=cat&amp;cat=netinstall">netinstall</a></li>
+<li class="tag1"><a title="Tag: network" href="../archive?openview&amp;title=network&amp;type=cat&amp;cat=network">network</a></li>
+<li class="tag1"><a title="Tag: nodeagent" href="../archive?openview&amp;title=nodeagent&amp;type=cat&amp;cat=nodeagent">nodeagent</a></li>
+<li class="tag1"><a title="Tag: non-root" href="../archive?openview&amp;title=non-root&amp;type=cat&amp;cat=non-root">non-root</a></li>
+<li class="tag1"><a title="Tag: notepad++" href="../archive?openview&amp;title=notepad%2B%2B&amp;type=cat&amp;cat=notepad%2B%2B">notepad++</a></li>
+<li class="tag1"><a title="Tag: notes" href="../archive?openview&amp;title=notes&amp;type=cat&amp;cat=notes">notes</a></li>
+<li class="tag1"><a title="Tag: notes formula" href="../archive?openview&amp;title=notes%20formula&amp;type=cat&amp;cat=notes%20formula">notes formula</a></li>
+<li class="tag1"><a title="Tag: oauth" href="../archive?openview&amp;title=oauth&amp;type=cat&amp;cat=oauth">oauth</a></li>
+<li class="tag1"><a title="Tag: oidc" href="../archive?openview&amp;title=oidc&amp;type=cat&amp;cat=oidc">oidc</a></li>
+<li class="tag1"><a title="Tag: openid" href="../archive?openview&amp;title=openid&amp;type=cat&amp;cat=openid">openid</a></li>
+<li class="tag1"><a title="Tag: openoffice" href="../archive?openview&amp;title=openoffice&amp;type=cat&amp;cat=openoffice">openoffice</a></li>
+<li class="tag1"><a title="Tag: oracle" href="../archive?openview&amp;title=oracle&amp;type=cat&amp;cat=oracle">oracle</a></li>
+<li class="tag1"><a title="Tag: OrientMe" href="../archive?openview&amp;title=OrientMe&amp;type=cat&amp;cat=OrientMe">OrientMe</a></li>
+<li class="tag1"><a title="Tag: password" href="../archive?openview&amp;title=password&amp;type=cat&amp;cat=password">password</a></li>
+<li class="tag1"><a title="Tag: performance" href="../archive?openview&amp;title=performance&amp;type=cat&amp;cat=performance">performance</a></li>
+<li class="tag1"><a title="Tag: perl" href="../archive?openview&amp;title=perl&amp;type=cat&amp;cat=perl">perl</a></li>
+<li class="tag1"><a title="Tag: pkce" href="../archive?openview&amp;title=pkce&amp;type=cat&amp;cat=pkce">pkce</a></li>
+<li class="tag1"><a title="Tag: profiles" href="../archive?openview&amp;title=profiles&amp;type=cat&amp;cat=profiles">profiles</a></li>
+<li class="tag1"><a title="Tag: proxy" href="../archive?openview&amp;title=proxy&amp;type=cat&amp;cat=proxy">proxy</a></li>
+<li class="tag1"><a title="Tag: puppet" href="../archive?openview&amp;title=puppet&amp;type=cat&amp;cat=puppet">puppet</a></li>
+<li class="tag1"><a title="Tag: pxe" href="../archive?openview&amp;title=pxe&amp;type=cat&amp;cat=pxe">pxe</a></li>
+<li class="tag1"><a title="Tag: python" href="../archive?openview&amp;title=python&amp;type=cat&amp;cat=python">python</a></li>
+<li class="tag1"><a title="Tag: quickr" href="../archive?openview&amp;title=quickr&amp;type=cat&amp;cat=quickr">quickr</a></li>
+<li class="tag1"><a title="Tag: recording" href="../archive?openview&amp;title=recording&amp;type=cat&amp;cat=recording">recording</a></li>
+<li class="tag1"><a title="Tag: regex" href="../archive?openview&amp;title=regex&amp;type=cat&amp;cat=regex">regex</a></li>
+<li class="tag1"><a title="Tag: rememberme" href="../archive?openview&amp;title=rememberme&amp;type=cat&amp;cat=rememberme">rememberme</a></li>
+<li class="tag1"><a title="Tag: renderer" href="../archive?openview&amp;title=renderer&amp;type=cat&amp;cat=renderer">renderer</a></li>
+<li class="tag1"><a title="Tag: renew" href="../archive?openview&amp;title=renew&amp;type=cat&amp;cat=renew">renew</a></li>
+<li class="tag1"><a title="Tag: rest" href="../archive?openview&amp;title=rest&amp;type=cat&amp;cat=rest">rest</a></li>
+<li class="tag1"><a title="Tag: reverse-proxy" href="../archive?openview&amp;title=reverse-proxy&amp;type=cat&amp;cat=reverse-proxy">reverse-proxy</a></li>
+<li class="tag1"><a title="Tag: rhel6" href="../archive?openview&amp;title=rhel6&amp;type=cat&amp;cat=rhel6">rhel6</a></li>
+<li class="tag1"><a title="Tag: router" href="../archive?openview&amp;title=router&amp;type=cat&amp;cat=router">router</a></li>
+<li class="tag3"><a title="Tag: sametime" href="../archive?openview&amp;title=sametime&amp;type=cat&amp;cat=sametime">sametime</a></li>
+<li class="tag1"><a title="Tag: sametime-9" href="../archive?openview&amp;title=sametime-9&amp;type=cat&amp;cat=sametime-9">sametime-9</a></li>
+<li class="tag1"><a title="Tag: sametime-meetings" href="../archive?openview&amp;title=sametime-meetings&amp;type=cat&amp;cat=sametime-meetings">sametime-meetings</a></li>
+<li class="tag1"><a title="Tag: screen-sharing" href="../archive?openview&amp;title=screen-sharing&amp;type=cat&amp;cat=screen-sharing">screen-sharing</a></li>
+<li class="tag1"><a title="Tag: search" href="../archive?openview&amp;title=search&amp;type=cat&amp;cat=search">search</a></li>
+<li class="tag1"><a title="Tag: setup" href="../archive?openview&amp;title=setup&amp;type=cat&amp;cat=setup">setup</a></li>
+<li class="tag1"><a title="Tag: single-signoff-uri" href="../archive?openview&amp;title=single-signoff-uri&amp;type=cat&amp;cat=single-signoff-uri">single-signoff-uri</a></li>
+<li class="tag1"><a title="Tag: spnego" href="../archive?openview&amp;title=spnego&amp;type=cat&amp;cat=spnego">spnego</a></li>
+<li class="tag1"><a title="Tag: ssc" href="../archive?openview&amp;title=ssc&amp;type=cat&amp;cat=ssc">ssc</a></li>
+<li class="tag1"><a title="Tag: ssl" href="../archive?openview&amp;title=ssl&amp;type=cat&amp;cat=ssl">ssl</a></li>
+<li class="tag1"><a title="Tag: stellent" href="../archive?openview&amp;title=stellent&amp;type=cat&amp;cat=stellent">stellent</a></li>
+<li class="tag1"><a title="Tag: stiab" href="../archive?openview&amp;title=stiab&amp;type=cat&amp;cat=stiab">stiab</a></li>
+<li class="tag1"><a title="Tag: stmobile" href="../archive?openview&amp;title=stmobile&amp;type=cat&amp;cat=stmobile">stmobile</a></li>
+<li class="tag1"><a title="Tag: stproxy" href="../archive?openview&amp;title=stproxy&amp;type=cat&amp;cat=stproxy">stproxy</a></li>
+<li class="tag1"><a title="Tag: synology" href="../archive?openview&amp;title=synology&amp;type=cat&amp;cat=synology">synology</a></li>
+<li class="tag1"><a title="Tag: tam" href="../archive?openview&amp;title=tam&amp;type=cat&amp;cat=tam">tam</a></li>
+<li class="tag1"><a title="Tag: tdi" href="../archive?openview&amp;title=tdi&amp;type=cat&amp;cat=tdi">tdi</a></li>
+<li class="tag1"><a title="Tag: tds" href="../archive?openview&amp;title=tds&amp;type=cat&amp;cat=tds">tds</a></li>
+<li class="tag1"><a title="Tag: themes" href="../archive?openview&amp;title=themes&amp;type=cat&amp;cat=themes">themes</a></li>
+<li class="tag1"><a title="Tag: tip" href="../archive?openview&amp;title=tip&amp;type=cat&amp;cat=tip">tip</a></li>
+<li class="tag1"><a title="Tag: tls" href="../archive?openview&amp;title=tls&amp;type=cat&amp;cat=tls">tls</a></li>
+<li class="tag1"><a title="Tag: tpj" href="../archive?openview&amp;title=tpj&amp;type=cat&amp;cat=tpj">tpj</a></li>
+<li class="tag1"><a title="Tag: ttfp" href="../archive?openview&amp;title=ttfp&amp;type=cat&amp;cat=ttfp">ttfp</a></li>
+<li class="tag1"><a title="Tag: ubiquity" href="../archive?openview&amp;title=ubiquity&amp;type=cat&amp;cat=ubiquity">ubiquity</a></li>
+<li class="tag1"><a title="Tag: ubuntu" href="../archive?openview&amp;title=ubuntu&amp;type=cat&amp;cat=ubuntu">ubuntu</a></li>
+<li class="tag1"><a title="Tag: Ubuntu_1210" href="../archive?openview&amp;title=Ubuntu%5F1210&amp;type=cat&amp;cat=Ubuntu%5F1210">Ubuntu_1210</a></li>
+<li class="tag1"><a title="Tag: ubuntu_1304" href="../archive?openview&amp;title=ubuntu%5F1304&amp;type=cat&amp;cat=ubuntu%5F1304">ubuntu_1304</a></li>
+<li class="tag1"><a title="Tag: Ubuntu_1404" href="../archive?openview&amp;title=Ubuntu%5F1404&amp;type=cat&amp;cat=Ubuntu%5F1404">Ubuntu_1404</a></li>
+<li class="tag1"><a title="Tag: udev" href="../archive?openview&amp;title=udev&amp;type=cat&amp;cat=udev">udev</a></li>
+<li class="tag1"><a title="Tag: userlookuphelper" href="../archive?openview&amp;title=userlookuphelper&amp;type=cat&amp;cat=userlookuphelper">userlookuphelper</a></li>
+<li class="tag1"><a title="Tag: vagrant" href="../archive?openview&amp;title=vagrant&amp;type=cat&amp;cat=vagrant">vagrant</a></li>
+<li class="tag1"><a title="Tag: verify-access" href="../archive?openview&amp;title=verify-access&amp;type=cat&amp;cat=verify-access">verify-access</a></li>
+<li class="tag1"><a title="Tag: vhj" href="../archive?openview&amp;title=vhj&amp;type=cat&amp;cat=vhj">vhj</a></li>
+<li class="tag1"><a title="Tag: virtualbox" href="../archive?openview&amp;title=virtualbox&amp;type=cat&amp;cat=virtualbox">virtualbox</a></li>
+<li class="tag1"><a title="Tag: vm" href="../archive?openview&amp;title=vm&amp;type=cat&amp;cat=vm">vm</a></li>
+<li class="tag1"><a title="Tag: vmrun" href="../archive?openview&amp;title=vmrun&amp;type=cat&amp;cat=vmrun">vmrun</a></li>
+<li class="tag1"><a title="Tag: vmware" href="../archive?openview&amp;title=vmware&amp;type=cat&amp;cat=vmware">vmware</a></li>
+<li class="tag1"><a title="Tag: was855" href="../archive?openview&amp;title=was855&amp;type=cat&amp;cat=was855">was855</a></li>
+<li class="tag1"><a title="Tag: wasservice.sh" href="../archive?openview&amp;title=wasservice.sh&amp;type=cat&amp;cat=wasservice.sh">wasservice.sh</a></li>
+<li class="tag3"><a title="Tag: webseal" href="../archive?openview&amp;title=webseal&amp;type=cat&amp;cat=webseal">webseal</a></li>
+<li class="tag2"><a title="Tag: websphere" href="../archive?openview&amp;title=websphere&amp;type=cat&amp;cat=websphere">websphere</a></li>
+<li class="tag1"><a title="Tag: windows" href="../archive?openview&amp;title=windows&amp;type=cat&amp;cat=windows">windows</a></li>
+<li class="tag1"><a title="Tag: xml" href="../archive?openview&amp;title=xml&amp;type=cat&amp;cat=xml">xml</a></li>
+<li class="tag1"><a title="Tag: xquery" href="../archive?openview&amp;title=xquery&amp;type=cat&amp;cat=xquery">xquery</a></li>
+</ul></div></div></div></div>
+</td><td valign="top"><a id="mainContent" name="mainContent"></a><div id="content"><div class="header"><h1><a href="https://www.gwbasics.be/blog.nsf/" title="IBM Security & IBM Collaboration Solutions Notes">IBM Security & IBM Collaboration Solutions Notes</a></h1><div class="details"><p></p></div></div><div id="entries"><div class="blogPaging"><h4></h4></div><div class="entry" ><div class="tags"><ul>&nbsp;<a href="../archive?openview&amp;title=linux&amp;type=cat&amp;cat=linux" title="Category: linux">linux</a>&nbsp;&nbsp;<a href="../archive?openview&amp;title=websphere&amp;type=cat&amp;cat=websphere" title="Category: websphere">websphere</a>&nbsp;&nbsp;<a href="../archive?openview&amp;title=jvm&amp;type=cat&amp;cat=jvm" title="Category: jvm">jvm</a>&nbsp;&nbsp;<a href="../archive?openview&amp;title=java&amp;type=cat&amp;cat=java" title="Category: java">java</a>&nbsp;</ul></div><div class="entryBody"><h4><a href="./check-limits-on-open-files-for-running-processes.htm" title="Check limits on open files for running processes" rel="bookmark">Check limits on open files for running processes</a></h4><h5 class="vcard" style="margin-bottom:3px">Tom Bosmans &nbsp;<span class="date">10 November 2017 17:02:41</span></h5>OK, setting the correct limits in /etc/sysconfig/limits.conf, and messing around with ulimit can leave you thinking everything is ok, while it is not. <br />This little line shows you an overview of all the running java processes, to quickly check the Open File limit is correct . <br /> <br />check the limits (open files) for all running java processes <br />(as root) <br /><blockquote> <br />for i in $(pgrep java); do prlimit -p $i|grep NOFILE; done <br /></blockquote> <br /> <br />In this example, you see that there's just 2 of the jvm's are running with the correct limits. &nbsp;The easiest way to resolve this (if &nbsp;/etc/sysconfig/limits.conf is correct, and you have a service that starts your nodeagent) , is to reboot : <br /><blockquote> <br />NOFILE &nbsp; &nbsp; max number of open files &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 65536 &nbsp; &nbsp; 65536  <br />NOFILE &nbsp; &nbsp; max number of open files &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 65536 &nbsp; &nbsp; 65536  <br />NOFILE &nbsp; &nbsp; max number of open files &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;1024 &nbsp; &nbsp; &nbsp;4096  <br />NOFILE &nbsp; &nbsp; max number of open files &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;1024 &nbsp; &nbsp; &nbsp;4096  <br />NOFILE &nbsp; &nbsp; max number of open files &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;1024 &nbsp; &nbsp; &nbsp;4096  <br />NOFILE &nbsp; &nbsp; max number of open files &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;1024 &nbsp; &nbsp; &nbsp;4096  <br />NOFILE &nbsp; &nbsp; max number of open files &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;1024 &nbsp; &nbsp; &nbsp;4096  <br />NOFILE &nbsp; &nbsp; max number of open files &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;1024 &nbsp; &nbsp; &nbsp;4096  <br />NOFILE &nbsp; &nbsp; max number of open files &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;1024 &nbsp; &nbsp; &nbsp;4096  <br />NOFILE &nbsp; &nbsp; max number of open files &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;1024 &nbsp; &nbsp; &nbsp;4096  <br />NOFILE &nbsp; &nbsp; max number of open files &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;1024 &nbsp; &nbsp; &nbsp;4096  <br />NOFILE &nbsp; &nbsp; max number of open files &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;1024 &nbsp; &nbsp; &nbsp;4096  <br />NOFILE &nbsp; &nbsp; max number of open files &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;1024 &nbsp; &nbsp; &nbsp;4096  <br />NOFILE &nbsp; &nbsp; max number of open files &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;1024 &nbsp; &nbsp; &nbsp;4096  <br />NOFILE &nbsp; &nbsp; max number of open files &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;1024 &nbsp; &nbsp; &nbsp;4096  <br />NOFILE &nbsp; &nbsp; max number of open files &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;1024 &nbsp; &nbsp; &nbsp;4096  <br />NOFILE &nbsp; &nbsp; max number of open files &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;1024 &nbsp; &nbsp; &nbsp;4096  <br />NOFILE &nbsp; &nbsp; max number of open files &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;1024 &nbsp; &nbsp; &nbsp;4096  <br />NOFILE &nbsp; &nbsp; max number of open files &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;1024 &nbsp; &nbsp; &nbsp;4096  <br /> <br /></blockquote> <br /><ul class="actions inlinelist"><li class="first"><a href="./check-limits-on-open-files-for-running-processes.htm?opendocument&amp;comments#anc1" title="Comments: Check limits on open files for running processes">Comments</a> [0]</li></ul></div></div></div></div></td><td valign="top" class="colRight"><div id="colRight"><div class="list"><h3>Feeds</h3><ul><li><a type="application/rss+xml" href="../feed.rss">Content Feed</a></li><li><a type="application/rss+xml" href="../comments.rss">Comment Feed</a></li></ul></div><div class="list"><h3>Recent Entries</h3><ul><li><a href="19042021154324GASJ4P.htm?opendocument&amp;comments" title="Subject: Binance referal code 10% Added By Tom Bosmans On 19/04/2021 15:44:39">Binance referal code 10%</a></li><li><a href="16032021145407GASJBD.htm?opendocument&amp;comments" title="Subject: content-security-policy with nonce in ISAM/ISVA for junction cookie Added By Tom Bosmans On 16/03/2021 15:16:18">content-security-policy w</a></li><li><a href="json.stringify-in-isam.htm?opendocument&amp;comments" title="Subject: JSON.stringify in ISAM Added By Tom Bosmans On 30/10/2020 14:32:19">JSON.stringify in ISAM</a></li><li><a href="fedora-and-notes-client.htm?opendocument&amp;comments" title="Subject: Fedora 31 and Notes Client Added By Tom Bosmans On 26/03/2020 10:04:04">Fedora 31 and Notes Clien</a></li><li><a href="isam-do-not-use-lacp-bonding-on-the-management-interface.htm?opendocument&amp;comments" title="Subject: ISAM Do not use LACP Bonding on the management interface Added By Tom Bosmans On 15/10/2019 14:31:42">ISAM Do not use LACP Bond</a></li></ul></div>
+
+<div class="list">
+
+<div class="list"><h3>Recent Comments</h3><ul><li><a title="Comment: Orient-Me pods Added By: Pieter Geerts On 28/04/2017 10:59:21" href="kubernetes-and-dns.htm?opendocument&amp;comments#28042017105921GASCK6.htm">Orient-Me pods</a></li><li><a title="Comment: Domino 9 setup for Sametime - silent setup using .pds file Added By: Milan Matejic On 14/03/2017 11:24:02" href="domino-9-setup-for-sametime-silent-setup.htm?opendocument&amp;comments#14032017112402GASE83.htm">Domino 9 setup for Sameti</a></li><li><a title="Comment: Server ID stored in Domino Directory Added By: Milan Matejic On 14/03/2017 11:22:20" href="domino-9-setup-for-sametime-silent-setup.htm?opendocument&amp;comments#14032017112220GASE6Z.htm">Server ID stored in Domin</a></li><li><a title="Comment: Let&#8217;s encrypt TLS certificate in Domino Added By: Tom Bosmans On 04/10/2016 9:03:27" href="lets-encrypt-tls-certificate-in-domino.htm?opendocument&amp;comments#04102016090327GASAAQ.htm">Let&#8217;s encrypt TLS c</a></li><li><a title="Comment: Let&#8217;s encrypt TLS certificate in Domino Added By: Thorsten Ebers On 03/10/2016 19:59:21" href="lets-encrypt-tls-certificate-in-domino.htm?opendocument&amp;comments#03102016195921GASP4N.htm">Let&#8217;s encrypt TLS c</a></li></ul></div><div class="list"><h3>Archives</h3><ul><li><a title="Archive: April 2021 (1)" href="../archive?openview&amp;type=Month&amp;month=4&amp;year=2021&amp;title=April%202021&amp;">April 2021 (1)</a></li><li><a title="Archive: March 2021 (1)" href="../archive?openview&amp;type=Month&amp;month=3&amp;year=2021&amp;title=March%202021&amp;">March 2021 (1)</a></li><li><a title="Archive: October 2020 (1)" href="../archive?openview&amp;type=Month&amp;month=10&amp;year=2020&amp;title=October%202020&amp;">October 2020 (1)</a></li><li><a title="Archive: March 2020 (1)" href="../archive?openview&amp;type=Month&amp;month=3&amp;year=2020&amp;title=March%202020&amp;">March 2020 (1)</a></li><li><a title="Archive: October 2019 (1)" href="../archive?openview&amp;type=Month&amp;month=10&amp;year=2019&amp;title=October%202019&amp;">October 2019 (1)</a></li><li><a title="Archive: September 2019 (1)" href="../archive?openview&amp;type=Month&amp;month=9&amp;year=2019&amp;title=September%202019&amp;">September 2019 (1)</a></li><li><a title="Archive: August 2019 (2)" href="../archive?openview&amp;type=Month&amp;month=8&amp;year=2019&amp;title=August%202019&amp;">August 2019 (2)</a></li><li><a title="Archive: April 2019 (1)" href="../archive?openview&amp;type=Month&amp;month=4&amp;year=2019&amp;title=April%202019&amp;">April 2019 (1)</a></li><li><a title="Archive: March 2019 (1)" href="../archive?openview&amp;type=Month&amp;month=3&amp;year=2019&amp;title=March%202019&amp;">March 2019 (1)</a></li><li><a title="Archive: February 2019 (1)" href="../archive?openview&amp;type=Month&amp;month=2&amp;year=2019&amp;title=February%202019&amp;">February 2019 (1)</a></li><li><a title="Archive: January 2019 (1)" href="../archive?openview&amp;type=Month&amp;month=1&amp;year=2019&amp;title=January%202019&amp;">January 2019 (1)</a></li><li><a title="Archive: October 2018 (1)" href="../archive?openview&amp;type=Month&amp;month=10&amp;year=2018&amp;title=October%202018&amp;">October 2018 (1)</a></li><li><a title="Archive: August 2018 (1)" href="../archive?openview&amp;type=Month&amp;month=8&amp;year=2018&amp;title=August%202018&amp;">August 2018 (1)</a></li><li><a title="Archive: July 2018 (3)" href="../archive?openview&amp;type=Month&amp;month=7&amp;year=2018&amp;title=July%202018&amp;">July 2018 (3)</a></li><li><a title="Archive: June 2018 (3)" href="../archive?openview&amp;type=Month&amp;month=6&amp;year=2018&amp;title=June%202018&amp;">June 2018 (3)</a></li><li><a title="Archive: May 2018 (1)" href="../archive?openview&amp;type=Month&amp;month=5&amp;year=2018&amp;title=May%202018&amp;">May 2018 (1)</a></li><li><a title="Archive: January 2018 (2)" href="../archive?openview&amp;type=Month&amp;month=1&amp;year=2018&amp;title=January%202018&amp;">January 2018 (2)</a></li><li><a title="Archive: December 2017 (1)" href="../archive?openview&amp;type=Month&amp;month=12&amp;year=2017&amp;title=December%202017&amp;">December 2017 (1)</a></li><li><a title="Archive: November 2017 (1)" href="../archive?openview&amp;type=Month&amp;month=11&amp;year=2017&amp;title=November%202017&amp;">November 2017 (1)</a></li><li><a title="Archive: June 2017 (2)" href="../archive?openview&amp;type=Month&amp;month=6&amp;year=2017&amp;title=June%202017&amp;">June 2017 (2)</a></li><li><a title="Archive: April 2017 (2)" href="../archive?openview&amp;type=Month&amp;month=4&amp;year=2017&amp;title=April%202017&amp;">April 2017 (2)</a></li><li><a title="Archive: October 2016 (1)" href="../archive?openview&amp;type=Month&amp;month=10&amp;year=2016&amp;title=October%202016&amp;">October 2016 (1)</a></li><li><a title="Archive: September 2016 (1)" href="../archive?openview&amp;type=Month&amp;month=9&amp;year=2016&amp;title=September%202016&amp;">September 2016 (1)</a></li><li><a title="Archive: June 2016 (2)" href="../archive?openview&amp;type=Month&amp;month=6&amp;year=2016&amp;title=June%202016&amp;">June 2016 (2)</a></li><li><a title="Archive: May 2016 (1)" href="../archive?openview&amp;type=Month&amp;month=5&amp;year=2016&amp;title=May%202016&amp;">May 2016 (1)</a></li><li><a title="Archive: April 2016 (1)" href="../archive?openview&amp;type=Month&amp;month=4&amp;year=2016&amp;title=April%202016&amp;">April 2016 (1)</a></li><li><a title="Archive: December 2015 (1)" href="../archive?openview&amp;type=Month&amp;month=12&amp;year=2015&amp;title=December%202015&amp;">December 2015 (1)</a></li><li><a title="Archive: September 2015 (1)" href="../archive?openview&amp;type=Month&amp;month=9&amp;year=2015&amp;title=September%202015&amp;">September 2015 (1)</a></li><li><a title="Archive: May 2015 (1)" href="../archive?openview&amp;type=Month&amp;month=5&amp;year=2015&amp;title=May%202015&amp;">May 2015 (1)</a></li><li><a title="Archive: March 2015 (2)" href="../archive?openview&amp;type=Month&amp;month=3&amp;year=2015&amp;title=March%202015&amp;">March 2015 (2)</a></li><li><a title="Archive: December 2014 (2)" href="../archive?openview&amp;type=Month&amp;month=12&amp;year=2014&amp;title=December%202014&amp;">December 2014 (2)</a></li><li><a title="Archive: August 2014 (3)" href="../archive?openview&amp;type=Month&amp;month=8&amp;year=2014&amp;title=August%202014&amp;">August 2014 (3)</a></li><li><a title="Archive: March 2014 (1)" href="../archive?openview&amp;type=Month&amp;month=3&amp;year=2014&amp;title=March%202014&amp;">March 2014 (1)</a></li><li><a title="Archive: February 2014 (3)" href="../archive?openview&amp;type=Month&amp;month=2&amp;year=2014&amp;title=February%202014&amp;">February 2014 (3)</a></li><li><a title="Archive: January 2014 (15)" href="../archive?openview&amp;type=Month&amp;month=1&amp;year=2014&amp;title=January%202014&amp;">January 2014 (15)</a></li><li><a title="Archive: December 2013 (1)" href="../archive?openview&amp;type=Month&amp;month=12&amp;year=2013&amp;title=December%202013&amp;">December 2013 (1)</a></li><li><a title="Archive: September 2013 (2)" href="../archive?openview&amp;type=Month&amp;month=9&amp;year=2013&amp;title=September%202013&amp;">September 2013 (2)</a></li><li><a title="Archive: June 2013 (1)" href="../archive?openview&amp;type=Month&amp;month=6&amp;year=2013&amp;title=June%202013&amp;">June 2013 (1)</a></li><li><a title="Archive: May 2013 (2)" href="../archive?openview&amp;type=Month&amp;month=5&amp;year=2013&amp;title=May%202013&amp;">May 2013 (2)</a></li><li><a title="Archive: April 2013 (1)" href="../archive?openview&amp;type=Month&amp;month=4&amp;year=2013&amp;title=April%202013&amp;">April 2013 (1)</a></li><li><a title="Archive: January 2013 (3)" href="../archive?openview&amp;type=Month&amp;month=1&amp;year=2013&amp;title=January%202013&amp;">January 2013 (3)</a></li><li><a title="Archive: December 2012 (4)" href="../archive?openview&amp;type=Month&amp;month=12&amp;year=2012&amp;title=December%202012&amp;">December 2012 (4)</a></li><li><a title="Archive: November 2012 (1)" href="../archive?openview&amp;type=Month&amp;month=11&amp;year=2012&amp;title=November%202012&amp;">November 2012 (1)</a></li></ul></div><div class="list"><h3>More information</h3><ul><li><a href="https://philipnye.com/category/technical/isam/" title="Link: ">ISAM technical stuff</a></li><li><a href="https://www.ibm.com/blogs/sweeden/" title="Link: ">A collection of articles and practitioner tips for access management and federation</a></li><li><a href="http://social-collaboration.blogspot.fr/" title="Link: ">Social Collaboration by Vincent Perrin</a></li><li><a href="https://www.ibm.com/blogs/security-identity-access/author/leofarrell/" title="Link: ">Software Engineer Leo Farrell - IBM Security Access Manager</a></li><li><a href="https://blog.martdj.nl/" title="Link: A technical blog about IBM Connections and other stuff">Martijn&#8217;s Blog</a></li><li><a href="http://portal2portal.blogspot.com/" title="Link: ">A Portal to a Portal</a></li><li><a href="http://fdecollibus.blogspot.it" title="Link: ">Ora et Collabora</a></li><li><a href="http://www.urspringer.de/quickr" title="Link: ">Urs-o--Log</a></li><li><a href="http://www.urspringer.de/connections" title="Link: ">Michael Urspringer&#8217;s wiki on connections</a></li><li><a href="http://davidstrachan.wordpress.com/" title="Link: My voyages in social business and web experience">A fortune in tuppence</a></li><li><a href="https://www-304.ibm.com/connections/blogs/SametimeBlog/?lang=en" title="Link: ">The Sametime Blog</a></li><li><a href="https://www.ibm.com/developerworks/community/blogs/WCML2Thoughts/?lang=en" title="Link: ">Thoughts on Web Content Manager from Level 2 Support </a></li><li><a href="http://www.lbenitez.com/" title="Link: How Social Business Accelerates Innovation in the Workplace from the perspective of a Millennial">Socialize Me</a></li><li><a href="http://www.robertoboccadoro.com/" title="Link: ">Roberto Boccadoro&#8217;s blog</a></li><li><a href="http://socialibmer.com/" title="Link: ">Social IBM&#8217;er</a></li></ul></div>
+
+</div>
+</td></tr></table></div></div>
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-41563410-1', 'gwbasics.be');
+  ga('send', 'pageview');
+
+</script>
+</body></html>

@@ -25,3 +25,9 @@ https://www.gwbasics.be/blog.nsf/dx/websphere-liberty-docker-on-synology-nas.htm
 https://www.gwbasics.be/blog.nsf/dx/how-to-convert-notes-names-to-email-addresses-in-the-notes-client..htm
 https://www.gwbasics.be/blog.nsf/dx/vmware-workstation-command-line.htm
 https://www.gwbasics.be/blog.nsf/dx/ibm-connections-communities-replay-events.htm
+https://www.gwbasics.be/blog.nsf/dx/custom-dynamic-dns-on-ubiquity-router-with-domaindiscount24.com.htm
+https://www.gwbasics.be/blog.nsf/dx/trying-out-domino-data-services-with-chart.js.htm
+https://www.gwbasics.be/blog.nsf/dx/check-limits-on-open-files-for-running-processes.htm
+https://www.gwbasics.be/blog.nsf/dx/dkim-deployed-on-my-mail-servers.htm
+https://www.gwbasics.be/blog.nsf/dx/server-outage.htm
+---
