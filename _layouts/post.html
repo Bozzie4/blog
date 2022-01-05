@@ -18,6 +18,16 @@ layout: default
   <div class="post-content e-content" itemprop="articleBody">
     {{ content }}
   </div>
+  {% if page.tags != empty %}
+  <div>
+      <p>Read more:</p>
+      <ul class="tag-list">
+        {% for tag in page.tags %}
+        <li><a href="{{ site.tag_dir | prepend: '/' }}/{{ tag | uri_escape }}">{{ tag }}</a></li>
+        {% endfor %}
+      </ul>
+  </div>
+  {% endif %}
 
   {%- if site.disqus.shortname -%}
     {%- include disqus_comments.html -%}
