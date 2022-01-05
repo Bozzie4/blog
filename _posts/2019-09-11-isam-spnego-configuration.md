@@ -2,7 +2,8 @@
 layout: post
 title:  "ISAM SPNEGO configuration"
 date:   2019-09-11 09:18:07 +0100
-categories: isva isam
+categories: isva
+tags: isam kerberos spnego 9.0.6 webseal
 author: Tom Bosmans
 ---
 

@@ -2,7 +2,8 @@
 layout: post
 title:  "Fedora 31 and Notes Client"
 date:   2020-03-26 10:04:04 +0100
-categories: fedora notes
+categories: notes
+tags: fedora notes ldd
 author: Tom Bosmans
 ---
 My Notes client failed to start on my new Fedora Linux with an error 

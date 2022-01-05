@@ -2,7 +2,8 @@
 layout: post
 title:  "Do not use LACP Bonding on the management interface in ISAM"
 date:   2019-10-15 14:31:42 +0100
-categories: isva isam
+categories: isva
+tags: isam network lacp bonding hardware-appliance
 author: Tom Bosmans
 ---
 The isam appliances allow you to use bonding or network aggregation ([https://www.ibm.com/support/knowledgecenter/SSPREK\_9.0.0/com.ibm.isam.doc/admin/task/tsk\_cfg\_aggregated\_int.html](https://www.ibm.com/support/knowledgecenter/SSPREK_9.0.0/com.ibm.isam.doc/admin/task/tsk_cfg_aggregated_int.html)).  

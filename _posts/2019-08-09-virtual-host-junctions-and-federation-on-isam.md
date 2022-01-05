@@ -2,7 +2,8 @@
 layout: post
 title:  "Virtual host junctions and federation on ISAM"
 date:   2019-08-09 10:15:40 +0100
-categories: isva isam
+categories: isva
+tags: isam vhj junction ibm oidc mga tpj
 author: Tom Bosmans
 ---
 I recently struggled with a setup of an OIDC federation setup on IBM Security Access Manager.  
