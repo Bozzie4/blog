@@ -85,6 +85,7 @@ defaults:
 
 header_pages:
   - about.md
+  - links.md
 
 # Tags https://www.stefan.lu/blog/tag-cloud-in-jekyll-no-plugins/ -> incomplete
 #tag_dir: tag
@@ -101,6 +102,7 @@ jekyll-archives:
     year: tag_year
     month: tag_month
     tag: tag_category
+    category: tag_category
   permalinks:
     year: '/:year/'
     month: '/:year/:month/'
@@ -117,4 +119,4 @@ pagination:
   sort_field: 'date'
   sort_reverse: true
 # Produces a cleaner folder structure when using categories
-#permalink: /:year/:month/:title.html
+permalink: /:year/:month/:title.html

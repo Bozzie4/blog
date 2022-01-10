@@ -6,3 +6,4 @@ vendor
 Gemfile.lock
 venv/
 /assets/img/Thumbs.db
+/Thumbs.db
