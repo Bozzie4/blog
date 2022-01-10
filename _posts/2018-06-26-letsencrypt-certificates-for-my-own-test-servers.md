@@ -15,7 +15,7 @@ Of course, in most case you don't want to use wild-card certificates, but for my
 <https://community.letsencrypt.org/t/acme-v2-and-wildcard-certificate-support-is-live/55579>  
   
 To use wildcard certificates, you must use the **DNS challenge** (instead of the more traditional https challenge that Let's encrypt uses for verify ).
-The mechanism that is used, is similar to other verification mechanisms like DKIM for smtp (see [DKIM deployed on my mailservers]({{ site.baseurl }}{% link _posts/2017-06-16-dkim-deployed-on-my-mail-servers.md %}) )  
+The mechanism that is used, is similar to other verification mechanisms like DKIM for smtp (see [DKIM deployed on my mailservers]({{ *.baseurl }}{% link _posts/2017-06-16-dkim-deployed-on-my-mail-servers.md %}) )  
   
 My usecase here is a test environment running ISAM - IBM Security Access Manager <https://www.ibm.com/us-en/marketplace/access-management>.
 Not having to trust the signer each time I access a page with a self-signed certificate , is a huge plus when demoing a solution :-)  

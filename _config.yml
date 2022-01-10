@@ -18,7 +18,7 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: "tom's ibm security notes"
+title: "tom's tips"
 email: blogmastert@gwbasics.be
 description: >-
   Tips & tricks for installing and running IBM products from real-life experiences
