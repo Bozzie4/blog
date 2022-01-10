@@ -4,7 +4,7 @@ title:  "The only correct way to setup the ISAM RTE with basic users for the Use
 date:   2019-08-02 09:03:41 +0100
 categories: isva
 author: Tom Bosmans
-tags: infomap isam userlookuphelper webseal
+tags: infomap isam userlookuphelper webseal isva
 ---
 I've been struggling a bit to get the UserLookupHelper work correctly in a custom authenticatiion mechanism I am building for Username / Password authentication.
 I am using the ISAM "all-in-one" deployment pattern, that is becoming quite popular these days. This basically consists of identical ISAM appliances that have all functions (reverse proxy, AAC, federation) and operate independently.

@@ -3,7 +3,7 @@ layout: post
 title:  "Setup dnsmasq for proof of concept / development / test environments"
 date:   2014-09-01 11:05:20 +0100
 categories: tools
-tags: dns dnsmasq ubuntu centos ubuntu_1404
+tags: dns dnsmasq ubuntu centos ubuntu_1404 vmware how-to
 author: Tom Bosmans
 ---
 I was growing tired of maintaining different /etc/hosts files on all my Linux virtual machines that run a variety of IBM Collaboration Solutions software.  Installing a full fledged DNS server like bind is a bit overkill, and there are solutions to distribute configuration files around (like cfengine)  , but I ended up looking at dnsmasq <http://www.thekelleys.org.uk/dnsmasq/doc.html>.  Not new, not revolutionary, but simple and should to the job.  And it's being used by default in Ubuntu ...

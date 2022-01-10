@@ -93,7 +93,7 @@ Extract the installation files, and combine into a single directory. This means 
 #### Prepare a responsefile
   
 This is the responsefile for a non-root installation :  
-[WASv85.nd.install.xml](assets/files/WASv85.nd.install.xml)
+[WASv85.nd.install.xml](/assets/files/WASv85.nd.install.xml)
 
 It should contain your repository location, and the features to install. The rest is optional.  
   
@@ -197,10 +197,10 @@ Log in with the WebSphere Administrator, in my case named dmgrwasadmin (in the i
 Navigate to **Sametime System Console/Sametime Prerequisites/Connect to Database**
 
 Select "Add"  
-![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](assets/img/stmeeting_M2.gif) 
+![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](/assets/img/stmeeting_M2.gif) 
 Enter the details of the DB2 database you created earlier.  
 Click "Finish"  
-![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](assets/img/stmeeting_M3.gif)  
+![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](/assets/img/stmeeting_M3.gif)  
 You should now have 2 configured databases .
 
 Generate passwords
@@ -216,7 +216,7 @@ Prepare responsefile
 
 This is my responsefile to install a Meeting Server using the Sametime System Console , for a non-root install :
 
-[IMS_ssc.rsp](assets/files/IMS_ssc.rsp)
+[IMS_ssc.rsp](/assets/files/IMS_ssc.rsp)
 
 The repository points to the extracted System Console files , from the 9.0.1 Hotfix.
 
@@ -229,18 +229,18 @@ Log in with the WebSphere Administrator, in my case named dmgrwasadmin (in the i
 
 Navigate to **Sametime System Console/Sametime Guided Activities/Install Sametime Meeting Server**
 
-![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](assets/img/stmeeting_M4.gif)
+![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](/assets/img/stmeeting_M4.gif)
 
 Select "New Deployment Plan"
 
-![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](assets/img/stmeeting_M5.gif)  
+![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](/assets/img/stmeeting_M5.gif)  
 Name it (must match with what you put in the responsefile - in this case STMeetings1 )
 
-![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](assets/img/stmeeting_M6.gif)
+![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](/assets/img/stmeeting_M6.gif)
 
 Select the version
 
-![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](assets/img/stmeeting_M7.gif)  
+![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](/assets/img/stmeeting_M7.gif)  
 Select all roles, EXCEPT the Recording Renderer (if you're on linux).
 
 Important Note : the Recording Renderer is not available on Linux , so you can install it, but it will not start. You'll see messages like this :
@@ -251,21 +251,21 @@ Important Note : the Recording Renderer is not available on Linux , so you can i
 [1/28/14 9:41:18:283 CET] 00000080 RenderManager I  Render server not started...windows only.  
 ````
 
-![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](assets/img/stmeeting_M8.gif)
+![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](/assets/img/stmeeting_M8.gif)
 
 Select the type. I need a "Primary Node" - this will put the Meeting server into the Cell I already have (the Cell created when installing the Sametime system console)
 
-![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](assets/img/stmeeting_M9.gif)
+![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](/assets/img/stmeeting_M9.gif)
 
 Select the Deployment Manager
 
-![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](assets/img/stmeeting_M10.gif)
+![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](/assets/img/stmeeting_M10.gif)
 
 Enter the hostname of your system where you want the Meeting server installed. As userid, use something that's unique. This userid will never be actually used since the Meeting server will be federated to the Cell during installation and you will manage it from the SSC.  
-![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](assets/img/stmeeting_M11.gif)
+![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](/assets/img/stmeeting_M11.gif)
 
 Select the STMS database.  
-![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](assets/img/stmeeting_M12.gif)
+![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](/assets/img/stmeeting_M12.gif)
 
 Set all hostnames to the hostname of the meeting server.  
 Audio Recorder IP with outbound connectivity to TURN/MCU: the ip address of the Meeting server .
@@ -275,7 +275,7 @@ For the username for the Capture server you need to use the WAS administrator, i
 You can use other users, see this link : [sametime-9-meeting-server-recording-on-linux.htm](sametime-9-meeting-server-recording-on-linux.htm "sametime-9-meeting-server-recording-on-linux.htm") .
   
 Change the directories to Linux directories. These need to exist on the machine ! We'll create them in the install step.  
-![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](assets/img/stmeeting_M13.gif)  
+![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](/assets/img/stmeeting_M13.gif)  
 This is the summary. The Profile name still can't be modified nor can the Node name.
   
 

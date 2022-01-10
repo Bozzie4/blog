@@ -22,21 +22,21 @@ Not having to trust the signer each time I access a page with a self-signed cert
 
 <!--more-->
 
-###1. Prerequisites
+### 1. Prerequisites
 
 *   You need a recent version of certbot (that has the support for dns challenge, and the support for ACMEv2) , I'm using **certbot 0.24.0**
 *   This certbot needs to run on a system with Internet access (outbound only, it needs to connect to the letsencrypt systems)
 *   You also need a public dns domain, because Let's Encrypt uses DNS for the verification.  The only thing that needs to be in the domain records, is a TXT record btw. You don't need to configure anything else.
 
 
-###2. DNS Preparation
+### 2. DNS Preparation
 
 I ordered a dns domain from my prefered DNS provider (<https://login.domaindiscount24.com/>) .  
 I could get a EU domain for something like 3 Euro for the first year .  
   
 There is nothing to configure for now , the configuration is done during the certbot action.  
   
-###3. Certbot  
+### 3. Certbot  
   
 Run certbot with the option `--preferred-challenges dns`, and define your domain as `*..` (mine is `*.tombosmans.eu`).  
 You can also use certbot-auto, and you can use a single commandline here, but I used this method :

@@ -3,7 +3,7 @@ layout: post
 title:  "content-security-policy with nonce in ISAM/ISVA for junction cookie"
 date:   2021-03-16 15:16:18 +0100
 categories: isva
-tags: isam csp content-security-policy nonce 10.0
+tags: isam isva csp content-security-policy nonce 10.0
 author: Tom Bosmans
 ---
 I was trying to implement CSP in ISAM, specifically to add nonce protection for my client-side javascript code.

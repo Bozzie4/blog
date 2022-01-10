@@ -3,7 +3,7 @@ layout: post
 title:  "Synology TFTP server for PXE Boot"
 date:   2018-07-09 10:54:08 +0100
 categories: ubiquity
-tags: pxe ttfp synology ubiquity edgerouter
+tags: pxe ttfp synology ubiquity edgerouter vmware
 author: Tom Bosmans
 ---
 Something I've been meaning to do for a while now, is setup my Synology NAS as a PXE boot server.  

@@ -2,8 +2,8 @@
 layout: post
 title:  "IBM Security Verify Access monitoring and alerting with Zabbix"
 date:   2021-12-10 12:00 +0100
-categories: isva
-tags: zabbix monitoring isam how-to ansible
+categories: isva isam
+tags: zabbix monitoring isam how-to ansible isva
 author: Tom Bosmans
 ---
 This is a "How-to" on using the opensource Zabbix monitoring tool for monitoring IBM Security Verify Access appliances. 

@@ -9,7 +9,7 @@ author: Tom Bosmans
 After deploying Connections 5.0 CR4, the business cards and photo's integration in Sametime chat (the webbrowser version) suddenly stopped working.  
 The problem is more pronounced in Internet Explorer.  
 The photo doesn't load, nor does the business card information (the phonenumber, email address) .  See the screenshot below :  
-![Image:Sametime business cards from Connections](assets/img/businesscards_M2.gif)  
+![Image:Sametime business cards from Connections](/assets/img/businesscards_M2.gif)  
   
 In the traces in the browser, it is clear that there's a HTTP 403 error (forbidden) on this call :  
 ````

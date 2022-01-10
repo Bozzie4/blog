@@ -15,7 +15,7 @@ This turns out to be a setting in the slideshow , and not in OpenOffice (where I
   
 Go to **Slideshow / Slideshow Settings**  
   
-![Image:Open Office multi monitor display](assets/img/openoffice_M2.gif)  
+![Image:Open Office multi monitor display](/assets/img/openoffice_M2.gif)  
   
 Below , you have the **Multiple displays** setting. Standard, it's set to "Display 1 (Primary)". You can set it to  
 
