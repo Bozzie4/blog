@@ -15,7 +15,10 @@ After a while, the penny dropped , and I realised that the /mga junction is not 
 Which I should have realised from the beginning of course...  
   
 So there's 2 options  
-  
+- match-vhj-first and session sharing
+- single federation per Reverse Proxy instance and session sharing
+
+<!--more-->
 
 # match-vhj-first and session sharing
   
@@ -26,8 +29,6 @@ For federation, you may get away with just that change, as long as you setup sep
 See this older article by Philip Nye on the related topic of Context Based Access control:
 [https://www.ibm.com/developerworks/mobile/library/se-accessmanager/index.html](https://www.ibm.com/developerworks/mobile/library/se-accessmanager/index.html)  
   
-  
-
 # Single federation per Reverse Proxy instance and session sharing
   
 For the OIDC Federation, I opted for a slightly different approach though.
