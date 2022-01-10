@@ -6,3 +6,5 @@ categories: isva
 tags: 
 author: Tom Bosmans
 ---
+
+<!-- [Link]({{ site.baseurl }}{% link _posts/2012-11-30-3.-install-tivoli-directory-server.md %} "Install Tivoli Directory server"). -->
