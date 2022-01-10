@@ -51,3 +51,9 @@
 #share-buttons > div.linkedin > svg {height: 19px; margin-top: 7px;}
 #share-buttons > div.pinterest > svg {height: 20px; margin-top: 9px;}
 #share-buttons > div.mail > svg {height: 14px; margin-top: 11px;}
+
+/**
+* Pagination
+**/
+ul.pager { text-align: center; list-style: none; }
+ul.pager li {display: inline;border: 1px solid black; padding: 10px; margin: 5px;}
