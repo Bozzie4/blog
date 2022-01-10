@@ -1,0 +1,86 @@
+rewrite ^/blog.nsf/dx/curriculum-vitae.htm /about/ permanent;
+rewrite ^/blog.nsf/dx/16032021145407GASJBD.htm /2021/03/16/content-security-policy-with-nonce-in-isva-for-junction-cookie.html permanent;
+rewrite ^/blog.nsf/dx/19042021154324GASJ4P.htm /2021/04/19/binance.html permanent;
+rewrite ^/blog.nsf/dx/json.stringify-in-isam.htm /2020/10/30/json.stringify-in-isam.html permanent;
+rewrite ^/blog.nsf/dx/fedora-and-notes-client.htm /2020/03/26/fedora-31-and-notes-client.html permanent;
+rewrite ^/blog.nsf/dx/isam-do-not-use-lacp-bonding-on-the-management-interface.htm /2019/10/15/do-no-use-lacp-bonding-on-the-management-interface.html permanent
+rewrite ^/blog.nsf/dx/isam-spnego-configuration.htm /2019/09/11/isam-spnego-configuration.html permanent;
+rewrite ^/blog.nsf/dx/virtual-host-junctions-and-federation-on-isam.htm /2019/08/09/virtual-host-junctions-and-federation-on-isam.html permanent;
+
+rewrite ^/blog.nsf/dx/the-only-correct-way-to-setup-the-isam-rte-with-basic-users-for-the-userlookuphelper.htm
+rewrite ^/blog.nsf/dx/27042019215050GASRAB.htm
+rewrite ^/blog.nsf/dx/isam-with-virtualbox-and-vagrant-for-development.htm
+
+---
+rewrite ^/blog.nsf/dx/using-atom-as-text-editor.htm
+rewrite ^/blog.nsf/dx/logout-everywhere-for-oidcoauth2-on-isam.htm
+rewrite ^/blog.nsf/dx/oauth-and-openid-connect-provider-configuration-for-reverse-proxy-instances-reuse-acl-option.htm
+rewrite ^/blog.nsf/dx/add-a-header-x-lconn-userid-to-all-requests-in-connections.htm
+rewrite ^/blog.nsf/dx/ibm-cloud-private-installation-filebeat-problem-centos7.htm
+rewrite ^/blog.nsf/dx/synology-tftp-server-for-pxe-boot.htm
+rewrite ^/blog.nsf/dx/letsencrypt-certificates-for-my-own-test-servers.htm
+rewrite ^/blog.nsf/dx/websphere-liberty-docker-on-synology-nas.htm
+rewrite ^/blog.nsf/dx/how-to-convert-notes-names-to-email-addresses-in-the-notes-client..htm
+rewrite ^/blog.nsf/dx/vmware-workstation-command-line.htm
+rewrite ^/blog.nsf/dx/ibm-connections-communities-replay-events.htm
+rewrite ^/blog.nsf/dx/custom-dynamic-dns-on-ubiquity-router-with-domaindiscount24.com.htm
+rewrite ^/blog.nsf/dx/trying-out-domino-data-services-with-chart.js.htm
+rewrite ^/blog.nsf/dx/check-limits-on-open-files-for-running-processes.htm
+rewrite ^/blog.nsf/dx/dkim-deployed-on-my-mail-servers.htm
+rewrite ^/blog.nsf/dx/server-outage.htm
+rewrite ^/blog.nsf/dx/kubernetes-and-dns.htm
+---
+
+rewrite ^/blog.nsf/dx/security-reverse-proxy-with-connections-forcing-all-trafic-through-the-interservice-url.htm
+rewrite ^/blog.nsf/dx/ccm-installation-problems-with-connections-5.5-connections-admin-password-changes.htm
+rewrite ^/blog.nsf/dx/sametime-business-cards-from-connections.htm
+rewrite ^/blog.nsf/dx/connections-and-file-indexing.htm
+rewrite ^/blog.nsf/dx/how-to-determine-a-websphere-server-.htm
+rewrite ^/blog.nsf/dx/lets-encrypt-certifates-for-domino-part-2-renew-certificates-updated.htm
+rewrite ^/blog.nsf/dx/remove-unwanted-basic-authentication-prompts-in-connections.htm
+---
+rewrite ^/blog.nsf/dx/installation-sametime-9-on-linux-the-meeting-server-updated.htm
+rewrite ^/blog.nsf/dx/3.-install-tivoli-directory-server.htm
+rewrite ^/blog.nsf/dx/19122012152320TBOJVM.htm
+rewrite ^/blog.nsf/dx/19122012152304TBOJVG.htm
+rewrite ^/blog.nsf/dx/19122012151226TBOJNU.htm
+---
+rewrite ^/blog.nsf/dx/remove-unwanted-basic-authentication-prompts-in-connections.htm
+rewrite ^/blog.nsf/dx/lets-encrypt-tls-certificate-in-domino.htm
+rewrite ^/blog.nsf/dx/how-to-reset-all-custom-themes-in-connections-communities-to-default.htm
+rewrite ^/blog.nsf/dx/connections-cognos-for-metrics-and-oracle-11-rac-cluster.htm
+rewrite ^/blog.nsf/dx/open-office-multi-monitor-display.htm
+rewrite ^/blog.nsf/dx/default-nextgen-theme-is-not-displayed-after-performing-a-ibm-connections-5-silent-installation.htm
+rewrite ^/blog.nsf/dx/how-to-stop-all-running-websphere-servers-together-with-the-nodeagent-connections.htm
+rewrite ^/blog.nsf/dx/get-and-set-application-security-on-connections-5.0.htm
+rewrite ^/blog.nsf/dx/installing-cent-os-7-on-vmware.htm
+rewrite ^/blog.nsf/dx/pure-tds-image-appears-broken.htm
+rewrite ^/blog.nsf/dx/how-to-show-your-organization-tree-structure-as-separate-profile-types-in-connections-profiles-part-1.htm
+rewrite ^/blog.nsf/dx/how-to-show-your-organization-tree-structure-as-separate-profile-types-in-connections-profiles-part-2.htm
+rewrite ^/blog.nsf/dx/connections-4.5-with-ccm-if-you-installed-ccm-but-have-not-configured-it-stuff-is-broken.htm
+rewrite ^/blog.nsf/dx/ibm-packaging-utility.htm
+rewrite ^/blog.nsf/dx/regular-expression-to-extract-the-common-name-from-an-ldap-dn.htm
+rewrite ^/blog.nsf/dx/installation-manager-use-the-online-repositories.htm
+rewrite ^/blog.nsf/dx/sametime-9-meeting-server-recording-on-linux-change-the-username.htm
+rewrite ^/blog.nsf/dx/autostart-the-sametime-websphere-servers.htm
+rewrite ^/blog.nsf/dx/installation-sametime-9-on-linux-the-sametime-proxy.htm
+rewrite ^/blog.nsf/dx/sametime-9-screen-sharing-on-linux.htm
+rewrite ^/blog.nsf/dx/add-disk-to-running-linux-virtual-machine-vmware-workstation.htm
+rewrite ^/blog.nsf/dx/udev-persistent-net-rules-on-centos.htm
+rewrite ^/blog.nsf/dx/domino-9-setup-for-sametime-silent-setup.htm
+rewrite ^/blog.nsf/dx/domino-9-setup-for-sametime.htm
+rewrite ^/blog.nsf/dx/install-sametime-community-server-9.htm
+rewrite ^/blog.nsf/dx/configure-sametime-system-console-ldap-configuration.htm
+rewrite ^/blog.nsf/dx/install-db2-v10.1.htm
+rewrite ^/blog.nsf/dx/installation-sametime-9-on-linux-the-system-console.htm
+rewrite ^/blog.nsf/dx/sametime-proxy-and-webseal.htm
+rewrite ^/blog.nsf/dx/connections-tdi.htm
+rewrite ^/blog.nsf/dx/jython-files-for-webseal-integration.htm
+rewrite ^/blog.nsf/dx/failed-metrics-update-when-connections-4.0-is-installed-without-cognos.htm
+rewrite ^/blog.nsf/dx/set-the-application-security-on-connections-4.5-applications-updated.htm
+rewrite ^/blog.nsf/dx/set-the-application-security-on-the-connections-applications-updated.htm
+rewrite ^/blog.nsf/dx/quickr-domino-on-linux-problem.htm
+rewrite ^/blog.nsf/dx/27012013205401STARCB.htm
+rewrite ^/blog.nsf/dx/sametime-in-a-box.htm
+rewrite ^/blog.nsf/dx/install-domino-9-beta-64-bit-on-centos.htm
+rewrite ^/blog.nsf/dx/(.*) / temporary;
