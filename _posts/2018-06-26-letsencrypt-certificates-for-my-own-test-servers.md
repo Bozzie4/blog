@@ -8,7 +8,7 @@ author: Tom Bosmans
 ---
 Yes, it's a bit over the top to use Let's Encrypt certificates for test systems, where a self-signed certificate would serve a similar purpose.
 Furthermore, a Let's Encrypt certificate has a short lifetime and needs to be replaced every 3 months.  
-  
+<!--more-->
 But since Let's Encrypt brought wild-card certificates to us fairly recently (march 2018), there is an advantage here.
 You only need this single certificate and you can use it on all your systems.
 Of course, in most case you don't want to use wild-card certificates, but for my case (non-production test systems) , this is perfectly valid.  
@@ -20,7 +20,7 @@ The mechanism that is used, is similar to other verification mechanisms like DKI
 My usecase here is a test environment running ISAM - IBM Security Access Manager <https://www.ibm.com/us-en/marketplace/access-management>.
 Not having to trust the signer each time I access a page with a self-signed certificate , is a huge plus when demoing a solution :-)  
 
-<!--more-->
+
 
 ### 1. Prerequisites
 

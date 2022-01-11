@@ -13,10 +13,9 @@ This will involve setting up the Synology as TFTP server , supplying the correct
   
 The official documentation from Synology is woefully inadequate to get PXE up and running, it is missing a number of vital steps.  
 (<https://www.synology.com/en-us/knowledgebase/DSM/tutorial/General/How_to_implement_PXE_with_Synology_NAS>)  
-<!--more-->
-
 
 ## Configure TFTP on Synology
+
 Luckily, there are other sources on the internet.
 
 Prepare a shared folder/volume. In my case, I have a shared volume named "shared" , where I created a folder "PXEBOOT"  

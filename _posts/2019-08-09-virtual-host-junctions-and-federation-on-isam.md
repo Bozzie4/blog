@@ -6,19 +6,16 @@ categories: isva
 tags: isam vhj junction ibm oidc mga tpj
 author: Tom Bosmans
 ---
-I recently struggled with a setup of an OIDC federation setup on IBM Security Access Manager.  
-  
-Instead of using standard, transparant path junctions, I was now using Virttual Host Junctions.  
-And I could not get the federation to work.  
-  
-After a while, the penny dropped , and I realised that the /mga junction is not avaiable in the Virtual host junction.
+I recently struggled with a setup of an OIDC federation setup on IBM Security Access Manager.
+Instead of using standard, transparent path junctions, I was now using Virtual Host Junctions.
+And I could not get the federation to work.
+
+After a while the penny dropped. I realised that the `/mga junction is not avaiable in the Virtual host junction.
 Which I should have realised from the beginning of course...  
   
 So there's 2 options  
 - match-vhj-first and session sharing
 - single federation per Reverse Proxy instance and session sharing
-
-<!--more-->
 
 # match-vhj-first and session sharing
   

@@ -6,16 +6,14 @@ categories: isva
 tags: isam kerberos spnego 9.0.6 webseal
 author: Tom Bosmans
 ---
-
 SPNEGO challenge when reverse dns lookup does not match the requested hostname.
-The challenge with SPNEGO or rather the Kerberos implementation on ISAM is that it depends on reverse DNS lookups (on the ip address) by default to verify that the hostname you want to connect to.  
+The challenge with SPNEGO or rather the Kerberos implementation on ISAM is that it depends on reverse DNS lookups (on the ip address) by default to verify that the hostname you want to connect to.
+
 This means that even though you have keytabs for the hostname you connect to, the SSO will fail if the reverse dns lookup returns another hostname for that IP address.  
   
 Typically , you'll see errors in your log similar to this :  
 
     483    2019-09-10-17:13:53.304+02:00I----- 0x30923082 webseald ERROR bst general amstli.c 2764 0x7f55c50de700 -- HPDST0130E  The security service function gss_accept_sec_context returned the error 'Request ticket server HTTP/realservername.domain.com@AD not found in keytab (ticket kvno 3)' (code 0x96c73a23/-1765328349).
-
-<!--more-->
 
 ## Resolution
 

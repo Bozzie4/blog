@@ -215,12 +215,12 @@ To change the look and feel of the Profile page, we can further limit what widge
   
 Default profile display:
 
-![Image:How to show your Organization tree structure as separate Profile types in Connections Profiles (part 2)](/assets/img/conn_profiles/theme2_M2?OpenElement)  
+![Image:How to show your Organization tree structure as separate Profile types in Connections Profiles (part 2)](/assets/img/conn_profiles/theme2_M2.jpg)  
   
 The areas indicated in red , will be disabled for the Organization profile type, as you see in the picture below.  
 Organization type display:
 
-![Image:How to show your Organization tree structure as separate Profile types in Connections Profiles (part 2)](/assets/img/conn_profiles/theme2_M3?OpenElement)  
+![Image:How to show your Organization tree structure as separate Profile types in Connections Profiles (part 2)](/assets/img/conn_profiles/theme2_M3.jpg)  
   
 The tabs shown in this profile, are different from the default profile, as you can see. No background tab, no status updates tab.  
   

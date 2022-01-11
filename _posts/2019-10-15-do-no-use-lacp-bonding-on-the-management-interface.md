@@ -6,17 +6,15 @@ categories: isva
 tags: isam network lacp bonding hardware-appliance
 author: Tom Bosmans
 ---
-The isam appliances allow you to use bonding or network aggregation ([https://www.ibm.com/support/knowledgecenter/SSPREK\_9.0.0/com.ibm.isam.doc/admin/task/tsk\_cfg\_aggregated\_int.html](https://www.ibm.com/support/knowledgecenter/SSPREK_9.0.0/com.ibm.isam.doc/admin/task/tsk_cfg_aggregated_int.html)).  
-  
+The isam appliances allow you to use bonding or network aggregation (<https://www.ibm.com/support/knowledgecenter/SSPREK_9.0.0/com.ibm.isam.doc/admin/task/tsk_cfg_aggregated_int.html>).<!--more-->
+
 This is a good idea for the "data" interfaces, IF  
 - you are using the hardware appliance  
 - have only a single network you connect to (single subnet)  
 - you have a need for higher total throughput  
 - your network switch supports LACP ( 802.3ad )
 
-  
 It is also possible to setup Dynamic Link Aggregation (lacp) for the management interfaces - although you can use the interfaces on the hardware appliance for whatever you want them to do, the first 2 are marked on the box as "management".
-<!--more-->
 
 It sounded like a good idea to do this - create a bond between the first 2 interfaces (albeit a bit overkill, because there is no need for the higher throughput on the management interfaces).  
 

@@ -15,8 +15,7 @@ Please note that I'm not sure if this would work on any Synology, though. I thin
 Install the Docker package on your synology nas using the Package Center.  
 
 ![Docker interface](/assets/img/liberty_M2.gif)  
- 
-  
+
 Start Docker once it's installed. In the Registry, you can search for "liberty". Use the "Download" button to download the image .  
   
 The synology uses Docker hub, and it's this version you want to download :  

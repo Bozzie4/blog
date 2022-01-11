@@ -6,33 +6,27 @@ categories: isam
 tags: isam oidc oauth authorization pkce rememberme infomap logout single-signoff-uri webseal
 author: Tom Bosmans
 ---
-## Single sign on
-  
 We have an environment where multiple websites are configured to use OIDC authentication (authorization code flow) to an IBM ISAM acting as the Idp (Identity Provider).  
-All these websites expect different scopes in their tokens (eg. access tokens and id tokens) .  
-  
+All these websites expect different scopes in their tokens (eg. access tokens and id tokens).
 Of course, the user can also use multiple devices (browsers) to access the sites.  
-  
+
 The IDP thus can hand out a number of different tokens for a single user.  
-  
+
 We also created a custom "Remember Me" function ; that relies on an Oauth access token stored in a cookie (more on that some other time).  
   
 So a user effectively has single sign on between all the websites now : every time a new access token is requested (eg. with a different scope); the user is redirected to the idp. But because of the "Remember Me" cookie, the user is logged on automatically to the idp. The idp then hands out the new access token.   
   
 The challenge in this case now, is to implement a Logout function, that not only invalidates the current access token in use for that particular website; but also all other active tokens (access tokens, refresh tokens; ...).
 
-<!--more-->
-
 ## Infomap
  
 We want to terminate ALL active tokens (from all different applications (client_id), but also from all logged in devices - **logout everywhere**.  
   
-To remove all tokens for a particular (logged in) user; there are methods in the API  
+To remove all tokens for a particular (logged in) user; there are methods in the API:
 
     OAuthMappingExtUtils.deleteAllTokensForUser(username);  
   
 That would do what we need.  Note that this removes the Oauth tokens that exist for the user across ALL devices the user is using.  
- 
 
 ## WebSeal's Single-signoff-uri
   
@@ -46,14 +40,13 @@ There are four different mechanisms that can terminate a WebSEAL session:
   
 When the WebSeal session terminates, it sends (GET) requests to the url's you configure here; including cookies and headers from the incoming request.  
 By default (after you've configure the OIDC and API Connect features); there's an entry already for Oauth:  
-  
+
     single-signoff-uri = /mga/sps/oauth/oauth20/logout  
-  
+
 So adding a `single-signoff-uri` that points to our custom infomap; would be triggered when the WebSeal session terminates ...  
 The problem with this configuration in our scenario; is that it would mean that every time you are logged out of the IdP, it would trigger the logout mechanism . We only want to trigger it when the user clicks "Logout" !  
   
 <https://www.ibm.com/support/knowledgecenter/SSPREK_9.0.6/com.ibm.isam.doc/wrp_config/concept/con_single_signoff_overvw.html>
-  
 
 ## Logout everywhere
 

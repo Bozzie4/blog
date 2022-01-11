@@ -10,6 +10,10 @@ source "https://rubygems.org"
 gem "jekyll", ">= 4.2.1"
 # This is the default theme for new Jekyll sites. You may change this to anything you like.
 gem "minima", "~> 2.5"
+
+# Prereq
+gem "match_regex"
+
 # new theme
 #gem "beautiful-jekyll-theme", "5.0.0"
 #gem "minimal-mistakes-jekyll"
@@ -24,6 +28,7 @@ group :jekyll_plugins do
   gem 'jekyll-feed'
   gem 'jekyll-seo-tag'
   gem 'jekyll-archives'
+
 end
 
 # Windows and JRuby does not include zoneinfo files, so bundle the tzinfo-data gem

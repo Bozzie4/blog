@@ -32,19 +32,19 @@ I can link users' profiles to his organization's profile,...
   
 Notice the Report-to-Chain widget, which shows the hierarchy for the organization...  
   
-![Image:How to show your Organization tree structure as separate Profile types in Connections Profiles (part 1)](/assets/img/conn_profiles/theme_M2.gif)  
+![Image:How to show your Organization tree structure as separate Profile types in Connections Profiles (part 1)](/assets/img/conn_profiles/theme_M2.jpg)  
   
 And what it was all about in the first place, I can show the organization tree, using the out of the box Reporting Structure feature in Connections...
 
-![Image:How to show your Organization tree structure as separate Profile types in Connections Profiles (part 1)](/assets/img/conn_profiles/theme_M3.gif)
+![Image:How to show your Organization tree structure as separate Profile types in Connections Profiles (part 1)](/assets/img/conn_profiles/theme_M3.jpg)
 
 Because the organizations are stored as profiles, the standard profile search applies. So if I do a search on keyword, "marketing", I get the marketing departments together with the actual people. Visually, it's pretty easy to distinguish them.
 
-![Image:How to show your Organization tree structure as separate Profile types in Connections Profiles (part 1)](/assets/img/conn_profiles/theme_M4.gif)  
+![Image:How to show your Organization tree structure as separate Profile types in Connections Profiles (part 1)](/assets/img/conn_profiles/theme_M4.jpg)  
   
 Also in the Full text search over Connections, the results will appear :  
 
-![Image:How to show your Organization tree structure as separate Profile types in Connections Profiles (part 1)](/assets/img/conn_profiles/theme_M5.gif)  
+![Image:How to show your Organization tree structure as separate Profile types in Connections Profiles (part 1)](/assets/img/conn_profiles/theme_M5.jpg)  
 
 OK, now on to how to actually do this ....  
   

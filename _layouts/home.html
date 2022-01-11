@@ -9,26 +9,34 @@ layout: default
   {{ content }}
 
   {%- if paginator.posts.size > 0 -%}
-    <!-- h2 class="post-list-heading">{{ page.list_title | default: "Blog Posts" }}</h2 -->
-    <ul class="post-list">
+    <div class="post-list-tilegroup">
       {%- for post in paginator.posts -%}
-      <li>
+        {%- capture post_first_image -%}
+            {%- assign hero_image = post.content | match_regex: '<img .*?src="([^"]+)"' -%}
+            {%- if hero_image != nil -%}
+               {{ hero_image | strip }}
+            {%- endif -%}
+        {% endcapture %}
+      <div class="post-list-tile col-auto">
         {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-        <span class="post-meta">{{ post.date | date: date_format }}</span>
+        <span class="post-meta">{{ post.date | date: date_format }} <a href="/category/{{ post.categories | first }}/index.html">{{ post.categories | first }}</a></span>
         <h3>
           <a class="post-link" href="{{ post.url | relative_url }}">
             {{ post.title | escape }}
           </a>
         </h3>
+        {% if post_first_image == nil or post_first_image == "" %}
+
+        {% else %}
+          <img src="{{ post_first_image }}" class="img-tile" width="100px">
+        {% endif %}
         {%- if site.show_excerpts -%}
           {{ post.excerpt }}
-          {%- if post.excerpt != post.content -%}
-            <a href="{{ site.baseurl }}{{ post.url }}">Read more</a>
-          {%- endif -%}
+          <a href="{{ site.baseurl }}{{ post.url }}">Read more ...</a>
         {%- endif -%}
-      </li>
+      </div>
       {%- endfor -%}
-    </ul>
+    </div>
   {%- endif -%}
 
       <!--
