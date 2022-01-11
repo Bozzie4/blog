@@ -7,13 +7,13 @@ tags: letsencrypt isam dns webseal 9.0.5 certificates tls ssl ansible free
 author: Tom Bosmans
 ---
 Yes, it's a bit over the top to use Let's Encrypt certificates for test systems, where a self-signed certificate would serve a similar purpose.
-Furthermore, a Let's Encrypt certificate has a short lifetime and needs to be replaced every 3 months.  
-<!--more-->
+Furthermore, a Let's Encrypt certificate has a short lifetime and needs to be replaced every 3 months.
+
 But since Let's Encrypt brought wild-card certificates to us fairly recently (march 2018), there is an advantage here.
 You only need this single certificate and you can use it on all your systems.
 Of course, in most case you don't want to use wild-card certificates, but for my case (non-production test systems) , this is perfectly valid.  
 <https://community.letsencrypt.org/t/acme-v2-and-wildcard-certificate-support-is-live/55579>  
-  
+
 To use wildcard certificates, you must use the **DNS challenge** (instead of the more traditional https challenge that Let's encrypt uses for verify ).
 The mechanism that is used, is similar to other verification mechanisms like DKIM for smtp (see [DKIM deployed on my mailservers]({{ site.baseurl }}{% link _posts/2017-06-16-dkim-deployed-on-my-mail-servers.md %}) )  
   

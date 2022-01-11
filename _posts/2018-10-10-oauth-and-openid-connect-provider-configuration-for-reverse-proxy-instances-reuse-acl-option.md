@@ -6,10 +6,10 @@ categories: isam
 tags: federation isam oauth oidc openid webseal
 author: Tom Bosmans
 ---
-I have multiple reverse proxy instances configured on an appliance, and recently added a new one.  
-  
-I performed the **"Oauth and OpenID Connect Provider configuration"**, and did not select the options "Reuse ACL" nor "Reuse Certificates" .  
-  
+I have multiple reverse proxy instances configured on an appliance, and recently added a new one.
+
+I performed the **"Oauth and OpenID Connect Provider configuration"**, and did not select the options "Reuse ACL" nor "Reuse Certificates".
+
 After that, I noticed that my OpenID authentication no longer worked correctly on the other instances.  
 The reason was that the ACL's for the objects in `/mga/sps/oauth/oauth20/` disappeared .  
   
@@ -20,4 +20,4 @@ What actually happens is easy to follow in the `autocfg__oauth.log` file in the 
 If reuse acl is not checked, it will first detach the ACL's from all objects , delete the ACL and then add it again, but only for the reverse proxy where your run the configuration .....  
 So you loose all configuration that uses the isam_oauth_* ACL's in the other instances.
 
-Moral of the story : **always** enable "Reuse ACL" when running the "Oauth and OpenID Connect Provider configuration"  
+Moral of the story : **always** enable "Reuse ACL" when running the "Oauth and OpenID Connect Provider configuration".
