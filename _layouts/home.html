@@ -8,6 +8,15 @@ layout: default
 
   {{ content }}
 
+  {% if paginator.total_pages > 1 %}
+  <div class="pagination">
+      <a href="{{ site.baseurl }}/index.html">1</a>
+      {% for i in (2..paginator.total_pages) %}
+      <a href="{{ site.baseurl }}/page/{{ i }}/index.html">{{ i }}</a>
+      {% endfor %}
+  </div>
+  {% endif %}
+
   {%- if paginator.posts.size > 0 -%}
     <div class="post-list-tilegroup">
       {%- for post in paginator.posts -%}
@@ -38,12 +47,17 @@ layout: default
       {%- endfor -%}
     </div>
   {%- endif -%}
-
-      <!--
-    Showing buttons to move to the next and to the previous list of posts (pager buttons).
+  <!--
+    page navigation buttens.
   -->
   {% if paginator.total_pages > 1 %}
-  <ul class="pager">
+  <div class="pagination">
+      <a href="{{ site.baseurl }}/index.html">1</a>
+      {% for i in (2..paginator.total_pages) %}
+      <a href="{{ site.baseurl }}/page/{{ i }}/index.html">{{ i }}</a>
+      {% endfor %}
+  </div>
+<!--  <ul class="pager">
       {% if paginator.previous_page %}
       <li class="previous">
           <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; Newer Posts</a>
@@ -54,7 +68,7 @@ layout: default
           <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older Posts &rarr;</a>
       </li>
       {% endif %}
-  </ul>
+  </ul> -->
   {% endif %}
 
   <div class="tagcloud">

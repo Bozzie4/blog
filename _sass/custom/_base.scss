@@ -55,8 +55,28 @@
 /**
 * Pagination
 **/
-ul.pager { text-align: center; list-style: none; }
-ul.pager li {display: inline;border: 1px solid black; padding: 10px; margin: 5px;}
+// ul.pager { text-align: center; list-style: none; }
+//ul.pager li {display: inline;border: 1px solid black; padding: 10px; margin: 5px;}
+.pagination {
+   display: inline-block;
+   position: relative;
+   left: 33%;
+}
+
+.pagination a {
+  color: black;
+  float: left;
+  padding: 8px 16px;
+  text-decoration: none;
+  transition: background-color .3s;
+}
+/* Style the active/current link */
+.pagination a.active {
+  background-color: dodgerblue;
+  color: white;
+}
+/* Add a grey background color on mouse-over */
+.pagination a:hover:not(.active) {background-color: #ddd;}
 
 /**
 * Nicer home page tiles
@@ -70,13 +90,13 @@ ul.pager li {display: inline;border: 1px solid black; padding: 10px; margin: 5px
     position: relative;
     display: flex;
     flex-direction: column;
-    min-width: 90px;
+    min-width: 320px;
     word-wrap: break-word;
     background-color: #fff;
     background-clip: border-box;
     border: 1px solid rgba(0,0,0,0.125);
     border-radius: .4rem;
-    width: 21.5%;
+    width: 23%;
     padding: 4px;
 }
 
