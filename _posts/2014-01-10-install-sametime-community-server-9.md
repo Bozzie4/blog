@@ -3,7 +3,7 @@ layout: post
 title:  "Install Sametime Community Server 9"
 date:   2014-01-10 14:25:30 +0100
 categories: sametime
-tags: domino sametime community centos 32bit linux
+tags: domino sametime community centos 32bit linux ssc
 author: Tom Bosmans
 ---
 **Root required for installation**
@@ -15,8 +15,8 @@ Prerequisites :
 
 *   DB2 [Install DB2 v10.1]({{ site.baseurl }}{% link _posts/2014-01-07-install-db2-v10.1.md %} "Install DB2")
 *   An LDAP server [Install TDS server]({{ site.baseurl }}{% link _posts/2012-11-30-3.-install-tivoli-directory-server.md %} "Install Tivoli Directory server")
-*   Sametime System Console [Install the Sametime System Console]({{ site.baseurl }}{% link _posts/2014-01-07-installation-sametime-9-on-linux-the-system-console.md "Install the Sametime System Console")
-*   LDAP deployment [Configure LDAP in the SSC](configure-sametime-system-console-ldap-configuration.htm "configure-sametime-system-console-ldap-configuration.htm")
+*   Sametime System Console [Install the Sametime System Console]({{ site.baseurl }}{% link _posts/2014-01-07-installation-sametime-9-on-linux-the-system-console.md %} "Install the Sametime System Console")
+*   LDAP deployment [Configure LDAP in the SSC]({{ site.baseurl }}{% link _posts/2014-01-10-configure-sametime-system-console-ldap-configuration.md %} "Configure LDAP in the SSC")
   
 I have not been able to install Sametime correctly on a CentOS 64 bit server. So CentOS 32 bit (minimal install) is what I use here.  
 
@@ -491,4 +491,4 @@ The installation should go like this :
 > ./setuplinux.bin -silent -options /mnt/hgfs/hostroot/local/Doc/INSTALL/sametime9/community/options-unix-ssc.txt -is:log /tmp/installlog.txt  
   
   
-However all installation modes fail after installing 90% (so also ./setuplinux.bin and ./setuplinux.bin -console )
+However all installation modes fail after installing 90% (so also `./setuplinux.bin` and `./setuplinux.bin -console` )

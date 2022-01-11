@@ -165,4 +165,4 @@ So far so good. This all seems to work just fine.
 
     Installed com.ibm.lotus.sametime.systemconsoleserver_9.0.0.20131109_1650 to the /opt/IBM/SametimeServer directory.
 
-Continue here : [Configure the Sametime System Console]({{ site.baseurl }}{% link _posts/2014-01-10-configure-sametime-system-console-ldap-configuration.md "Configure the Sametime System Console")  
+Continue here : [Configure the Sametime System Console]({{ site.baseurl }}{% link _posts/2014-01-10-configure-sametime-system-console-ldap-configuration.md  %} "Configure the Sametime System Console")  
