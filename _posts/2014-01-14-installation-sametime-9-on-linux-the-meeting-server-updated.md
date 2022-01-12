@@ -49,7 +49,7 @@ Make sure you installed :
 
 *   DB2 V10.1 (as per this blog post : [install-db2-v10.1.htm](install-db2-v10.1.htm "install-db2-v10.1.htm")
 *   LDAP server : [TDS installation](3.-install-tivoli-directory-server.htm "3.-install-tivoli-directory-server.htm")
-*   System console : [Sametime System console](installation-sametime-9-on-linux-the-system-console.htm "installation-sametime-9-on-linux-the-system-console.htm")
+*   System console : [Sametime System console]({{ site.baseurl }}{% link _posts/2014-01-07-installation-sametime-9-on-linux-the-system-console.md %} )
 *   Configured security in System Console : [Configure LDAP](configure-sametime-system-console-ldap-configuration.htm "configure-sametime-system-console-ldap-configuration.htm")  
     
 Create the user you want to run the environment with .  
@@ -192,7 +192,7 @@ The Sametime system console needs to know about the newly created database.
 
 Open the Sametime System Console , on <https://sametimeserver:8701/ibm/console>
 
-Log in with the WebSphere Administrator, in my case named dmgrwasadmin (in the installation of the System Console [Installation of the Sametime System Console](installation-sametime-9-on-linux-the-system-console.htm "installation-sametime-9-on-linux-the-system-console.htm"))
+Log in with the WebSphere Administrator, in my case named dmgrwasadmin (in the installation of the System Console [Installation of the Sametime System Console]({{ site.baseurl }}{% link _posts/2014-01-07-installation-sametime-9-on-linux-the-system-console.md %} ))
 
 Navigate to **Sametime System Console/Sametime Prerequisites/Connect to Database**
 
@@ -225,7 +225,7 @@ Create deployment plan
 
 Open the Sametime System Console , on https://:8701/ibm/console
 
-Log in with the WebSphere Administrator, in my case named dmgrwasadmin (in the installation of the System Console [Installation of the Sametime System Console](installation-sametime-9-on-linux-the-system-console.htm "installation-sametime-9-on-linux-the-system-console.htm"))
+Log in with the WebSphere Administrator, in my case named dmgrwasadmin (in the installation of the System Console [Installation of the Sametime System Console]({{ site.baseurl }}{% link _posts/2014-01-07-installation-sametime-9-on-linux-the-system-console.md %} ))
 
 Navigate to **Sametime System Console/Sametime Guided Activities/Install Sametime Meeting Server**
 

@@ -31,7 +31,7 @@ This result it that you'll have the "Test Password" and "Change Password" action
 
 ![Image:managed systems](/assets/img/beyondtrust/beyondtrust_managedaccounts.PNG) 
 
-> ** Warning **
+> **Warning**
 > Make sure you've configured a separate user in ISVA (under Management Authorization) that has enough rights to reset the admin@local password !
 >  It has happened to me that the password change succeeded on the ISVA appliance but was not stored in BeyondTrust because an error occured mid-process.
 > 
