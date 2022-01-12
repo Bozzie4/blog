@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+{% capture homeurl %}{{site.baseurl}}/index.html{% endcapture %}
 <div class="home">
   {%- if page.title -%}
     <h1 class="page-heading">{{ page.title }}</h1>
@@ -8,22 +9,15 @@ layout: default
 
   {{ content }}
 
-  {% if paginator.total_pages > 1 %}
-  <div class="pagination">
-      <a href="{{ site.baseurl }}/index.html">1</a>
-      {% for i in (2..paginator.total_pages) %}
-      <a href="{{ site.baseurl }}/page/{{ i }}/index.html">{{ i }}</a>
-      {% endfor %}
-  </div>
-  {% endif %}
+  {%- include tb-paginator.html -%}
 
   {%- if paginator.posts.size > 0 -%}
     <div class="post-list-tilegroup">
       {%- for post in paginator.posts -%}
-        {%- capture post_first_image -%}
-            {%- assign hero_image = post.content | match_regex: '<img .*?src="([^"]+)"' -%}
-            {%- if hero_image != nil -%}
-               {{ hero_image | strip }}
+        {%- capture paginator_first_image -%}
+            {%- assign paginator_hero_image = post.content | match_regex: '<img .*?src="([^"]+)"' -%}
+            {%- if paginator_hero_image != nil -%}
+               {{ paginator_hero_image | strip }}
             {%- endif -%}
         {% endcapture %}
       <div class="post-list-tile col-auto">
@@ -34,10 +28,10 @@ layout: default
             {{ post.title | escape }}
           </a>
         </h3>
-        {% if post_first_image == nil or post_first_image == "" %}
+        {% if paginator_first_image == nil or paginator_first_image == "" %}
 
         {% else %}
-          <img src="{{ post_first_image }}" class="img-tile" width="100px">
+          <img src="{{ paginator_first_image }}" class="img-tile" width="100px">
         {% endif %}
         {%- if site.show_excerpts -%}
           {{ post.excerpt }}
@@ -47,16 +41,8 @@ layout: default
       {%- endfor -%}
     </div>
   {%- endif -%}
-  <!--
-    page navigation buttens.
-  -->
-  {% if paginator.total_pages > 1 %}
-  <div class="pagination">
-      <a href="{{ site.baseurl }}/index.html">1</a>
-      {% for i in (2..paginator.total_pages) %}
-      <a href="{{ site.baseurl }}/page/{{ i }}/index.html">{{ i }}</a>
-      {% endfor %}
-  </div>
+
+    {%- include tb-paginator.html -%}
 <!--  <ul class="pager">
       {% if paginator.previous_page %}
       <li class="previous">
@@ -69,7 +55,7 @@ layout: default
       </li>
       {% endif %}
   </ul> -->
-  {% endif %}
+
 
   <div class="tagcloud">
 

@@ -1,34 +1,35 @@
 rewrite ^/blog.nsf/dx/curriculum-vitae.htm /about/ permanent;
-rewrite ^/blog.nsf/dx/16032021145407GASJBD.htm /2021/03/16/content-security-policy-with-nonce-in-isva-for-junction-cookie.html permanent;
-rewrite ^/blog.nsf/dx/19042021154324GASJ4P.htm /2021/04/19/binance.html permanent;
-rewrite ^/blog.nsf/dx/json.stringify-in-isam.htm /2020/10/30/json.stringify-in-isam.html permanent;
-rewrite ^/blog.nsf/dx/fedora-and-notes-client.htm /2020/03/26/fedora-31-and-notes-client.html permanent;
-rewrite ^/blog.nsf/dx/isam-do-not-use-lacp-bonding-on-the-management-interface.htm /2019/10/15/do-no-use-lacp-bonding-on-the-management-interface.html permanent
-rewrite ^/blog.nsf/dx/isam-spnego-configuration.htm /2019/09/11/isam-spnego-configuration.html permanent;
-rewrite ^/blog.nsf/dx/virtual-host-junctions-and-federation-on-isam.htm /2019/08/09/virtual-host-junctions-and-federation-on-isam.html permanent;
+rewrite ^/blog.nsf/dx/16032021145407GASJBD.htm /2021/03/content-security-policy-with-nonce-in-isva-for-junction-cookie.html permanent;
+rewrite ^/blog.nsf/dx/19042021154324GASJ4P.htm /2021/04/binance.html permanent;
+rewrite ^/blog.nsf/dx/json.stringify-in-isam.htm /2020/10/json.stringify-in-isam.html permanent;
+rewrite ^/blog.nsf/dx/fedora-and-notes-client.htm /2020/03/fedora-31-and-notes-client.html permanent;
+rewrite ^/blog.nsf/dx/isam-do-not-use-lacp-bonding-on-the-management-interface.htm /2019/10/do-no-use-lacp-bonding-on-the-management-interface.html permanent;
+rewrite ^/blog.nsf/dx/isam-spnego-configuration.htm /2019/09/isam-spnego-configuration.html permanent;
+rewrite ^/blog.nsf/dx/virtual-host-junctions-and-federation-on-isam.htm /2019/08/virtual-host-junctions-and-federation-on-isam.html permanent;
 
-rewrite ^/blog.nsf/dx/the-only-correct-way-to-setup-the-isam-rte-with-basic-users-for-the-userlookuphelper.htm
-rewrite ^/blog.nsf/dx/27042019215050GASRAB.htm
-rewrite ^/blog.nsf/dx/isam-with-virtualbox-and-vagrant-for-development.htm
+#
+/blog.nsf/dx/using-atom-as-text-editor.htm  /2019/02/using-atom-as-text-editor.html
+/blog.nsf/dx/the-only-correct-way-to-setup-the-isam-rte-with-basic-users-for-the-userlookuphelper.htm /2019/08/the-only-correct-way-to-setup-the-isam-rte-with-basic-users.html
+/blog.nsf/dx/27042019215050GASRAB.htm   /2019/04/Download-the-Brave-browser-and-earn-BAT-tokens.html
+/blog.nsf/dx/isam-with-virtualbox-and-vagrant-for-development.htm /2019/03/isam-with-virtualbox-and-vagrant-for-development.html
+/blog.nsf/dx/logout-everywhere-for-oidcoauth2-on-isam.htm  /2019/01/logout-everywhere-for-oidcoauth2-on-isam.html
+/blog.nsf/dx/oauth-and-openid-connect-provider-configuration-for-reverse-proxy-instances-reuse-acl-option.htm   /2018/10/oauth-and-openid-connect-provider-configuration-for-reverse-proxy-instances-reuse-acl-option.html
+/blog.nsf/dx/add-a-header-x-lconn-userid-to-all-requests-in-connections.htm    /2018/08/add-a-header-x-lconn-userid-to-all-requests-in-connections.html
+/blog.nsf/dx/ibm-cloud-private-installation-filebeat-problem-centos7.htm /2018/07/ibm-cloud-private-installation-filebeat-problem-centos7.html
+/blog.nsf/dx/synology-tftp-server-for-pxe-boot.htm /2018/07/synology-tftp-server-for-pxe-boot.html
+#
+/blog.nsf/dx/letsencrypt-certificates-for-my-own-test-servers.htm /2018/06/letsencrypt-certificates-for-my-own-test-servers.html
 
----
-rewrite ^/blog.nsf/dx/using-atom-as-text-editor.htm
-rewrite ^/blog.nsf/dx/logout-everywhere-for-oidcoauth2-on-isam.htm
-rewrite ^/blog.nsf/dx/oauth-and-openid-connect-provider-configuration-for-reverse-proxy-instances-reuse-acl-option.htm
-rewrite ^/blog.nsf/dx/add-a-header-x-lconn-userid-to-all-requests-in-connections.htm
-rewrite ^/blog.nsf/dx/ibm-cloud-private-installation-filebeat-problem-centos7.htm
-rewrite ^/blog.nsf/dx/synology-tftp-server-for-pxe-boot.htm
-rewrite ^/blog.nsf/dx/letsencrypt-certificates-for-my-own-test-servers.htm
-rewrite ^/blog.nsf/dx/websphere-liberty-docker-on-synology-nas.htm
-rewrite ^/blog.nsf/dx/how-to-convert-notes-names-to-email-addresses-in-the-notes-client..htm
-rewrite ^/blog.nsf/dx/vmware-workstation-command-line.htm
-rewrite ^/blog.nsf/dx/ibm-connections-communities-replay-events.htm
-rewrite ^/blog.nsf/dx/custom-dynamic-dns-on-ubiquity-router-with-domaindiscount24.com.htm
-rewrite ^/blog.nsf/dx/trying-out-domino-data-services-with-chart.js.htm
-rewrite ^/blog.nsf/dx/check-limits-on-open-files-for-running-processes.htm
-rewrite ^/blog.nsf/dx/dkim-deployed-on-my-mail-servers.htm
+rewrite ^/blog.nsf/dx/custom-dynamic-dns-on-ubiquity-router-with-domaindiscount24.com.htm /2018/01/custom-dynamic-dns-on-ubiquity-router-with-domaindiscount24.com.html
+rewrite ^/blog.nsf/dx/websphere-liberty-docker-on-synology-nas.htm /2018/06/websphere-liberty-docker-on-synology-nas.html
+rewrite ^/blog.nsf/dx/how-to-convert-notes-names-to-email-addresses-in-the-notes-client..htm /2018/06/how-to-convert-notes-names-to-email-addresses-in-the-notes-client.html
+rewrite ^/blog.nsf/dx/vmware-workstation-command-line.htm /2018/05/vmware-workstation-command-line.html
+rewrite ^/blog.nsf/dx/ibm-connections-communities-replay-events.htm /2018/01/ibm-connections-communities-replay-events.html
+rewrite ^/blog.nsf/dx/trying-out-domino-data-services-with-chart.js.htm /2017/12/trying-out-domino-data-services-with-chart.js.html
+rewrite ^/blog.nsf/dx/check-limits-on-open-files-for-running-processes.htm /2017/11/check-limits-on-open-files-for-running-processes.html
+rewrite ^/blog.nsf/dx/dkim-deployed-on-my-mail-servers.htm /2017/06/dkim-deployed-on-my-mail-servers.html
 rewrite ^/blog.nsf/dx/server-outage.htm
-rewrite ^/blog.nsf/dx/kubernetes-and-dns.htm
+rewrite ^/blog.nsf/dx/kubernetes-and-dns.htm  /2017/04/kubernetes-and-dns.html
 ---
 
 rewrite ^/blog.nsf/dx/security-reverse-proxy-with-connections-forcing-all-trafic-through-the-interservice-url.htm

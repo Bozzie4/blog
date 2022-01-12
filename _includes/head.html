@@ -3,6 +3,20 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- seo -%}
+
+
+
+  {%- capture post_first_image -%}
+        {%- assign hero_image = page.content | match_regex: '<img .*?src="([^"]+)"' -%}
+        {%- if hero_image != nil -%}
+           {{ hero_image | strip }}
+        {%- endif -%}
+ {%- endcapture -%}
+ {% if post_first_image == nil or post_first_image == "" %}
+    <!-- empty -->
+ {% else %}
+  <meta property="og:image" content="{{ site.url }}{{ post_first_image | strip }}">
+ {% endif %}
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
   {%- feed_meta -%}
   {%- if jekyll.environment == 'production' and site.google_analytics -%}

@@ -1,0 +1,20 @@
+<!--
+    page navigation buttens.
+-->
+{% if paginator.total_pages > 1 %}
+<div class="pagination">
+    {% if page.url == homeurl or page.url == site.url %}
+          <a class="active">1</a>
+    {% else %}
+          <a href="{{ site.baseurl }}/index.html">1</a>
+    {% endif %}
+    {% for i in (2..paginator.total_pages) %}
+      {% capture paginatorurl %}{{site.baseurl}}/page/{{ i }}/index.html{% endcapture %}
+      {% if page.url == paginatorurl %}
+         <a class="active">{{ i }}</a>
+      {% else %}
+          <a href="{{ site.baseurl }}/page/{{ i }}/index.html">{{ i }}</a>
+      {% endif %}
+    {% endfor %}
+</div>
+{% endif %}

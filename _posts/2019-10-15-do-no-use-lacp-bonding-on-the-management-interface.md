@@ -6,7 +6,8 @@ categories: isva
 tags: isam network lacp bonding hardware-appliance
 author: Tom Bosmans
 ---
-The isam appliances allow you to use bonding or network aggregation (<https://www.ibm.com/support/knowledgecenter/SSPREK_9.0.0/com.ibm.isam.doc/admin/task/tsk_cfg_aggregated_int.html>).<!--more-->
+The isam appliances allow you to use bonding or network aggregation.
+<!--more-->(<https://www.ibm.com/support/knowledgecenter/SSPREK_9.0.0/com.ibm.isam.doc/admin/task/tsk_cfg_aggregated_int.html>).
 
 This is a good idea for the "data" interfaces, IF  
 - you are using the hardware appliance  
