@@ -52,3 +52,7 @@ In Linux, you could use this :
 
 
 Now, if you use the service to stop your nodeagent, first all servers running on it will be stopped (this does require your dmgr to be up and running, btw).  
+
+## Update
+
+When you use the registered service you can parse options to `stopNode.sh|bat`, so when you add `-stopArgs "-stopservers"` to the wasservice command, the servers will shutdown with the nodeagent and no additional scripts are needed (thanks Christoph Stoettner).

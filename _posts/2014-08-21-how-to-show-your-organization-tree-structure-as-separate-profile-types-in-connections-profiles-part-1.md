@@ -146,6 +146,5 @@ Run the script
     /opt/IBM/TDI/TDISOL/load_photos_from_files.sh  
   
 This concludes the TDI configuration.  
-  
-Part 2 : [How to show your organization tree structure as separate profile types in Connections Profiles (part 2)](({{ site.baseurl }}{% link _posts/2014-08-21-how-to-show-your-organization-tree-structure-as-separate-profile-types-in-connections-profiles-part-2.md %} "How to show your organization tree structure as separate profile types in Connections Profiles (part 2)") 
 
+**Part 2** : [How to show your organization tree structure as separate profile types in Connections Profiles (part 2)]({{ site.baseurl }}{% link _posts/2014-08-21-how-to-show-your-organization-tree-structure-as-separate-profile-types-in-connections-profiles-part-2.md %} "How to show your organization tree structure as separate profile types in Connections Profiles (part 2)")

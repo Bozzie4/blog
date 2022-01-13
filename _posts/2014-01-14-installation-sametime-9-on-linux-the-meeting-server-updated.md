@@ -48,7 +48,7 @@ Disable SELinux (or set it to permissive) :
 Make sure you installed :
 
 *   DB2 V10.1 (as per this blog post : [install-db2-v10.1.htm]({{ site.baseurl }}{% link _posts/2014-01-07-install-db2-v10.1.md %} "Install DB2v10.1")
-*   LDAP server : [TDS installation]{{ site.baseurl }}{% link _posts/2012-11-30-3.-install-tivoli-directory-server.md %} "TDS installation")
+*   LDAP server : [TDS installation]({{ site.baseurl }}{% link _posts/2012-11-30-3.-install-tivoli-directory-server.md %} "TDS installation")
 *   System console : [Sametime System console]({{ site.baseurl }}{% link _posts/2014-01-07-installation-sametime-9-on-linux-the-system-console.md %} )
 *   Configured security in System Console : [Configure LDAP]({{ site.baseurl }}{% link _posts/2014-01-10-configure-sametime-system-console-ldap-configuration.md %} )
     

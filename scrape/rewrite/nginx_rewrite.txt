@@ -40,53 +40,49 @@ rewrite ^/blog.nsf/dx/virtual-host-junctions-and-federation-on-isam.htm /2019/08
 /blog.nsf/dx/remove-unwanted-basic-authentication-prompts-in-connections.htm /2016/04/remove-unwanted-basic-authentication-prompts-in-connections.html
 ---
 /blog.nsf/dx/get-and-set-application-security-on-connections-5.0.htm /2014/12/get-and-set-application-security-on-connections-5.0.html
-
-rewrite ^/blog.nsf/dx/19122012152320TBOJVM.htm /2012/12/1.-Install-CentOS-6.html
-rewrite ^/blog.nsf/dx/19122012152304TBOJVG.htm /2012/12/0.-Introductions.html
-
-rewrite ^/blog.nsf/dx/installation-sametime-9-on-linux-the-meeting-server-updated.htm
-rewrite ^/blog.nsf/dx/3.-install-tivoli-directory-server.htm
-
-rewrite ^/blog.nsf/dx/19122012151226TBOJNU.htm
+/blog.nsf/dx/19122012152320TBOJVM.htm /2012/12/1.-Install-CentOS-6.html
+/blog.nsf/dx/19122012152304TBOJVG.htm /2012/12/0.-Introductions.html
+/blog.nsf/dx/installation-sametime-9-on-linux-the-meeting-server-updated.htm 2014/01/installation-sametime-9-on-linux-the-meeting-server-updated.html
+/blog.nsf/dx/3.-install-tivoli-directory-server.htm /2012/11/3.-install-tivoli-directory-server.html
+/blog.nsf/dx/19122012151226TBOJNU.htm /2012/12/2.-install-db2-for-ibm-directory-server.html
 ---
-rewrite ^/blog.nsf/dx/remove-unwanted-basic-authentication-prompts-in-connections.htm
-rewrite ^/blog.nsf/dx/lets-encrypt-tls-certificate-in-domino.htm
-rewrite ^/blog.nsf/dx/how-to-reset-all-custom-themes-in-connections-communities-to-default.htm
-rewrite ^/blog.nsf/dx/connections-cognos-for-metrics-and-oracle-11-rac-cluster.htm
-rewrite ^/blog.nsf/dx/open-office-multi-monitor-display.htm
-rewrite ^/blog.nsf/dx/default-nextgen-theme-is-not-displayed-after-performing-a-ibm-connections-5-silent-installation.htm
-rewrite ^/blog.nsf/dx/how-to-stop-all-running-websphere-servers-together-with-the-nodeagent-connections.htm
-rewrite ^/blog.nsf/dx/get-and-set-application-security-on-connections-5.0.htm
-rewrite ^/blog.nsf/dx/installing-cent-os-7-on-vmware.htm
-rewrite ^/blog.nsf/dx/pure-tds-image-appears-broken.htm
-rewrite ^/blog.nsf/dx/how-to-show-your-organization-tree-structure-as-separate-profile-types-in-connections-profiles-part-1.htm
-rewrite ^/blog.nsf/dx/how-to-show-your-organization-tree-structure-as-separate-profile-types-in-connections-profiles-part-2.htm
-rewrite ^/blog.nsf/dx/connections-4.5-with-ccm-if-you-installed-ccm-but-have-not-configured-it-stuff-is-broken.htm
-rewrite ^/blog.nsf/dx/ibm-packaging-utility.htm
-rewrite ^/blog.nsf/dx/regular-expression-to-extract-the-common-name-from-an-ldap-dn.htm
-rewrite ^/blog.nsf/dx/installation-manager-use-the-online-repositories.htm
-rewrite ^/blog.nsf/dx/sametime-9-meeting-server-recording-on-linux-change-the-username.htm
-rewrite ^/blog.nsf/dx/autostart-the-sametime-websphere-servers.htm
-rewrite ^/blog.nsf/dx/installation-sametime-9-on-linux-the-sametime-proxy.htm
-rewrite ^/blog.nsf/dx/sametime-9-screen-sharing-on-linux.htm
-rewrite ^/blog.nsf/dx/add-disk-to-running-linux-virtual-machine-vmware-workstation.htm
-rewrite ^/blog.nsf/dx/udev-persistent-net-rules-on-centos.htm
-rewrite ^/blog.nsf/dx/domino-9-setup-for-sametime-silent-setup.htm
-rewrite ^/blog.nsf/dx/domino-9-setup-for-sametime.htm
-rewrite ^/blog.nsf/dx/install-sametime-community-server-9.htm
-rewrite ^/blog.nsf/dx/configure-sametime-system-console-ldap-configuration.htm
-rewrite ^/blog.nsf/dx/install-db2-v10.1.htm
-rewrite ^/blog.nsf/dx/installation-sametime-9-on-linux-the-system-console.htm
-rewrite ^/blog.nsf/dx/sametime-proxy-and-webseal.htm
-rewrite ^/blog.nsf/dx/connections-tdi.htm
-rewrite ^/blog.nsf/dx/jython-files-for-webseal-integration.htm
-rewrite ^/blog.nsf/dx/failed-metrics-update-when-connections-4.0-is-installed-without-cognos.htm
-rewrite ^/blog.nsf/dx/set-the-application-security-on-connections-4.5-applications-updated.htm
-rewrite ^/blog.nsf/dx/set-the-application-security-on-the-connections-applications-updated.htm
-rewrite ^/blog.nsf/dx/quickr-domino-on-linux-problem.htm
-rewrite ^/blog.nsf/dx/27012013205401STARCB.htm
-rewrite ^/blog.nsf/dx/sametime-in-a-box.htm
-rewrite ^/blog.nsf/dx/install-domino-9-beta-64-bit-on-centos.htm
+/blog.nsf/dx/lets-encrypt-tls-certificate-in-domino.htm /2015/12/lets-encrypt-tls-certificate-in-domino.html
+/blog.nsf/dx/how-to-reset-all-custom-themes-in-connections-communities-to-default.htm 2015/09/how-to-reset-all-custom-themes-in-connections-communities-to-default.html
+/blog.nsf/dx/connections-cognos-for-metrics-and-oracle-11-rac-cluster.htm /2015/05/connections-cognos-for-metrics-and-oracle-11-rac-cluster.html
+/blog.nsf/dx/open-office-multi-monitor-display.htm /2015/03/open-office-multi-monitor-display.html
+/blog.nsf/dx/default-nextgen-theme-is-not-displayed-after-performing-a-ibm-connections-5-silent-installation.htm /2015/03/default-nextgen-theme-is-not-displayed-after-performing-a-ibm-connections-5-silent-installation.html
+/blog.nsf/dx/how-to-stop-all-running-websphere-servers-together-with-the-nodeagent-connections.htm /2014/12/how-to-stop-all-running-websphere-servers-together-with-the-nodeagent-connections.html
+/blog.nsf/dx/get-and-set-application-security-on-connections-5.0.htm /2014/12/get-and-set-application-security-on-connections-5.0.html
+/blog.nsf/dx/installing-cent-os-7-on-vmware.htm /2014/08/installing-cent-os-7-on-vmware.html
+/blog.nsf/dx/pure-tds-image-appears-broken.htm /2014/02/pure-tds-image-appears-broken.html
+/blog.nsf/dx/how-to-show-your-organization-tree-structure-as-separate-profile-types-in-connections-profiles-part-1.htm /2014/08/how-to-show-your-organization-tree-structure-as-separate-profile-types-in-connections-profiles-part-1.html
+/blog.nsf/dx/how-to-show-your-organization-tree-structure-as-separate-profile-types-in-connections-profiles-part-2.htm /2014/08/how-to-show-your-organization-tree-structure-as-separate-profile-types-in-connections-profiles-part-2.html
+/blog.nsf/dx/connections-4.5-with-ccm-if-you-installed-ccm-but-have-not-configured-it-stuff-is-broken.htm /2014/03/connections-4.5-with-ccm-if-you-installed-ccm-but-have-not-configured-it-stuff-is-broken.html
+/blog.nsf/dx/ibm-packaging-utility.htm /2014/02/ibm-packaging-utility.html
+/blog.nsf/dx/regular-expression-to-extract-the-common-name-from-an-ldap-dn.htm /2014/02/regular-expression-to-extract-the-common-name-from-an-ldap-dn.html
+/blog.nsf/dx/installation-manager-use-the-online-repositories.htm /2014/01/installation-manager-use-the-online-repositories.html
+/blog.nsf/dx/sametime-9-meeting-server-recording-on-linux-change-the-username.htm /2014/01/sametime-9-meeting-server-recording-on-linux-change-the-username.html
+/blog.nsf/dx/autostart-the-sametime-websphere-servers.htm /2014/01/autostart-the-sametime-websphere-servers.html
+/blog.nsf/dx/installation-sametime-9-on-linux-the-sametime-proxy.htm /2014/01/installation-sametime-9-on-linux-the-sametime-proxy.html
+/blog.nsf/dx/sametime-9-screen-sharing-on-linux.htm /2014/01/sametime-9-screen-sharing-on-linux.html
+/blog.nsf/dx/add-disk-to-running-linux-virtual-machine-vmware-workstation.htm /2014/01/add-disk-to-running-linux-virtual-machine-vmware-workstation.html
+/blog.nsf/dx/udev-persistent-net-rules-on-centos.htm /2014/01/udev-persistent-net-rules-on-centos.html
+/blog.nsf/dx/domino-9-setup-for-sametime-silent-setup.htm /2014/01/domino-9-setup-for-sametime-silent-setup.html
+/blog.nsf/dx/domino-9-setup-for-sametime.htm /2014/01/domino-9-setup-for-sametime.html
+/blog.nsf/dx/install-sametime-community-server-9.htm /2014/01/install-sametime-community-server-9.html
+/blog.nsf/dx/configure-sametime-system-console-ldap-configuration.htm /2014/01/configure-sametime-system-console-ldap-configuration.html
+/blog.nsf/dx/install-db2-v10.1.htm /2014/01/install-db2-v10.1.html
+/blog.nsf/dx/installation-sametime-9-on-linux-the-system-console.htm /2014/01/installation-sametime-9-on-linux-the-system-console.html
+/blog.nsf/dx/sametime-proxy-and-webseal.htm /2013/12/sametime-proxy-and-webseal.html
+/blog.nsf/dx/connections-tdi.htm /2013/09/connections-tdi.html
+/blog.nsf/dx/jython-files-for-webseal-integration.htm /2013/09/jython-files-for-webseal-integration.html
+/blog.nsf/dx/failed-metrics-update-when-connections-4.0-is-installed-without-cognos.htm /2013/06/failed-metrics-update-when-connections-4.0-is-installed-without-cognos.html
+/blog.nsf/dx/set-the-application-security-on-connections-4.5-applications-updated.htm /2013/05/set-the-application-security-on-connections-4.5-applications-updated.html
+/blog.nsf/dx/set-the-application-security-on-the-connections-applications-updated.htm /2013/05/set-the-application-security-on-the-connections-applications-updated.html
+/blog.nsf/dx/quickr-domino-on-linux-problem.htm /2013/04/quickr-domino-on-linux-problem.html
+/blog.nsf/dx/sametime-in-a-box.htm /2013/01/sametime-in-a-box.html
+/blog.nsf/dx/install-domino-9-beta-64-bit-on-centos.htm 2013/01/install-domino-9-beta-64-bit-on-centos.html
+
 rewrite ^/blog.nsf/dx/(.*) / temporary;
 
 

@@ -6,9 +6,7 @@ categories: connections
 tags: connections connections-5.0 connections-5.5 profiles customization how-to
 author: Tom Bosmans
 ---
-
-Continued from Part 1 : [How to show your organization tree structure as separate profile types in Connections Profiles (part 1)](({{ site.baseurl }}{% link _posts/2014-08-21-how-to-show-your-organization-tree-structure-as-separate-profile-types-in-connections-profiles-part-1.md %} "How to show your organization tree structure as separate profile types in Connections Profiles (part 1)") 
-
+Continued from Part 1 : [How to show your organization tree structure as separate profile types in Connections Profiles (part 1)]({{ site.baseurl }}{% link _posts/2014-08-21-how-to-show-your-organization-tree-structure-as-separate-profile-types-in-connections-profiles-part-1.md %} "How to show your organization tree structure as separate profile types in Connections Profiles (part 1)") 
 
 ## Connections Profiles
  
