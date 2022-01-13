@@ -43,7 +43,7 @@ So what these 3 lines do :
    > SetEnvIf Remote_Addr ".*" REMOVEBASICAUTH
    
 2. Remove the environment variable based on a regular expression (in this case, all ip addresses starting with 10. , and localhost). This regex should match the IP addresses of all the Connections servers (and FileNet , and FileViewer, and Cognos and ...) - any server that would make calls to Connections.
-   > SetEnvIf Remote\_Addr "10\\.\*|127\\..\*" !REMOVEBASICAUTH
+   > SetEnvIf Remote_Addr "10\\.\*|127\\..\*" !REMOVEBASICAUTH
   
 3. This line edits the WWW-Authenticate header, if it starts with "Basic" , and changes it to something else. The result is, that you would not get a prompt in the browser.
    > Header edit WWW-Authenticate ^Basic ConnBasic env=REMOVEBASICAUTH  

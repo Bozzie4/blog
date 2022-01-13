@@ -1,6 +1,6 @@
 ---
 layout: post
-title:  "Let's encrypt certifates for Domino Part 2 - renew certificates (UPDATED)"
+title:  "Let's encrypt certificates for Domino Part 2 - renew certificates (UPDATED)"
 date:   2016-05-27 14:04:18 +0100
 categories: domino
 tags: certbot letsencrypt renew certbot-auto tls domino linux

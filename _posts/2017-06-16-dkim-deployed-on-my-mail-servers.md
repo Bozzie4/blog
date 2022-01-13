@@ -50,10 +50,10 @@ So what I had to do, in a nutshell :
     
 *   Configure opendkim (generate the keys)  
     
-*   Configure DNS (create a new TXT record for the key you created.  In general, you can use "default", and you require a record for default.\_domainkey. )
+*   Configure DNS (create a new TXT record for the key you created.  In general, you can use "default", and you require a record for default._domainkey. )
 *   Verify your key using **opendkim-testkey**  
     
-*   Test the DNS entry (eg. using [http://dkimcore.org/tools/keycheck.html](http://dkimcore.org/tools/keycheck.html) , or using host (eg. `host -t txt default.\_domainkey.gwbasics.be`)  
+*   Test the DNS entry (eg. using [http://dkimcore.org/tools/keycheck.html](http://dkimcore.org/tools/keycheck.html) , or using host (eg. `host -t txt default._domainkey.gwbasics.be`)  
     
 *   Test the mails you send out (use [http://www.appmaildev.com/en/dkim](http://www.appmaildev.com/en/dkim)).  Or use gmail to check.  
  
@@ -81,6 +81,6 @@ For my domain, you see the SPF option.
 Once you're certain DNS is setup correctly and you're no open relay, you can easily contact Microsoft directly to unblock your mail server(s) here :  
 This immediately works for hotmail.com, outlook.com and the other domains.  
 
-[https://support.microsoft.com/en-us/getsupport?oaspworkflow=start\_1.0.0.0&wfname=capsub&productkey=edfsmsbl3&locale=en-us&ccsid=636329734561893294](https://support.microsoft.com/en-us/getsupport?oaspworkflow=start_1.0.0.0&wfname=capsub&productkey=edfsmsbl3&locale=en-us&ccsid=636329734561893294)  
+[https://support.microsoft.com/en-us/getsupport?oaspworkflow=start_1.0.0.0&wfname=capsub&productkey=edfsmsbl3&locale=en-us&ccsid=636329734561893294](https://support.microsoft.com/en-us/getsupport?oaspworkflow=start_1.0.0.0&wfname=capsub&productkey=edfsmsbl3&locale=en-us&ccsid=636329734561893294)  
   
 This took only a few hours in my case.  

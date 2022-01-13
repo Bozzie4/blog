@@ -3,7 +3,6 @@ layout: page
 title: About
 permalink: /about/
 ---
-
 I am a senior IT professional, experienced in delivering large international projects as technical lead.  
 
 I've spent quite some time with the IBM Collaboration solutions portfolio (since 1999) , but I've made the switch to IBM Security where I am now focussing on IBM's Access Management solutions.  
@@ -13,24 +12,20 @@ I'm also exploring Blockchain technologies and more precisely the cryptocurrenci
 <!-- more -->
 My CV is available for download here:  
 [Download CV](assets/pdf/cv-tom-bosmans-short-2020_v004.pdf)  
-  
 
-Check online certifications
-=====
+### Check online certifications
   
 [Acclaim badges](https://www.youracclaim.com/users/tom-bosmans)  
 
-Github repositories
-=====
+### Github repositories
   
 I'm not a developer, but I do try to contribute here and there  
 [github.com/tombosmansibm](https://github.com/tombosmansibm)  
 [github.com/Bozzie4](https://github.com/Bozzie4)  
-  
 
-Linked In
-====
- 
-
+### Linked In
 [Tom Bosmans](https://be.linkedin.com/in/tombosmans?trk=profile-badge)
+
+### Personal
+I'm married, with 2 children, Kaat and Gitte.
 

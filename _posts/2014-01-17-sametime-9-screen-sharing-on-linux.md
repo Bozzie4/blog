@@ -6,13 +6,14 @@ categories: sametime
 tags: ubuntu java applet screen-sharing sametime linux
 author: Tom Bosmans
 ---
-On my Ubuntu 13.04 desktop, screen sharing did not work. It should however work.  
-  
-To debug this, I first have to see errors. At first, nothing showed up, it was just not working. The JVM in the browser appeared to start, and I did see this screen :  
+On my Ubuntu 13.04 desktop, screen sharing did not work. It should however work.
+
+To debug this, I first have to see errors. At first, nothing showed up, it was just not working. The JVM in the browser appeared to start, and I did see this screen:
+
+
 ![Image:Debug Sametime 9 Screen Sharing problem on Linux (Ubuntu 13.04)](/assets/img/sametime/screenshare_M2.gif)  
 
 However, clicking next did nothing. No error, just nothing. Hmmmm.  
-
   
 So I took following steps to fix it (in Firefox) :  
 - Enable the Java console in the browser : from the commandline (with your current user), run  
@@ -22,12 +23,13 @@ So I took following steps to fix it (in Firefox) :
 - Go to the Advanced Tab and Enable tracing, Enable logging and Java Console/Show (and if you want, Show applet lifecycle exceptions)  
   
 ![Image:Debug Sametime 9 Screen Sharing problem on Linux (Ubuntu 13.04)](assets/img/sametime/screenshare_M3.gif)  
+
 - Click OK  
 - restart Firefox  
   
 This time, I got this error :  
   
-> java.lang.UnsatisfiedLinkError: /home/tbosmans/SametimeMeetings/NativeLibraries/libasnat852\_20131108.2030.so **(libjpeg.so.62:** cannot open shared object file: No such file or directory)  
+> java.lang.UnsatisfiedLinkError: /home/tbosmans/SametimeMeetings/NativeLibraries/libasnat852_20131108.2030.so **(libjpeg.so.62:** cannot open shared object file: No such file or directory)  
 > at java.lang.ClassLoader.loadLibraryWithPath(ClassLoader.java:1217)  
 > at java.lang.System.load(System.java:517)  
 > at com.ibm.wkplc.appshare.applet.AppletLibLoader.loadNativeLib(AppletLibLoader.java:106)  

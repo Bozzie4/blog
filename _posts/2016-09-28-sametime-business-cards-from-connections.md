@@ -15,7 +15,7 @@ See the screenshot below:
   
 In the traces in the browser, it is clear that there's a HTTP 403 error (forbidden) on this call :  
 ````
-https://-SERVER-/profiles/json/profile.do?email=-EMAIL-&lang=en\_us&callback=stproxy.uiControl.connections.businesscard.  
+https://-SERVER-/profiles/json/profile.do?email=-EMAIL-&lang=en_us&callback=stproxy.uiControl.connections.businesscard.  
 onBusinessCard&dojo.preventCache=1463032209022  
 ````  
 

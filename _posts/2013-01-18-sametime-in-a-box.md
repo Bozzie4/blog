@@ -48,7 +48,7 @@ Create a ISO file from the installation CD and copy the ISO to the datastore usi
 –    In the device manager, select the video card.  
 –    Click “update driver”  
 –    Select the VMWare driver . You need this driver file :  
-        "C:\Program Files\Common Files\VMware\Drivers\wddm\_video"  
+        "C:\Program Files\Common Files\VMware\Drivers\wddm_video"  
 –    restart to activate the new video driver  
 –    enable Remote desktop  
 –    disable Windows Firewall completely  
@@ -94,7 +94,7 @@ The Community Server is also Domino based, but is a bit trickier : just copying 
         –-    copy back the stconfig.nsf into the notesdata directory and the sametime.ini into the notes program directory.  
 –    Start Domino ( using the icon on the desktop)  
 –    configure Domino to start as a service, and start the Java Controller when prompted.  
-–    Verify that the IP address of the Proxy server is in the TRUSTED\_IPS field (in stconfig.nsf, in the Community Services document)  
+–    Verify that the IP address of the Proxy server is in the TRUSTED_IPS field (in stconfig.nsf, in the Community Services document)  
 –    Sametime should start after a while  
 
 ### Copy STMeetings

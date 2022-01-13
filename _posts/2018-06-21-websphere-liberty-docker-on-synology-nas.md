@@ -37,8 +37,8 @@ Since the Docker container cannot be edited, you need volumes to save data betwe
 These 3 volumes are needed for the following paths :  
 
    
-> /opt/ibm/wlp/output/ (or, more precisely, the path that's in the WLP\_OUTPUT\_DIR variable)  
-> /logs (or , more precisely, the path in the LOG\_DIR variable)  
+> /opt/ibm/wlp/output/ (or, more precisely, the path that's in the WLP_OUTPUT_DIR variable)  
+> /logs (or , more precisely, the path in the LOG_DIR variable)  
 > /config  
   
 The documentation states you just need `/logs` and `/config`, but I found that the first path is also necessary.  

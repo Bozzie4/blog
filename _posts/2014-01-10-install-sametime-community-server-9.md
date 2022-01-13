@@ -350,8 +350,8 @@ Configure Domino 9.0.1
 Start the Domino server in listener mode to connect the Domino setup tool to it.  
 You can run the setup tool from another machine (you'd need to copy the remote configuration file) and connect remotely to it, or you can run it on the server if you have X installed.  
   
-[Manual Domino 9 setup](domino-9-setup-for-sametime.htm "domino-9-setup-for-sametime.htm")  
-[Domino 9 silent setup using response file](domino-9-setup-for-sametime-silent-setup.htm "domino-9-setup-for-sametime-silent-setup.htm")  
+[Manual Domino 9 setup](({{ site.baseurl }}{% link _posts/2014-01-13-domino-9-setup-for-sametime.md %} "Manual Domino 9 setup")    
+[Domino 9 silent setup using response file](({{ site.baseurl }}{% link _posts/2014-01-13-domino-9-setup-for-sametime-silent-setup.md %} "Domino 9 silent setup using response file")  
   
 You now should have a Domino 9 server (32 bit) that's ready to be configured in detail, using the Notes Administration client.  
 Unfortunately, this is not available on Linux.  
@@ -372,7 +372,6 @@ Prepare a response file
   
 This is in my response file .  
 
-  
     -V SAMETIME_LOCALE="en"  
     -V licenseAccepted="true"  
     -V UNIX_DataDir="/local/notesdata"  
@@ -399,10 +398,11 @@ Create Deployment plan
 ----------------------
   
 Open the Sametime System console  
-![Image:Install Sametime Community Server 9](/assets/img/sametime/stcommunity_M2.gif)  
+![Image:Install Sametime Community Server 9](/assets/img/sametime/stcommunity_M2.gif)
+
 Select "Create new deployment plan"  
   
-![Image:Install Sametime Community Server 9](/assets/img/sametime/stcommunity_M3.gif)  
+![Image:Install Sametime Community Server 9](/assets/img/sametime/stcommunity_M3.gif)
   
 Name the deployment plan  
   
@@ -418,10 +418,12 @@ Enter your Sametime Administrator password and the hostname for your Sametime se
 
 Select your LDAP deployment that you created earlier ( [SSC LDAP configuration]({{ site.baseurl }}{% link _posts/2014-01-10-configure-sametime-system-console-ldap-configuration.md %} "SSC LDAP configuration") )  
   
-![Image:Install Sametime Community Server 9](/assets/img/sametime/stcommunity_M7.gif)  
+![Image:Install Sametime Community Server 9](/assets/img/sametime/stcommunity_M7.gif)
+
 Do NOT enable http tunneling (performance can be bad if you do).  
   
-![Image:Install Sametime Community Server 9](/assets/img/sametime/stcommunity_M8.gif)  
+![Image:Install Sametime Community Server 9](/assets/img/sametime/stcommunity_M8.gif)
+
 Check your settings and click finish.  
 
 Silent installation
@@ -489,6 +491,5 @@ The installation should go like this :
 >   
 > export ST_BYPASS_PREREQ_CHECK=true  
 > ./setuplinux.bin -silent -options /mnt/hgfs/hostroot/local/Doc/INSTALL/sametime9/community/options-unix-ssc.txt -is:log /tmp/installlog.txt  
-  
-  
+
 However all installation modes fail after installing 90% (so also `./setuplinux.bin` and `./setuplinux.bin -console` )

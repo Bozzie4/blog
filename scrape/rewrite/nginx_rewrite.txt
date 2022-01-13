@@ -19,31 +19,34 @@ rewrite ^/blog.nsf/dx/virtual-host-junctions-and-federation-on-isam.htm /2019/08
 /blog.nsf/dx/synology-tftp-server-for-pxe-boot.htm /2018/07/synology-tftp-server-for-pxe-boot.html
 #
 /blog.nsf/dx/letsencrypt-certificates-for-my-own-test-servers.htm /2018/06/letsencrypt-certificates-for-my-own-test-servers.html
-
-rewrite ^/blog.nsf/dx/custom-dynamic-dns-on-ubiquity-router-with-domaindiscount24.com.htm /2018/01/custom-dynamic-dns-on-ubiquity-router-with-domaindiscount24.com.html
-rewrite ^/blog.nsf/dx/websphere-liberty-docker-on-synology-nas.htm /2018/06/websphere-liberty-docker-on-synology-nas.html
-rewrite ^/blog.nsf/dx/how-to-convert-notes-names-to-email-addresses-in-the-notes-client..htm /2018/06/how-to-convert-notes-names-to-email-addresses-in-the-notes-client.html
-rewrite ^/blog.nsf/dx/vmware-workstation-command-line.htm /2018/05/vmware-workstation-command-line.html
-rewrite ^/blog.nsf/dx/ibm-connections-communities-replay-events.htm /2018/01/ibm-connections-communities-replay-events.html
-rewrite ^/blog.nsf/dx/trying-out-domino-data-services-with-chart.js.htm /2017/12/trying-out-domino-data-services-with-chart.js.html
-rewrite ^/blog.nsf/dx/check-limits-on-open-files-for-running-processes.htm /2017/11/check-limits-on-open-files-for-running-processes.html
-rewrite ^/blog.nsf/dx/dkim-deployed-on-my-mail-servers.htm /2017/06/dkim-deployed-on-my-mail-servers.html
-rewrite ^/blog.nsf/dx/server-outage.htm
-rewrite ^/blog.nsf/dx/kubernetes-and-dns.htm  /2017/04/kubernetes-and-dns.html
+/blog.nsf/dx/custom-dynamic-dns-on-ubiquity-router-with-domaindiscount24.com.htm /2018/01/custom-dynamic-dns-on-ubiquity-router-with-domaindiscount24.com.html
+/blog.nsf/dx/websphere-liberty-docker-on-synology-nas.htm /2018/06/websphere-liberty-docker-on-synology-nas.html
+/blog.nsf/dx/how-to-convert-notes-names-to-email-addresses-in-the-notes-client..htm /2018/06/how-to-convert-notes-names-to-email-addresses-in-the-notes-client.html
+/blog.nsf/dx/vmware-workstation-command-line.htm /2018/05/vmware-workstation-command-line.html
+/blog.nsf/dx/ibm-connections-communities-replay-events.htm /2018/01/ibm-connections-communities-replay-events.html
+/blog.nsf/dx/trying-out-domino-data-services-with-chart.js.htm /2017/12/trying-out-domino-data-services-with-chart.js.html
+/blog.nsf/dx/check-limits-on-open-files-for-running-processes.htm /2017/11/check-limits-on-open-files-for-running-processes.html
+/blog.nsf/dx/dkim-deployed-on-my-mail-servers.htm /2017/06/dkim-deployed-on-my-mail-servers.html
+/blog.nsf/dx/server-outage.htm /2017/06/server-outage.md
+/blog.nsf/dx/kubernetes-and-dns.htm  /2017/04/kubernetes-and-dns.html
+/blog.nsf/dx/how-to-stop-all-running-websphere-servers-together-with-the-nodeagent-connections.htm /2014/12/how-to-stop-all-running-websphere-servers-together-with-the-nodeagent-connections.html
 ---
-
-rewrite ^/blog.nsf/dx/security-reverse-proxy-with-connections-forcing-all-trafic-through-the-interservice-url.htm
-rewrite ^/blog.nsf/dx/ccm-installation-problems-with-connections-5.5-connections-admin-password-changes.htm
-rewrite ^/blog.nsf/dx/sametime-business-cards-from-connections.htm
-rewrite ^/blog.nsf/dx/connections-and-file-indexing.htm
-rewrite ^/blog.nsf/dx/how-to-determine-a-websphere-server-.htm
-rewrite ^/blog.nsf/dx/lets-encrypt-certifates-for-domino-part-2-renew-certificates-updated.htm
-rewrite ^/blog.nsf/dx/remove-unwanted-basic-authentication-prompts-in-connections.htm
+/blog.nsf/dx/security-reverse-proxy-with-connections-forcing-all-trafic-through-the-interservice-url.htm /2017/04/security-reverse-proxy-with-connections-forcing-all-trafic-through-the-interservice-url.html
+/blog.nsf/dx/ccm-installation-problems-with-connections-5.5-connections-admin-password-changes.htm /2016/10/ccm-installation-problems-with-connections-5.5-connections-admin-password-changes.html
+/blog.nsf/dx/sametime-business-cards-from-connections.htm /2016/09/sametime-business-cards-from-connections.html
+/blog.nsf/dx/connections-and-file-indexing.htm /2016/06/connections-and-file-indexing.html
+/blog.nsf/dx/how-to-determine-a-websphere-server-.htm /2016/06/how-to-determine-a-websphere-server-bash.html
+/blog.nsf/dx/lets-encrypt-certifates-for-domino-part-2-renew-certificates-updated.htm /2016/05/lets-encrypt-certifates-for-domino-part-2-renew-certificates-updated.html
+/blog.nsf/dx/remove-unwanted-basic-authentication-prompts-in-connections.htm /2016/04/remove-unwanted-basic-authentication-prompts-in-connections.html
 ---
+/blog.nsf/dx/get-and-set-application-security-on-connections-5.0.htm /2014/12/get-and-set-application-security-on-connections-5.0.html
+
+rewrite ^/blog.nsf/dx/19122012152320TBOJVM.htm /2012/12/1.-Install-CentOS-6.html
+rewrite ^/blog.nsf/dx/19122012152304TBOJVG.htm /2012/12/0.-Introductions.html
+
 rewrite ^/blog.nsf/dx/installation-sametime-9-on-linux-the-meeting-server-updated.htm
 rewrite ^/blog.nsf/dx/3.-install-tivoli-directory-server.htm
-rewrite ^/blog.nsf/dx/19122012152320TBOJVM.htm
-rewrite ^/blog.nsf/dx/19122012152304TBOJVG.htm
+
 rewrite ^/blog.nsf/dx/19122012151226TBOJNU.htm
 ---
 rewrite ^/blog.nsf/dx/remove-unwanted-basic-authentication-prompts-in-connections.htm
@@ -85,3 +88,5 @@ rewrite ^/blog.nsf/dx/27012013205401STARCB.htm
 rewrite ^/blog.nsf/dx/sametime-in-a-box.htm
 rewrite ^/blog.nsf/dx/install-domino-9-beta-64-bit-on-centos.htm
 rewrite ^/blog.nsf/dx/(.*) / temporary;
+
+

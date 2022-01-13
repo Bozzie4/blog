@@ -37,5 +37,5 @@ Then , you can add these 2 parameters to the Defaults section in Kerberos config
 ![Image:ISAM SPNEGO configuration](/assets/img/kerberos.jpeg)  
   
 ### References
-[https://web.mit.edu/kerberos/krb5-1.12/doc/admin/conf\_files/krb5\_conf.html](https://web.mit.edu/kerberos/krb5-1.12/doc/admin/conf_files/krb5_conf.html)  
-[https://www.ibm.com/developerworks/community/wikis/home?lang=en#!/wiki/W746177d414b9\_4c5f\_9095\_5b8657ff8e9d/page/Information%20and%20Guides%20for%20Kerberos%20SSO](https://www.ibm.com/developerworks/community/wikis/home?lang=en#!/wiki/W746177d414b9_4c5f_9095_5b8657ff8e9d/page/Information%20and%20Guides%20for%20Kerberos%20SSO)  
+[https://web.mit.edu/kerberos/krb5-1.12/doc/admin/conf_files/krb5_conf.html](https://web.mit.edu/kerberos/krb5-1.12/doc/admin/conf_files/krb5_conf.html)  
+[https://www.ibm.com/developerworks/community/wikis/home?lang=en#!/wiki/W746177d414b9_4c5f_9095_5b8657ff8e9d/page/Information%20and%20Guides%20for%20Kerberos%20SSO](https://www.ibm.com/developerworks/community/wikis/home?lang=en#!/wiki/W746177d414b9_4c5f_9095_5b8657ff8e9d/page/Information%20and%20Guides%20for%20Kerberos%20SSO)  

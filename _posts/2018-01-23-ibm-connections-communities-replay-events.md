@@ -11,7 +11,7 @@ The Jython code supplied , for instance for `CommunitiesQEventService.viewQueued
 
 <https://www.ibm.com/support/knowledgecenter/en/SSYGQH_6.0.0/admin/admin/r_admin_communities_admin_props.html#r_admin_communities_admin_props__CommunitiesQEventService>  
   
-So I turned to the DB2 database, to examine the LC\_EVENT\_REPLAY table. Unfortunately, the interesting detailed infomration is stored as an XML in a field (CLOB) called EVENT.  
+So I turned to the DB2 database, to examine the LC_EVENT_REPLAY table. Unfortunately, the interesting detailed infomration is stored as an XML in a field (CLOB) called EVENT.  
 It took me quite a bit of time to figure out how to get the information out of that field in an SQL Query.  
   
 In fact, the most puzzling fact, was the notation needed for the XML root element and the node elements. They all need to use the namespace. Using a wildcard for the namespace , is sufficient in this case.  

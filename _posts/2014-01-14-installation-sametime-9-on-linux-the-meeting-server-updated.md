@@ -47,10 +47,10 @@ Disable SELinux (or set it to permissive) :
   
 Make sure you installed :
 
-*   DB2 V10.1 (as per this blog post : [install-db2-v10.1.htm](install-db2-v10.1.htm "install-db2-v10.1.htm")
-*   LDAP server : [TDS installation](3.-install-tivoli-directory-server.htm "3.-install-tivoli-directory-server.htm")
+*   DB2 V10.1 (as per this blog post : [install-db2-v10.1.htm]({{ site.baseurl }}{% link _posts/2014-01-07-install-db2-v10.1.md %} "Install DB2v10.1")
+*   LDAP server : [TDS installation]{{ site.baseurl }}{% link _posts/2012-11-30-3.-install-tivoli-directory-server.md %} "TDS installation")
 *   System console : [Sametime System console]({{ site.baseurl }}{% link _posts/2014-01-07-installation-sametime-9-on-linux-the-system-console.md %} )
-*   Configured security in System Console : [Configure LDAP](configure-sametime-system-console-ldap-configuration.htm "configure-sametime-system-console-ldap-configuration.htm")  
+*   Configured security in System Console : [Configure LDAP]({{ site.baseurl }}{% link _posts/2014-01-10-configure-sametime-system-console-ldap-configuration.md %} )
     
 Create the user you want to run the environment with .  
   
@@ -196,11 +196,15 @@ Log in with the WebSphere Administrator, in my case named dmgrwasadmin (in the i
 
 Navigate to **Sametime System Console/Sametime Prerequisites/Connect to Database**
 
-Select "Add"  
-![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](/assets/img/stmeeting_M2.gif) 
+Select "Add"
+
+![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](/assets/img/stmeeting_M2.gif)
+
 Enter the details of the DB2 database you created earlier.  
-Click "Finish"  
-![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](/assets/img/stmeeting_M3.gif)  
+Click "Finish"
+
+![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](/assets/img/stmeeting_M3.gif)
+
 You should now have 2 configured databases .
 
 Generate passwords
@@ -234,6 +238,7 @@ Navigate to **Sametime System Console/Sametime Guided Activities/Install Sametim
 Select "New Deployment Plan"
 
 ![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](/assets/img/stmeeting_M5.gif)  
+
 Name it (must match with what you put in the responsefile - in this case STMeetings1 )
 
 ![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](/assets/img/stmeeting_M6.gif)
@@ -241,6 +246,7 @@ Name it (must match with what you put in the responsefile - in this case STMeeti
 Select the version
 
 ![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](/assets/img/stmeeting_M7.gif)  
+
 Select all roles, EXCEPT the Recording Renderer (if you're on linux).
 
 Important Note : the Recording Renderer is not available on Linux , so you can install it, but it will not start. You'll see messages like this :
@@ -272,12 +278,14 @@ Audio Recorder IP with outbound connectivity to TURN/MCU: the ip address of the 
 
 For the username for the Capture server you need to use the WAS administrator, in this case `dmgrwasadmin`.
 
-You can use other users, see this link : [sametime-9-meeting-server-recording-on-linux.htm](sametime-9-meeting-server-recording-on-linux.htm "sametime-9-meeting-server-recording-on-linux.htm") .
+You can use other users, see this link:
+[sametime-9-meeting-server-recording-on-linux]({{ site.baseurl }}{% link _posts/2014-01-27-sametime-9-meeting-server-recording-on-linux-change-the-username.md %} "Sametime meeting server recording on linux change the username") .
   
-Change the directories to Linux directories. These need to exist on the machine ! We'll create them in the install step.  
-![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](/assets/img/stmeeting_M13.gif)  
+Change the directories to Linux directories. These need to exist on the machine ! We'll create them in the install step.
+
+![Image:Installation Sametime 9 on Linux : the Meeting Server (updated)](/assets/img/stmeeting_M13.gif)
+
 This is the summary. The Profile name still can't be modified nor can the Node name.
-  
 
 #### Install
 

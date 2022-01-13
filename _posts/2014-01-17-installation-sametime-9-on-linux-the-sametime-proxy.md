@@ -29,10 +29,10 @@ To be able to use scp and ssh, install openssh-clients as well on the server:
   
 Make sure you installed :
 
-*   DB2 V10.1 (as per this blog post : [install-db2-v10.1.htm](install-db2-v10.1.htm "install-db2-v10.1.htm")
-*   LDAP server : [TDS installation](3.-install-tivoli-directory-server.htm "3.-install-tivoli-directory-server.htm")
-*   System console : [Sametime System console](installation-sametime-9-on-linux-the-system-console.htm "installation-sametime-9-on-linux-the-system-console.htm")
-*   Configured security in System Console : [Configure LDAP](configure-sametime-system-console-ldap-configuration.htm "configure-sametime-system-console-ldap-configuration.htm")  
+*   DB2 V10.1 (as per this blog post : [install-db2-v10.1.htm]({{ site.baseurl }}{% link _posts/2014-01-07-install-db2-v10.1.md %} "Install DB2v10.1")
+*   LDAP server : [TDS installation]{{ site.baseurl }}{% link _posts/2012-11-30-3.-install-tivoli-directory-server.md %} "TDS installation")
+*   System console : [Sametime System console]({{ site.baseurl }}{% link _posts/2014-01-07-installation-sametime-9-on-linux-the-system-console.md %})
+*   Configured security in System Console : [Configure LDAP]({{ site.baseurl }}{% link _posts/2014-01-10-configure-sametime-system-console-ldap-configuration.md %}) 
   
 Create the OS user you want to run the environment with .  
 

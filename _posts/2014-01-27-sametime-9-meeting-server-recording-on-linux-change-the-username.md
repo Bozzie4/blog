@@ -20,7 +20,7 @@ The errors that indicate something is wrong, include these rather cryptic messag
     [1/27/14 12:15:57:763 CET] 00000104 RecordingSess I  initialize recordingId[fa72ac1a-a137-4dd1-b07c-8ad7f19cc5e2] sessionId[f9deff4d-28c3-4abf-b71f-e5b2136cebde]  
     [1/27/14 12:15:57:765 CET] 00000104 RecordingSess I  initializeRealTimeSession sessionId[f9deff4d-28c3-4abf-b71f-e5b2136cebde]  
     [1/27/14 12:15:57:773 CET] 00000104 RecordingSess I  initializeRealTimeSession sessionId[f9deff4d-28c3-4abf-b71f-e5b2136cebde] user[strecbot] from JAAS  
-    [1/27/14 12:15:57:960 CET] 000000f9 ServletWrappe I com.ibm.ws.webcontainer.servlet.ServletWrapper init SRVE0242I: [Sametime Meeting Server] [/rtcauth] [/token\_check.jsp]: Initialization successful.  
+    [1/27/14 12:15:57:960 CET] 000000f9 ServletWrappe I com.ibm.ws.webcontainer.servlet.ServletWrapper init SRVE0242I: [Sametime Meeting Server] [/rtcauth] [/token_check.jsp]: Initialization successful.  
     **[1/27/14 12:15:58:029 CET] 000000f9 RTCServlet  W  RTC05 User[127.0.0.1] failed to join, exception[Non-bot user attempting to join as bot]**  
     [1/27/14 12:15:58:034 CET] 00000104 RecordingSess W  connect sessionId[f9deff4d-28c3-4abf-b71f-e5b2136cebde] failed to join session  
     [1/27/14 12:15:58:035 CET] 00000104 RecordingSess W  initialize recordingId[fa72ac1a-a137-4dd1-b07c-8ad7f19cc5e2] sessionId[f9deff4d-28c3-4abf-b71f-e5b2136cebde] failed to init RealTimeSession  

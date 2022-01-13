@@ -186,7 +186,7 @@ This just checks if the code is fine.  Now the configuration.
 We need 2 files:
   
     /etc/ddclient.conf  
-    /etc/ddclient/ddclient\_eth0.conf  
+    /etc/ddclient/ddclient_eth0.conf  
   
 Note that you can generate the second file, by using the webui of Edgerouter, or the console commands . The values in the webui or console command don't matter, you will delete everything anyway.  
 You need to edit these files as root (sudo su - )  
