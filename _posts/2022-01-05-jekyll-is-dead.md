@@ -11,3 +11,5 @@ So I'm in the process of migrating my HCL Domino based blog to Jekyll, but appar
 I seem to love working with obsolete technologies ...
 
 <https://www.bridgetownrb.com/future/rip-jekyll/>
+
+Anyway, I've finished the migration as you can see here.

@@ -10,7 +10,7 @@ Here's an example on how to change the ISVA/ISAM admin@local password automatica
 
 Import the [ISAM9.xml custom platform file](/assets/files/beyondtrust/ISAM9.xml "ISAM9.xml") in the Custom Platform screen (under Configuration/Custom Platforms)
 
-> Note that this is a development version only , and it misses robust error handling !
+> **Note** that this file is an example only , because it misses robust error handling !
 
 ![Image:beyondinsight ui](/assets/img/beyondtrust/beyondtrust.PNG) 
 
@@ -31,8 +31,9 @@ This result it that you'll have the "Test Password" and "Change Password" action
 
 ![Image:managed systems](/assets/img/beyondtrust/beyondtrust_managedaccounts.PNG) 
 
+Make sure that BeyondTrust saves the password !
+
 > **Warning**
 > Make sure you've configured a separate user in ISVA (under Management Authorization) that has enough rights to reset the admin@local password !
->  It has happened to me that the password change succeeded on the ISVA appliance but was not stored in BeyondTrust because an error occured mid-process.
-> 
+>  It has happened to me that the password change succeeded on the ISVA appliance but was not stored in BeyondTrust because an error occured after the actual password change.
 

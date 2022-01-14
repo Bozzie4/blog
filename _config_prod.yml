@@ -1,0 +1,6 @@
+# Welcome to Jekyll!
+#
+#
+# Build settings
+site:
+  environment: production

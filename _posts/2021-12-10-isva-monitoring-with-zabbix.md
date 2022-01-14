@@ -28,3 +28,5 @@ This how-to guide describes how to:
 The goal is to provide a complete (or at least, reasonably complete) solution for monitoring ISAM, including examples that you can use directly in your own environment.
 
 [IBM Security Verify Access monitoring and alerting with Zabbix PDF](/assets/pdf/isva-monitoring-with-zabbix-v0.1.0.pdf)
+
+![Image:Zabbix](/assets/img/zabbix_screen.png)
