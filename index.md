@@ -5,5 +5,6 @@
 layout: home
 pagination:
   enabled: true
-title: Blogroll
+title: my posts
 ---
+I keep this blog to write down stuff I usually found out the hard way.

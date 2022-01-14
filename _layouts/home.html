@@ -3,6 +3,11 @@ layout: default
 ---
 {% capture homeurl %}{{site.baseurl}}/index.html{% endcapture %}
 <div class="home">
+  <div class="search-container">
+    <!-- HTML elements for search -->
+    <input type="text" id="search-input" placeholder="Search blog posts..">
+      <ul id="results-container"></ul>
+  </div>
   {%- if page.title -%}
     <h1 class="page-heading">{{ page.title }}</h1>
   {%- endif -%}
@@ -65,3 +70,16 @@ layout: default
 
 </div>
 </div>
+<script src="{{ site.baseurl }}/assets/js/simple-jekyll-search.min.js"></script>
+<script>
+      window.simpleJekyllSearch = new SimpleJekyllSearch({
+        searchInput: document.getElementById('search-input'),
+        resultsContainer: document.getElementById('results-container'),
+        json: '{{ site.baseurl }}/search.json',
+        searchResultTemplate: '<li><a href="{url}" title="{title}">{title}</a><span class="post-meta">{date}</span></li>',
+        noResultsText: 'No results found',
+        limit: 10,
+        fuzzy: true,
+        exclude: ['Welcome']
+      })
+</script>

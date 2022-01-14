@@ -20,3 +20,6 @@ bundle exec jekyll serve --livereload
 # Nice example sites
 https://aneejian.com/
 
+
+# Simple jekyll search
+https://github.com/christian-fei/Simple-Jekyll-Search

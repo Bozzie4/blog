@@ -8,3 +8,5 @@ venv/
 /assets/img/Thumbs.db
 /Thumbs.db
 .idea/
+/package.json
+/package-lock.json
