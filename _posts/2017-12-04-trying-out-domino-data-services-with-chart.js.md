@@ -3,7 +3,7 @@ layout: post
 title:  "Trying out Domino data services with Chart.js"
 date:   2017-12-04 11:06:48 +0100
 categories: crypto
-tags: domino crypto crypto-mining ethereum ibm javascript python rest chartjs jquery
+tags: domino crypto crypto-mining ethereum ibm javascript python rest chartjs chart.js jquery
 author: Tom Bosmans
 ---
 Domino Data Access Services have been around for a few years now, but I never actually used them myself.
@@ -22,19 +22,16 @@ This article consists of 2 parts :
 *   loading of data into Domino using Python and REST services.  
     
 *   displaying data from Domino using the Domino Data Access Services and an open-source javascript library to display charts ( [http://www.chartjs.org/](http://www.chartjs.org/) )  
-<!--more-->
 
 ## Python to Domino
 
 ### Domino preparation
-
   
 To use the Domino Data Access services in a database, you need to enable them  
   
 *   On the server
 *   In the Database properties (Allow Domino Data Service)     
 *   In the View properties  
-
 
 #### Server configuration
   
@@ -44,17 +41,19 @@ In the Configuration tab, scroll down to the "Domino Acces Services" . Enable "D
 Note that you may want to verify the enabled methods as well - enable PUT if you plan to use the services that use PUT requests.  
 And if you're not use Internet Site documents yet, well, then I can't help you :-)  
   
-After modifying the Internet Site document, you need to restart the HTTP task on your Domino server.  
+After modifying the Internet Site document, you need to restart the HTTP task on your Domino server.
+
 ![Image:Trying out Domino data services with Chart.js](/assets/img/charts_M2.gif)  
 
 #### Database properties
   
-In the Advanced properties, select "Views and Documents" for the "Allow Domino Data Service" option.  
+In the Advanced properties, select "Views and Documents" for the "Allow Domino Data Service" option.
 ![Image:Trying out Domino data services with Chart.js](/assets/img/charts_M3.gif)  
 
 #### View properties
   
-Open the View properties. and on the second to last tab, enable "Allow Domino Data Service operations".  
+Open the View properties. and on the second to last tab, enable "Allow Domino Data Service operations".
+
 ![Image:Trying out Domino data services with Chart.js](/assets/img/charts_M4.gif)  
   
 There is no equivalent option in Forms.  
@@ -64,14 +63,14 @@ There is no equivalent option in Forms.
 Instead of figuring out how to load JSON data in a Notes agent or Xpages (which no doubt is possible, but seems a lot of work), I choose to use a simple Python script, that I kick of using a cron job. I run this code collocated with the Domino server, but that is not necessary . Because the POST requires authentication, and the url used it using TLS, this could just as well run anywhere else.  
 Any other server-side code would do the same thing , so Node.js or Perl or ... are all valid options.  
   
-There's 2 JSON objects being retrieved :  
+There's 2 JSON objects retrieved:  
 
 ``
 resultseth = requests.get('http://dwarfpool.com/eth/api?wallet={wallet}&email={email address}')  
 data = resultseth.json()  
 ``
  
-and  
+and
 
 ``
 currentprice = requests.get('https://min-api.cryptocompare.com/data/price?fsym=ETH&tsyms=BTC,USD,EUR')  
@@ -116,12 +115,11 @@ The first JSON that's returned , contains nested data (the workers object) .
 > "worker": "worker2"  
 > }  
 > }  
-> }  
->
+> }
 
 It turns out that Domino does not like that very much or rather cannot **handle nested JSON**, but there is a simple solution - flatten the JSON.  
   
-This uses the "flatten_json" class in Python, so it easy to use.   
+This uses the `flatten_json` class in Python, so it easy to use.   
   
 In the sample above, it would translate  
 

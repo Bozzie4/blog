@@ -7,7 +7,7 @@ tags: isam virtualbox vagrant how-to ansible vmware
 author: Tom Bosmans
 ---
 The goal of this post is to get IBM Security Access Manager running on Virtual Box ( [https://www.virtualbox.org/](https://www.virtualbox.org/) ), on my local machine.
-This will allow me to test the Ansible playbooks I'm preparing locally before commiting them onto the Git repository.  
+This will allow me to test the Ansible playbooks I'm preparing locally before committing them onto the Git repository.  
 As a small addition, I have Vagrant , to quickly set up a new clean instance.
 Vagrant does not really bring a whole lot of value in this case, because ISAM is a locked down appliance and Vagrant can't really do a lot.
 

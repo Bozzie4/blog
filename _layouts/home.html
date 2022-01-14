@@ -76,7 +76,7 @@ layout: default
         searchInput: document.getElementById('search-input'),
         resultsContainer: document.getElementById('results-container'),
         json: '{{ site.baseurl }}/search.json',
-        searchResultTemplate: '<li><a href="{url}" title="{title}">{title}</a><span class="post-meta">{date}</span></li>',
+        searchResultTemplate: '<li><a href="{url}" title="{title}">{title}</a><p><span class="post-meta">{date} {category}</span></p></li>',
         noResultsText: 'No results found',
         limit: 10,
         fuzzy: true,

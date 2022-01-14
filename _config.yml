@@ -26,6 +26,7 @@ baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://www.gwbasics.be" # the base hostname & protocol for your site, e.g. http://example.com
 github_username: bozzie4
 linkedin_username: tombosmans
+ethereum: bosmans.eth
 disqus:
   shortname: gwbasics
 show_excerpts: True
