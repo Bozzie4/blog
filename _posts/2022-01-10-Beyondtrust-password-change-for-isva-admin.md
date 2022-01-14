@@ -6,7 +6,7 @@ categories: isva
 tags: pam beyondtrust admin security zero-trust xml beyondinsight isva isam how-to
 author: Tom Bosmans
 ---
-Here's an example on how to change the ISVA/ISAM admin@local password automatically, using BeyondTrust's BeyondInsight PAM (Priviliged Access Manager) tool:
+Here's an example on how to change the ISVA/ISAM admin@local password using BeyondTrust's BeyondInsight PAM (Privileged Access Manager) tool:
 
 Import the [ISAM9.xml custom platform file](/assets/files/beyondtrust/ISAM9.xml "ISAM9.xml") in the Custom Platform screen (under Configuration/Custom Platforms)
 
