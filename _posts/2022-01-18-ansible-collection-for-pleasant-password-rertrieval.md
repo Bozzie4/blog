@@ -52,32 +52,42 @@ timeout = 15
 ## Examples
 
 Simple lookup
-```yaml
+
+````
 - name: password
-  debug: msg="{{ lookup('tombosmansibm.pleasant_lookup.password', pleasant_host='https://pleasant.com:10001', username='bob', password='hunter2', pleasant_search='bob') }}"
+  debug: 
+    msg: "{{ lookup('tombosmansibm.pleasant_lookup.password', pleasant_host='https://pleasant.com:10001', username='bob', password='hunter2', pleasant_search='bob') }}"
 ```
 
 lookup example with search parameter and filter on username and path with reference to the ca bundle of the system.
 
-```yaml
+````
 - name: Lookup
   run_once: True
   debug:
-    msg: "{{ lookup('tombosmansibm.pleasant_lookup.password', pleasant_host='https://pleasant.com:10001', username='myuser', password='mypassword', pleasant_filter_path='Root/DEV/', pleasant_filter_username='root', pleasant_search='root', verify='/etc/ssl/certs/ca-bundle.crt', timeout=2) }}"
+    msg: |
+        "{{ lookup('tombosmansibm.pleasant_lookup.password', 
+            pleasant_host='https://pleasant.com:10001', 
+            username='myuser', password='mypassword',
+            pleasant_filter_path='Root/DEV/',
+            pleasant_filter_username='root',
+            pleasant_search='root',
+            verify='/etc/ssl/certs/ca-bundle.crt',
+            timeout=2) }}"
   delegate_to: localhost
-```
+````
 The result is a list of items:
-```json
+````
  [{
      "password": "the password",
      "path": "Root/Path/",
      "username": "the username"
  }] 
-```
+````
 
 Get a certificate with the name `cn=mycertificatelabel` from Pleasant Server and download to `/tmp`.
 
-```yaml
+````
 - hosts: servers
   vars:
     pleasant_host: https://pleasant.com:10001
@@ -85,5 +95,5 @@ Get a certificate with the name `cn=mycertificatelabel` from Pleasant Server and
     pleasant_attachment_filter: ".*.p12"
     pleasant_export_dir: /tmp
   roles:
-     - { role: duo.pleasant_attachment }
+     - role: duo.pleasant_attachment
 ````
