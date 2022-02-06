@@ -21,11 +21,14 @@ https://jekyllrb.com/docs/installation/ubuntu/
     source ~/.bashrc
     gem install jekyll bundler
 
-
 Install the gems from GemFile
 
     bundle install
 
+On Ubuntu, to match Fedora
+
+    mkdir ~/bin
+    ln -s ~/gems/bin/bundle ~/bin/bundle
 
 # Generate new site
 For production:
