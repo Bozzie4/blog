@@ -35,7 +35,10 @@ jobs:
         echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
         chmod 600 ~/.ssh/id_rsa
         ssh-keyscan ${{ secrets.WEBHOST }} >> ~/.ssh/known_hosts
-    - name: Run deploy script
+    - name: Copy the compressed file to ${{ secrets.WEBHOST }}
       run: |
         rsync -rSlh --stats build/ ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }}:/tmp
-        #ssh -o StrictHostKeyChecking=yes ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} 'bash -s' -- < build/ci-deploy.sh ${{ secrets.WEBPATH }}
+    - name: Extract the zip & deploy
+      run: |
+        ssh -o StrictHostKeyChecking=yes ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} 'rm -rf /tmp/site_blog; tar -xzvf /tmp/build.tar.gz -C /tmp/site_blog'
+        ssh -o StrictHostKeyChecking=yes ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} 'mkdir /tmp/TEST; rsync -Pav --delete /tmp/site_blog /tmp/TEST'
