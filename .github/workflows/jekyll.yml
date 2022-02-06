@@ -41,6 +41,9 @@ jobs:
     - name: Extract the zip & deploy
       run: |
         export GW_RND=site_$RANDOM
-        echo " random directory: $GW_RND"
-        ssh -o StrictHostKeyChecking=yes ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} 'mkdir ~/$GW_RND; tar -xzvf /tmp/build.tar.gz -C ~/$GW_RND'
-        ssh -o StrictHostKeyChecking=yes ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} 'rsync -Pa --delete ~/$GW_RND/ /tmp/TEST'
+        echo " random directory: $GW_RND "
+        ssh -o StrictHostKeyChecking=yes ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} "mkdir ~/$GW_RND; tar -xzf /tmp/build.tar.gz -C ~/$GW_RND"
+        ssh -o StrictHostKeyChecking=yes ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} "rsync -Pa --delete ~/$GW_RND/ /tmp/TEST"
+    - name: Cleanup
+      run: |
+        echo " random directory: $GW_RND "
