@@ -154,7 +154,20 @@ ul#results-container li {
 See:  https://remarkablemark.org/blog/2021/06/01/add-copy-code-to-clipboard-button-to-jeyll-site/
 **/
 /* _sass/_post.css */
+
+pre.highlight {
+    position: relative;
+}
+
 pre.highlight > button {
+  position: absolute;
+  margin-right: 2px;
+  margin-top: 2px;
+  right: 0.25rem;
+  top: 0.25rem;
+  text-align: center;
+  border-radius: 4px;
+  box-sizing: border-box;
   opacity: 0;
 }
 

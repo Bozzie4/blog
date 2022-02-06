@@ -21,6 +21,12 @@ https://jekyllrb.com/docs/installation/ubuntu/
     source ~/.bashrc
     gem install jekyll bundler
 
+
+Install the gems from GemFile
+
+    bundle install
+
+
 # Generate new site
 For production:
 
