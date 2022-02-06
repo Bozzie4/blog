@@ -42,7 +42,7 @@ jobs:
       run: |
         export GW_RND=${RANDOM}
         echo " random directory: ${GW_RND} "
-        ssh -o StrictHostKeyChecking=yes ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} "mkdir /home/${{ secrets.SSH_USERNAME }}/${GW_RND}; tar -xzf /tmp/build.tar.gz -C /home/${{ secrets.SSH_USERNAME }}/{$GW_RND}"
+        ssh -o StrictHostKeyChecking=yes ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} "mkdir /home/${{ secrets.SSH_USERNAME }}/$GW_RND; tar -xzf /tmp/build.tar.gz -C /home/${{ secrets.SSH_USERNAME }}/$GW_RND"
         ssh -o StrictHostKeyChecking=yes ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} "rsync -a --delete /home/${{ secrets.SSH_USERNAME }}/$GW_RND/ /usr/share/nginx/gwbasics"
     - name: Cleanup
       run: |
