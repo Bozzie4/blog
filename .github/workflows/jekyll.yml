@@ -3,7 +3,9 @@ name: Jekyll site CI
 on:
   workflow_dispatch
   push:
-    branches: [ main ]
+    branches:
+      - main
+      - add-copy-code-button
 
 jobs:
   build_job:
