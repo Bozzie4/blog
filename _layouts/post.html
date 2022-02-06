@@ -31,3 +31,29 @@ comments: True
 
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
 </article>
+
+<script language="JavaScript">
+  document
+    .querySelector('.post-content')
+    .querySelectorAll('pre.highlight')
+    .forEach(function (pre) {
+      var button = document.createElement('button');
+      var innerbutton = document.createElement('i');
+      innerbutton.className = 'fa fa-copy';
+      var copyText = '';
+      innerbutton.innerText = copyText;
+      button.className = 'copy';
+      button.type = 'button';
+      button.ariaLabel = 'Copy code to clipboard';
+      button.appendChild(innerbutton);
+      button.addEventListener('click', function () {
+        var code = pre.querySelector('code').innerText.trim();
+        navigator.clipboard.writeText(code);
+        innerbutton.className = 'fa fa-check';
+        setTimeout(function () {
+          innerbutton.className = 'fa fa-copy';
+        }, 4000);
+      });
+      pre.appendChild(button);
+    });
+</script>

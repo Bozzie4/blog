@@ -25,13 +25,13 @@ Python dependencies
 
 * requests
 
-```commandline
+``` bash
 ansible-galaxy collection install tombosmansibm.pleasant_lookup
 ```
 
 ## Configuration parameters
 In ansible.cfg, you can add these global settings:
-```properties
+``` properties
 [pleasant_lookup]
 ca_path = /etc/ssl/certs/ca-bundle.crt
 timeout = 15
@@ -54,7 +54,7 @@ timeout = 15
 ## Examples
 
 Simple lookup for a root password
-```yaml
+``` yaml
 - name: password
   debug: 
     msg: |
@@ -67,7 +67,7 @@ Simple lookup for a root password
 
 Lookup example with search parameter and filter on username and path with reference to the ca bundle of the system.
 
-```yaml
+``` yaml
 - name: Lookup
   run_once: True
   debug:
@@ -85,7 +85,7 @@ Lookup example with search parameter and filter on username and path with refere
 ```
 
 The result is a list of items:
-```json
+``` json
 [{
      "password": "the password",
      "path": "Root/Path/",
@@ -95,7 +95,7 @@ The result is a list of items:
 
 Get a certificate with the name `cn=mycertificatelabel` from Pleasant Server and download to `/tmp`.
 
-```yaml
+``` yaml
 - hosts: servers
   vars:
     pleasant_host: https://pleasant.com:10001
