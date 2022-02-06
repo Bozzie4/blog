@@ -80,3 +80,5 @@ I also modified some things on my webserver:
 - created a deploy user (referenced as `${{ secrets.SSH_USERNAME }}`)
 - prepared the ssh keys and added the public key for `${{ secrets.SSH_PRIVATE_KEY }}` to the authorized_keys of my deploy user 
 - added my deploy user to the `nginx` group
+
+![Image:github actions running](/assets/img/Github_Actions.png) 
