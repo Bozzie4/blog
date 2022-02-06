@@ -40,5 +40,7 @@ jobs:
         rsync -rSlh --stats build/ ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }}:/tmp
     - name: Extract the zip & deploy
       run: |
-        ssh -o StrictHostKeyChecking=yes ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} 'mkdir ~/site_blog; tar -xzvf /tmp/build.tar.gz -C ~/site_blog'
-        ssh -o StrictHostKeyChecking=yes ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} 'mkdir /tmp/TEST; rsync -Pav --delete ~/site_blog /tmp/TEST'
+        export GW_RND=site_$RANDOM
+        echo " random directory: $GW_RND"
+        ssh -o StrictHostKeyChecking=yes ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} 'mkdir ~/$GW_RND; tar -xzvf /tmp/build.tar.gz -C ~/$GW_RND'
+        ssh -o StrictHostKeyChecking=yes ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} 'rsync -Pa --delete ~/$GW_RND/ /tmp/TEST'
