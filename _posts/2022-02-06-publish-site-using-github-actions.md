@@ -7,12 +7,12 @@ tags: github cicd cloud jekyll
 author: Tom Bosmans
 ---
 I tend to suffer from the "if you have a hammer, everything starts to look like a nail" syndrome.
-So I started off with an Ansible deployment of this very site.
+So I started off with an Ansible deployment for this blog site.
 
 That works just fine (I build the site locally, zip it, transfer it to my webserver, unzip and do an update of the site using rsync between 2 local directories).
 It's included in my nginx deployment playbook.
 
-So it's a little complicated at the moment, since I have to manually run the Ansible playbook when I'm done editing.
+But it's a little complicated at the moment, since I have to manually run the Ansible playbook when I'm done editing the blog.
 
 Enter Github actions. 
 These will execute every time a push is done to the main branch, and deploy the changes to my nginx site.
