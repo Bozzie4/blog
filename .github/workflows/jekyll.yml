@@ -13,7 +13,7 @@ jobs:
       run: |
         docker run \
         -v ${{ github.workspace }}:/srv/jekyll -v ${{ github.workspace }}/_site:/srv/jekyll/_site \
-        jekyll/builder:latest /bin/bash -c "chmod +x ci-build.sh && ./ci-build.sh"
+        jekyll/builder:latest /bin/bash -c "chmod -R 777 /srv/jekyll && JEKYLL_ENV=production jekyll build"
     - name: Upload artifact
       uses: actions/upload-artifact@v1
       with:
