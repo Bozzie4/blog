@@ -21,9 +21,9 @@ But some of the plugins I use are not compatible with Github Pages, so that is n
 
 Github actions will execute every time a push is done to the main branch, and deploy the changes to my nginx site.
 
-I've mostly followed this blog entry : <https://christianspecht.de/2020/05/03/building-and-deploying-a-jekyll-site-via-github-actions/>
-I've moved all commands directly into the Github Action, and I changed some of the actual commands.
+I've mostly followed this blog entry : <https://christianspecht.de/2020/05/03/building-and-deploying-a-jekyll-site-via-github-actions/>.
 
+I've moved all commands directly into the Github Action, and I changed some of the actual commands.
 
 This is the resulting Workflow Action.
 
