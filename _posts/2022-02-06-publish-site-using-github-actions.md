@@ -14,8 +14,12 @@ It's included in my nginx deployment playbook.
 
 But it's a little complicated at the moment, since I have to manually run the Ansible playbook when I'm done editing the blog.
 
-Enter Github actions. 
-These will execute every time a push is done to the main branch, and deploy the changes to my nginx site.
+Enter Github actions.
+
+Github nowadays allows you to run simple sites as Github Pages, and these are also Jekyll based.
+But some of the plugins I use are not compatible with Github Pages, so that is not an option for me.
+
+Github actions will execute every time a push is done to the main branch, and deploy the changes to my nginx site.
 
 I've mostly followed this blog entry : <https://christianspecht.de/2020/05/03/building-and-deploying-a-jekyll-site-via-github-actions/>
 I've moved all commands directly into the Github Action, and I changed some of the actual commands.
