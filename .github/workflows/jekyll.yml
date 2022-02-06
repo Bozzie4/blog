@@ -35,15 +35,15 @@ jobs:
         echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
         chmod 600 ~/.ssh/id_rsa
         ssh-keyscan ${{ secrets.WEBHOST }} >> ~/.ssh/known_hosts
-    - name: Copy the compressed file to ${{ secrets.WEBHOST }}
+    - name: Copy the compressed file to webserver
       run: |
         rsync -rSlh --stats build/ ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }}:/tmp
-    - name: Extract the zip & deploy
+    - name: Extract the zip and deploy
       run: |
         export GW_RND=site_$RANDOM
         echo " random directory: $GW_RND "
-        ssh -o StrictHostKeyChecking=yes ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} "mkdir ~/$GW_RND; tar -xzf /tmp/build.tar.gz -C ~/$GW_RND"
-        ssh -o StrictHostKeyChecking=yes ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} "rsync -Pa --delete ~/$GW_RND/ /tmp/TEST"
+        ssh -o StrictHostKeyChecking=yes ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} "mkdir /home/${{ secrets.SSH_USERNAME }}/$GW_RND; tar -xzf /tmp/build.tar.gz -C /home/${{ secrets.SSH_USERNAME }}/$GW_RND"
+        ssh -o StrictHostKeyChecking=yes ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} "rsync -Pa --delete /home/${{ secrets.SSH_USERNAME }}/$GW_RND/ /tmp/TEST"
     - name: Cleanup
       run: |
         echo " random directory: $GW_RND "
