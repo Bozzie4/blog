@@ -71,9 +71,9 @@ jobs:
       run: |
         export GW_RND=${RANDOM}
         echo " random directory: ${GW_RND} "
-        ssh -o StrictHostKeyChecking=yes ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} "mkdir /home/${{ secrets.SSH_USERNAME }}/$GW_RND; tar -xzf /tmp/build.tar.gz -C /home/${{ secrets.SSH_USERNAME }}/$GW_RND"
-        ssh -o StrictHostKeyChecking=yes ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} "rsync -r --delete --chown=nginx:nginx /home/${{ secrets.SSH_USERNAME }}/$GW_RND/ /usr/share/nginx/gwbasics/_site"
-        ssh -o StrictHostKeyChecking=yes ${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} "rm -rf /home/${{ secrets.SSH_USERNAME }}/$GW_RND/"
+        ssh -o StrictHostKeyChecking=yes {% raw %}${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} "mkdir /home/${{ secrets.SSH_USERNAME }}/$GW_RND; tar -xzf /tmp/build.tar.gz -C /home/${{ secrets.SSH_USERNAME }}/$GW_RND{% endraw %}/"
+        ssh -o StrictHostKeyChecking=yes {% raw %}${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} "rsync -r --delete --chown=nginx:nginx /home/${{ secrets.SSH_USERNAME }}/$GW_RND/{% endraw %} /usr/share/nginx/gwbasics/_site"
+        ssh -o StrictHostKeyChecking=yes {% raw %}${{ secrets.SSH_USERNAME }}@${{ secrets.WEBHOST }} "rm -rf /home/${{ secrets.SSH_USERNAME }}/$GW_RND/"{% endraw %}
 ```
 
 This depends on a couple of secrets to have been set in the repository settings.
@@ -81,8 +81,8 @@ This depends on a couple of secrets to have been set in the repository settings.
 I also modified some things on my webserver:
 
 - set the setguid bit on the directory
-- created a deploy user (referenced as `${{ secrets.SSH_USERNAME }}`)
-- prepared the ssh keys and added the public key for `${{ secrets.SSH_PRIVATE_KEY }}` to the authorized_keys of my deploy user 
+- created a deploy user (referenced as `{% raw %}${{ secrets.SSH_USERNAME }}{% endraw %}`)
+- prepared the ssh keys and added the public key for `{% raw %}${{ secrets.SSH_PRIVATE_KEY }}{% endraw %}` to the authorized_keys of my deploy user 
 - added my deploy user to the `nginx` group
 
 ![Image:github actions running](/assets/img/Github_Actions.png) 
