@@ -14,16 +14,16 @@ It's included in my nginx deployment playbook.
 
 But it's a little complicated at the moment, since I have to manually run the Ansible playbook when I'm done editing the blog.
 
-Enter Github actions.
+**Enter Github actions!**
 
-Github nowadays allows you to run simple sites as Github Pages, and these are also Jekyll based.
+Github nowadays allows you to run simple sites based on markdown documents as Github Pages, and these are also Jekyll-based.
 But some of the plugins I use are not compatible with Github Pages, so that is not an option for me.
 
 Github actions will execute every time a push is done to the main branch, and deploy the changes to my nginx site.
 
 I've mostly followed this blog entry : <https://christianspecht.de/2020/05/03/building-and-deploying-a-jekyll-site-via-github-actions/>.
 
-I've moved all commands directly into the Github Action, and I changed some of the actual commands.
+I've moved all commands directly into the Github Action workflow, and I changed some of the actual commands.
 
 This is the resulting Workflow Action.
 
@@ -86,3 +86,5 @@ I also modified some things on my webserver:
 - added my deploy user to the `nginx` group
 
 ![Image:github actions running](/assets/img/Github_Actions.png) 
+
+I'm sure there's better ways of doing certain things in Github Actions, but for a first exploration I'm happy with the result.
