@@ -1,6 +1,7 @@
 ---
-layout: default
+layout: page
 title: Links
+permalink: /links/
 ---
 ## IBM Security Access Manager
 [ISAM technical stuff](https://philipnye.com/category/technical/isam/)
