@@ -37,3 +37,4 @@ Make sure that BeyondTrust saves the password !
 > Make sure you've configured a separate user in ISVA (under Management Authorization) that has enough rights to reset the admin@local password !
 >  It has happened to me that the password change succeeded on the ISVA appliance but was not stored in BeyondTrust because an error occured after the actual password change.
 
+At this moment, I don't have a way to change/manage the other passwords in ISVA, like the `sec_master` password or the passwords for the Federation/AAC User registry.

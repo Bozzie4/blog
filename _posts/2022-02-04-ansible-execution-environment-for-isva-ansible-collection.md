@@ -126,7 +126,7 @@ The required Python libraries. You can define versions here if you need to (itâ€
 > **NOTE**
 If you have a running Python virtual environment for the IBM ISAM
 Collection, you can start with `pip freeze > requirements.txt`.
-----
+---
 
 The contents of the file:
 
