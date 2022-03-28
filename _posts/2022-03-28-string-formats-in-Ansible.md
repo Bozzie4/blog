@@ -1,6 +1,6 @@
 ---
 layout: post
-title:  "Force string format in Ansible"
+title:  "String formatting in Ansible"
 date:   2017-06-16 10:40:42 +0100
 categories: ansible
 tags: isva, ansible, devops, isam, ibmsecurity, yaml, jinja
@@ -16,7 +16,8 @@ There are a couple of situations where the standard string syntax in Ansible is 
 
 # Truthy values
 
-The WebSEAL configuration entries can contain multiple values that are Truthy values in Python. (https://www.freecodecamp.org/news/truthy-and-falsy-values-in-python/).  These are for instance yes,no,true,false .
+The WebSEAL configuration entries can contain multiple values that are Truthy values in Python. (https://www.freecodecamp.org/news/truthy-and-falsy-values-in-python/).
+Examples of thruthy values in Python are for instance True,False,yes,no,true,false .
 
 If Python handles them as truthy values, they end up in the configuration as Python booleans.
 So for example, if I want to set `use-filename-for-pkmslogout` to yes, it actually ends up as True in the configuration.
@@ -32,8 +33,10 @@ This is the result:
 
     use-filename-for-pkmslogout=True
 
-So this is where the Yaml string scalar notation `!!str` comes in handy.  
-It means "handle this next thing as String"
+This is not going to work in WebSEAL.
+
+So here's where the Yaml string scalar notation `!!str` comes in handy.  
+It means "handle this next thing as String, even if it's thruthy"
 
 This syntax will make sure the result in the webseald.conf file is `use-filename-for-pkmslogout=true`
 
