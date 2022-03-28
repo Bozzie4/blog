@@ -1,7 +1,7 @@
 ---
 layout: post
 title:  "String formatting in Ansible"
-date:   2017-06-16 10:40:42 +0100
+date:   2022-03-18 10:52:42 +0100
 categories: ansible
 tags: isva, ansible, devops, isam, ibmsecurity, yaml, jinja
 author: Tom Bosmans
