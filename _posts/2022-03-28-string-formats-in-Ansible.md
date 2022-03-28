@@ -51,7 +51,15 @@ This syntax will make sure the result in the webseald.conf file is `use-filename
 # Special characters in string
 
 Specifically the `request-log-format` in the webseald.conf file contains characters that can be interpreted incorrectly by the Jinja interpreter in Ansible.
-So to pass the String value unchanged, you can use `{&#8203% raw %&#8203}{&#8203% endraw %&#8203}`.
+So to pass the String value unchanged, you can use `{
+&#8203
+% raw %
+&#8203
+}{
+&#8203
+% endraw %
+&#8203
+}`.
 
 **Note:** I'm struggling to escape raw/endraw here, so I'm writing it with spaces in between the '{' and the '%' .  These spaces should not be there.  I'm also trying `!!str &#8203`
 
