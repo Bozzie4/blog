@@ -10,7 +10,7 @@ This post is about configuring ISAM WebSeal using the IBM Security Ansible Colle
 
 There are a couple of situations where the standard string syntax in Ansible is not enough to pass the configuration data to the IBM Security Ansible Collection. 
 
-- Strings containing special characters (`\{% raw %}`)
+- Strings containing special characters (`\{% raw %\}`)
 - "Truthy" values (`!!str`)
 - Multiline strings for long strings without spaces
 
@@ -51,8 +51,7 @@ This syntax will make sure the result in the webseald.conf file is `use-filename
 # Special characters in string
 
 Specifically the `request-log-format` in the webseald.conf file contains characters that can be interpreted incorrectly by the Jinja interpreter in Ansible.
-So to pass the String value unchanged, you can use `\{% raw %}\{%
-        endraw %}`.
+So to pass the String value unchanged, you can use `\{% raw %\}\{% endraw %\}`.
 The text in between will not be parsed by Jinja and will end up unchanged in the webseald.conf file.
 See <https://jinja.palletsprojects.com/en/3.0.x/templates/> for more information.
 
@@ -61,9 +60,8 @@ See <https://jinja.palletsprojects.com/en/3.0.x/templates/> for more information
   - method: set
     stanza_id: logging
     entries:
-    - [request-log-format, '{% raw %}%{%Y-%m-%dT%H:%M:%S}t %h %A %u "%R" %s %F %b
-        SESS_ID:%{PD-S-SESSION-ID}e %d %{User-Agent}i %{tagvalue_session_index}C{%
-        endraw %}']
+    - [request-log-format, '\{% raw %\}%{%Y-%m-%dT%H:%M:%S}t %h %A %u "%R" %s %F %b
+        SESS_ID:%{PD-S-SESSION-ID}e %d %{User-Agent}i %{tagvalue_session_index}C\{% endraw %\}']
 ````
 
 This is also handy if you want to write documentation in a tool that uses Jinja, by the way.
