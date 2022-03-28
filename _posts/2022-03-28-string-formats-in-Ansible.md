@@ -6,12 +6,12 @@ categories: ansible
 tags: isva, ansible, devops, isam, ibmsecurity, yaml, jinja
 author: Tom Bosmans
 ---
-This post is about configuring ISAM WebSeal using the IBM Security Ansible Collection https://github.com/IBM-Security/isam-ansible-collection, but it is valid for everything you do in Ansible.
+This post is about configuring ISAM WebSeal using the IBM Security Ansible Collection https://github.com/IBM-Security/isam-ansible-collection, but it is valid for any string related operation in Ansible yaml files.
 
 There are a couple of situations where the standard string syntax in Ansible is not enough to pass the configuration data to the IBM Security Ansible Collection. 
 
-- Strings containing special characters ({% raw %}{% endraw %})
-- "Truthy" values (!!str)
+- Strings containing special characters (`{% raw %}{% raw %}{% endraw %}{% endraw %}`)
+- "Truthy" values (`!!str`)
 - Multiline strings for long strings without spaces
 
 # Truthy values
@@ -31,7 +31,7 @@ So for example, if I want to set `use-filename-for-pkmslogout` to yes, it actual
 
 This is the result:
 
-    use-filename-for-pkmslogout=True
+    use-filename-for-pkmslogout = True
 
 This is not going to work in WebSEAL.
 
@@ -51,7 +51,8 @@ This syntax will make sure the result in the webseald.conf file is `use-filename
 # Special characters in string
 
 Specifically the `request-log-format` in the webseald.conf file contains characters that can be interpreted incorrectly by the Jinja interpreter in Ansible.
-So to pass the String value unchanged, you can use `{% raw %}`.  
+So to pass the String value unchanged, you can use `{% raw %}{% raw %}{%
+        endraw %}`.  
 The text in between will not be parsed by Jinja and will end up unchanged in the webseald.conf file.
 
 ```` yaml
@@ -63,7 +64,8 @@ The text in between will not be parsed by Jinja and will end up unchanged in the
         endraw %}']
 ````
 
-This is also handy if you want to write documentation in a tool that uses Jinja and that contains Ansible variable names, by the way.
+This is also handy if you want to write documentation in a tool that uses Jinja, by the way.
+So for this Jekyll based site, I also have to use it.
 
 
 # Multiline strings for long strings
