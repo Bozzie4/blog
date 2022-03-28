@@ -38,7 +38,7 @@ This is the result:
 This is not going to work in WebSEAL.
 
 So here's where the Yaml string scalar notation `!!str` comes in handy.  
-It means "handle this next thing as String, even if it's thruthy"
+It means "handle this next thing as String, even if it's thruthy".
 
 This syntax will make sure the result in the webseald.conf file is `use-filename-for-pkmslogout=true`
 
@@ -53,13 +53,14 @@ This syntax will make sure the result in the webseald.conf file is `use-filename
 # Special characters in string
 
 Specifically the `request-log-format` in the webseald.conf file contains characters that can be interpreted incorrectly by the Jinja interpreter in Ansible.
-So to pass the String value unchanged, you can use `{\
-% raw %\
-}{\
-% endraw %\
+
+So to pass the String value unchanged, you can use `{
+% raw %
+}{
+% endraw %
 }`.
 
-**Note:** I'm struggling to escape raw/endraw here, so I'm writing it with spaces in between the '{' and the '%' .  These spaces should not be there.
+**Note:** Ironically I'm struggling to escape raw/endraw here, so I'm writing it with spaces in between the '{' and the '%' .  These spaces should not be there.
 
 The text in between will not be parsed by Jinja and will end up unchanged in the webseald.conf file.
 See <https://jinja.palletsprojects.com/en/3.0.x/templates/> for more information.
