@@ -10,7 +10,9 @@ This post is about configuring ISAM WebSeal using the IBM Security Ansible Colle
 
 There are a couple of situations where the standard string syntax in Ansible is not enough to pass the configuration data to the IBM Security Ansible Collection. 
 
-- Strings containing special characters (`{ % raw % }`)
+- Strings containing special characters (`{\
+  % raw %\ 
+  }`)
 - "Truthy" values (`!!str`)
 - Multiline strings for long strings without spaces
 
@@ -51,17 +53,13 @@ This syntax will make sure the result in the webseald.conf file is `use-filename
 # Special characters in string
 
 Specifically the `request-log-format` in the webseald.conf file contains characters that can be interpreted incorrectly by the Jinja interpreter in Ansible.
-So to pass the String value unchanged, you can use `{
-&#8203
-% raw %
-&#8203
-}{
-&#8203
-% endraw %
-&#8203
+So to pass the String value unchanged, you can use `{\
+% raw %\
+}{\
+% endraw %\
 }`.
 
-**Note:** I'm struggling to escape raw/endraw here, so I'm writing it with spaces in between the '{' and the '%' .  These spaces should not be there.  I'm also trying `!!str &#8203`
+**Note:** I'm struggling to escape raw/endraw here, so I'm writing it with spaces in between the '{' and the '%' .  These spaces should not be there.
 
 The text in between will not be parsed by Jinja and will end up unchanged in the webseald.conf file.
 See <https://jinja.palletsprojects.com/en/3.0.x/templates/> for more information.
