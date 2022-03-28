@@ -10,7 +10,7 @@ This post is about configuring ISAM WebSeal using the IBM Security Ansible Colle
 
 There are a couple of situations where the standard string syntax in Ansible is not enough to pass the configuration data to the IBM Security Ansible Collection. 
 
-- Strings containing special characters (`{&#8203;% raw %&#8203;}`)
+- Strings containing special characters ("{&#8203;% raw %&#8203;}")
 - "Truthy" values (`!!str`)
 - Multiline strings for long strings without spaces
 
