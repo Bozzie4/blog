@@ -6,7 +6,7 @@ categories: ansible
 tags: isva, ansible, devops, isam, ibmsecurity, yaml, jinja
 author: Tom Bosmans
 ---
-This post is about configuring ISAM WebSeal using the IBM Security Ansible Collection https://github.com/IBM-Security/isam-ansible-collection, but it is valid for any string related operation in Ansible yaml files.
+This post is about configuring ISAM WebSeal using the IBM Security Ansible Collection <https://github.com/IBM-Security/isam-ansible-collection>, but it is valid for any string related operation in Ansible yaml files.
 
 There are a couple of situations where the standard string syntax in Ansible is not enough to pass the configuration data to the IBM Security Ansible Collection. 
 
@@ -16,7 +16,7 @@ There are a couple of situations where the standard string syntax in Ansible is 
 
 # Truthy values
 
-The WebSEAL configuration entries can contain multiple values that are Truthy values in Python. (https://www.freecodecamp.org/news/truthy-and-falsy-values-in-python/).
+The WebSEAL configuration entries can contain multiple values that are Truthy values in Python. (<https://www.freecodecamp.org/news/truthy-and-falsy-values-in-python/>).
 Examples of thruthy values in Python are for instance True,False,yes,no,true,false .
 
 If Python handles them as truthy values, they end up in the configuration as Python booleans.
@@ -52,8 +52,10 @@ This syntax will make sure the result in the webseald.conf file is `use-filename
 
 Specifically the `request-log-format` in the webseald.conf file contains characters that can be interpreted incorrectly by the Jinja interpreter in Ansible.
 So to pass the String value unchanged, you can use `{% raw %}{% raw %}{%
-        endraw %}`.  
+        endraw %}`.
 The text in between will not be parsed by Jinja and will end up unchanged in the webseald.conf file.
+See <https://jinja.palletsprojects.com/en/3.0.x/templates/> for more information.
+
 
 ```` yaml
   - method: set
