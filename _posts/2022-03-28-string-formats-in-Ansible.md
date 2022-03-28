@@ -10,9 +10,7 @@ This post is about configuring ISAM WebSeal using the IBM Security Ansible Colle
 
 There are a couple of situations where the standard string syntax in Ansible is not enough to pass the configuration data to the IBM Security Ansible Collection. 
 
-- Strings containing special characters (`{\
-  % raw %\ 
-  }`)
+- Strings containing special characters (`{&#8203;% raw %&#8203;}`)
 - "Truthy" values (`!!str`)
 - Multiline strings for long strings without spaces
 
@@ -60,7 +58,7 @@ So to pass the String value unchanged, you can use `{
 % endraw %
 }`.
 
-**Note:** Ironically I'm struggling to escape raw/endraw here, so I'm writing it with spaces in between the '{' and the '%' .  These spaces should not be there.
+**Note:** Ironically, I'm struggling to escape raw/endraw correctly here, so I'm writing it with spaces in between the `{` and the `%` .  These spaces should not be there.
 
 The text in between will not be parsed by Jinja and will end up unchanged in the webseald.conf file.
 See <https://jinja.palletsprojects.com/en/3.0.x/templates/> for more information.
@@ -74,8 +72,8 @@ See <https://jinja.palletsprojects.com/en/3.0.x/templates/> for more information
         SESS_ID:%{PD-S-SESSION-ID}e %d %{User-Agent}i %{tagvalue_session_index}C{% endraw %}{ % endraw % }']
 ````
 
-This is also handy if you want to write documentation in a tool that uses Jinja, by the way.
-So for this Jekyll based site, I also have to use it.
+This is also applicable if you want to write documentation in a tool that uses Jinja, by the way.
+So for this Jekyll based site, I can also use it.  To actually write the function out, that proves to be tricky.
 
 
 # Multiline strings for long strings
