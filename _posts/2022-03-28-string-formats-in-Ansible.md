@@ -7,12 +7,14 @@ tags: isva, ansible, devops, isam, ibmsecurity, yaml, jinja
 author: Tom Bosmans
 ---
 This post is about configuring ISAM WebSeal using the IBM Security Ansible Collection <https://github.com/IBM-Security/isam-ansible-collection>, but it is valid for any string related operation in Ansible yaml files.
+There are different moving parts in play that impact how your strings will be rendered, and I try to clear that up a bit here.  
+It can be a Python, Yaml or Jinja syntax thing. 
 
 There are a couple of situations where the standard string syntax in Ansible is not enough to pass the configuration data to the IBM Security Ansible Collection. 
 
-- Strings containing special characters ("{&#8203;% raw %&#8203;}")
-- "Truthy" values (`!!str`)
-- Multiline strings for long strings without spaces
+- "Truthy" values (`!!str`) - Python
+- Strings containing special characters ("{&#8203;% raw %&#8203;}") - Jinja
+- Multiline strings for long strings without spaces - Yaml
 
 # Truthy values
 
@@ -36,7 +38,7 @@ This is the result:
 This is not going to work in WebSEAL.
 
 So here's where the Yaml string scalar notation `!!str` comes in handy.  
-It means "handle this next thing as String, even if it's thruthy".
+It means "handle this next thing as String, even if it's thruthy in Python".
 
 This syntax will make sure the result in the webseald.conf file is `use-filename-for-pkmslogout=true`
 
@@ -58,8 +60,6 @@ So to pass the String value unchanged, you can use `{
 % endraw %
 }`.
 
-**Note:** Ironically, I'm struggling to escape raw/endraw correctly here, so I'm writing it with spaces in between the `{` and the `%` .  These spaces should not be there.
-
 The text in between will not be parsed by Jinja and will end up unchanged in the webseald.conf file.
 See <https://jinja.palletsprojects.com/en/3.0.x/templates/> for more information.
 
@@ -72,9 +72,7 @@ See <https://jinja.palletsprojects.com/en/3.0.x/templates/> for more information
         SESS_ID:%{PD-S-SESSION-ID}e %d %{User-Agent}i %{tagvalue_session_index}C{% endraw %}{ % endraw % }']
 ````
 
-This is also applicable if you want to write documentation in a tool that uses Jinja, by the way.
-So for this Jekyll based site, I can also use it.  To actually write the function out, that proves to be tricky.
-
+**Note:** Ironically, I'm struggling to escape raw/endraw correctly here, so I'm writing it with spaces in between the `{` and the `%` .  These spaces should not be there.  Since this is Jinja, it also applies to any tools that use Jinja, like this Jekyll-based blog.
 
 # Multiline strings for long strings
 
@@ -86,7 +84,9 @@ Yaml has basically 2 syntaxes for multiline strings (and a number of combination
 Combine them with a chomping indicator `-` , to remove newlines.
 
 Both are equally useless when you want to split up a long string, for instance a URL with a lot of querystring parameters.
-They are useless, because whatever you do, there's going to be spaces ` ` entered between the text on your multiple lines.
+They are useless, because whatever you do, there's going to be spaces (` `) entered between the text on your multiple lines.
+
+You can test the different options here : <https://yaml-multiline.info/>.
 
 So to split a long URL in Yaml, forget about the Yaml multiline syntax, but just use a string :
 
