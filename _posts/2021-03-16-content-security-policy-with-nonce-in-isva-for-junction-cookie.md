@@ -6,10 +6,11 @@ categories: isva
 tags: isam isva csp content-security-policy nonce 10.0
 author: Tom Bosmans
 ---
+> **UPDATE 27/4/2022** : CSP is greatly enhanced in the upcoming 10.0.4 release, so doing this yourself will no longer be necessary. 
+
 I was trying to implement CSP in ISAM, specifically to add nonce protection for my client-side javascript code.
 
 This is specifically for Infomap authentication policies.  
- 
 
 The mechanism is as follows :
 

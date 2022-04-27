@@ -4,7 +4,7 @@ title:  "Welcome to Jekyll!"
 date:   2022-01-04 11:52:40 +0100
 categories: jekyll update
 ---
-Y
+
 Jekyll also offers powerful support for code snippets:
 
 {% highlight ruby %}
