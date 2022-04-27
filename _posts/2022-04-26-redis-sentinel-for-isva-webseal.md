@@ -33,11 +33,11 @@ So you need (at least) 3 systems
 - 1 slave (+sentinel)
 - 1 additional sentinel
 
-## installation
+## Installation
 
-In all cases, the redis package includes both the redis database and sentinel.
+In all cases, the `redis` package includes both the redis database and sentinel.
 
-### Rhel 8
+### Red Hat Enterprise Linux 8
 
 In RHEL 8, Redis 6 is supplied as a Yum module.  Don't install using 'simple' yum commands, because you'll end up with Redis 5.
 
@@ -49,7 +49,7 @@ In Fedora, you can simply install Redis using yum or dnf.
 
     sudo yum install redis
 
-## base configuration
+## Base configuration
 
 All redis servers should have the same configuration, except for the "replicaof" setting.
 These keys should be modified for a working setup: 
@@ -81,7 +81,7 @@ masterauth REPLICARANDOMPASSWORD
 
 This needs to be in the master's redis.conf file as well, because when the failover happens the master becomes a replica and won't be able to replicate if it doesn't have the credentials.
 
-## configuration for replica
+## Configuration for replica
 
 The replica should be configured to connect to the host and port of the master.
 
@@ -89,9 +89,9 @@ The replica should be configured to connect to the host and port of the master.
 replicaof <ip address of the master> 6397
 ````
 
-This configuration should not exist on the master, because that will break things.
+This configuration parameter should not exist on the master, because that will break things.
 
-## security
+## Security
 
 ### ACL
 
@@ -153,7 +153,7 @@ You can also enable them to start on boot, if you like.
    sudo systemctl enable redis
    sudo systemctl enable redis-sentinel
 
-# ISAM
+# ISAM/ISVA
 
 ## Redis for WebSEAL
 
@@ -171,7 +171,8 @@ The documentation is a bit sparse at the moment, although the actual implementat
 There's a 'wizard' type of configuration.
 
 1. Create redis collections: https://<your lmi>/wga/redis_config/collections
-   This seems more like convenience than anything else , I don't believe this is strictly necessary (if you would choose to edit the webseald.conf by hand).
+   
+This seems more like convenience than anything else , I don't believe this is strictly necessary (if you would choose to edit the webseald.conf by hand).
    
 2. Edit your instance, go to the Redis tab
    
@@ -181,12 +182,12 @@ There's a 'wizard' type of configuration.
 
 3. Enable distributed sessions in the webseald.conf
 
+Edit the `session` stanza: 
 ````   
 [session] 
 dsess-enabled = yes
 dsess-server-type = redis
 ````
-
 4. Restart the reverse proxies
 
 ## Test
