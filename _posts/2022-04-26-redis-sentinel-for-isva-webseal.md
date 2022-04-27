@@ -6,21 +6,22 @@ categories: isva
 tags: isam redis sentinel iag
 author: Tom Bosmans
 ---
-Redis is a key-value in-memory database. [Redis.io](https://redis.io).
-You can use Redis since version 10.0.1 in ISVA/ISAM as an alternative to the DSC (Distributed Session Cache) in WebSEAL and also in the Federation component as a replacement for the HVDB in some situations. Although it's not possible yet to store everything in Redis , I think this will be so in the future.
+Redis is a key-value in-memory database ([Redis.io](https://redis.io)).
+You can use Redis since version 10.0.1 in ISVA/ISAM as an alternative to the DSC (Distributed Session Cache) in WebSEAL and also in the Federation component as a replacement for the HVDB in some situations. Although it's not possible yet to store everything in Redis , I think this will be definitely the case in the future!
 
-The advantages of using Redis instead of the traditional DSC is that it no longer requires having to use a cluster and that it scales much better.
+There's a couple of advantages to using Redis instead of the traditional DSC:
+ - it no longer requires a cluster
+ - it scales independently of ISAM
 
-Redis clusters are not supported in ISAM, but Redis Sentinels are.  So to achieve hign availibility, you must turn to a setup using at least 1 Redis replica with the supporting Redis Sentinels.  Redis sentinel brings resilience to the solution, but it's not a scaling solution.
+Redis clusters are not supported in ISAM, but Redis Sentinels are.  So to achieve high availability, you must turn to a setup using at least 1 Redis replica with the supporting Redis Sentinels.  Redis sentinel brings resilience to the solution, but it's not a scaling solution.
 
 Redis Sentinels work together with a master-replica setup.
 
 Redis Sentinel is a separate service that runs alongside the Redis datastore and that monitors the health of the master.
-They can promote a replica to master, when they agree that the current master no longer responds.  To do that, they use quorum mechanism.  Because of this mechanism, you MUST have (at least) 3 sentinel servers, so you can set the required quorum to 2 (at least).
+The Sentinels need to agree between themselves to promote a replica to master.  To do that, they use a quorum mechanism.  Because of this mechanism, you MUST have (at least) 3 sentinel servers, so you can set the required quorum to 2 (at least).
 
 An important side note here is that the Redis client that is used should support Sentinel as well.  The logic to switch to a new master, should be provided by the client.
 I don't know what client ISAM uses, but it's visible in the tracing what the logic is.  See [logging and tracing](#logging).
-
 
 # Redis
 
