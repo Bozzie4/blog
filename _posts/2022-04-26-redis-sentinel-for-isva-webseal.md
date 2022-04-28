@@ -171,7 +171,7 @@ The Redis client in ISAM does not automatically "discover" the replica('s) in a 
 
 The documentation is a bit sparse at the moment, although the actual implementation is pretty simple.
 
-There's a 'wizard' type of configuration.
+There's a 'wizard' type of configuration, but this is not documented at the moment:
 
 1. Create redis collections: https://<your lmi>/wga/redis_config/collections
    
@@ -192,6 +192,9 @@ dsess-enabled = yes
 dsess-server-type = redis
 ````
 4. Restart the reverse proxies
+
+
+> **NOTE** : the mechanism in ISAM is the same or similar to what is used in IAG, and there's better documentation on Redis with IAG : [https://docs.verify.ibm.com/gateway/docs/tasks-sharing-sessions](https://docs.verify.ibm.com/gateway/docs/tasks-sharing-sessions).
 
 ## Test
 
