@@ -3,14 +3,14 @@ layout: post
 title:  "Redis Sentinel for ISVA WebSEAL"
 date:   2022-04-26 10:40:42 +0100
 categories: isva
-tags: isam redis sentinel iag
+tags: isam redis sentinel iag ibm
 author: Tom Bosmans
 ---
 Redis is a key-value in-memory database ([Redis.io](https://redis.io)).
-You can use Redis since version 10.0.1 in ISVA/ISAM as an alternative to the DSC (Distributed Session Cache) in WebSEAL and also in the Federation component as a replacement for the HVDB in some situations. Although it's not possible yet to store everything in Redis , I think this will be definitely the case in the future!
+You can use Redis since version 10.0.1 in IBM Verify Access Manager as an alternative to the DSC (Distributed Session Cache) in WebSEAL and also in the Federation component as a replacement for the HVDB in some situations. Although it's not possible yet to store everything in Redis , I think this will be definitely the case in the future!
 
 There's a couple of advantages to using Redis instead of the traditional DSC:
- - it no longer requires a cluster
+ - it no longer requires a cluster on ISAM - this is a huge advantage.  In my opinion, you should not use ISAM clusters anymore nowadays. 
  - it scales independently of ISAM
 
 Redis clusters are not supported in ISAM, but Redis Sentinels are.  So to achieve high availability, you must turn to a setup using at least 1 Redis replica with the supporting Redis Sentinels.  Redis sentinel brings resilience to the solution, but it's not a scaling solution.
@@ -118,7 +118,7 @@ You should have firewall rules in place so only systems that are allowed to conn
 
 Redis should definitely not be exposed to the internet!
 
-# Sentinel
+## Sentinel
 
 The only configuration that is necessary on the sentinels, is connecting it to the master.
 Since we use protected mode, we also need to supply the authentication data for our `sentinel-user`.
@@ -141,7 +141,10 @@ sentinel failover-timeout mymaster 9000
 
 You should check the sentinel log, to verify the sentinel can connect to the master, detects the other replica(s) and that it can detect failures.
 
-# Start Redis and Sentinels
+It is possible to make a 'cluster' out of the setup, by using additonal components like haproxy : [https://www.willandskill.se/en/setup-a-highly-available-redis-cluster-with-sentinel-and-haproxy.amp.html/](https://www.willandskill.se/en/setup-a-highly-available-redis-cluster-with-sentinel-and-haproxy.amp.html/).  
+I don't think this is necessary in a scenario with IBM Access Manager - a relatively small Redis server should be able to handle a very large number of session (100000+) without issue.  It also makes the setup more complex and simpler is better.
+
+## Start Redis and Sentinels
 
 To start everything, you can use the services that are created:
 
