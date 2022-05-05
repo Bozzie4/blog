@@ -141,8 +141,10 @@ sentinel failover-timeout mymaster 9000
 
 You should check the sentinel log, to verify the sentinel can connect to the master, detects the other replica(s) and that it can detect failures.
 
-It is possible to make a 'cluster' out of the setup, by using additonal components like haproxy : [https://www.willandskill.se/en/setup-a-highly-available-redis-cluster-with-sentinel-and-haproxy.amp.html/](https://www.willandskill.se/en/setup-a-highly-available-redis-cluster-with-sentinel-and-haproxy.amp.html/).  
-I don't think this is necessary in a scenario with IBM Access Manager - a relatively small Redis server should be able to handle a very large number of session (100000+) without issue.  It also makes the setup more complex and simpler is better.
+It is possible to make a 'cluster' out of the setup, by using additonal components like haproxy : [https://www.willandskill.se/en/setup-a-highly-available-redis-cluster-with-sentinel-and-haproxy.amp.html/](https://www.willandskill.se/en/setup-a-highly-available-redis-cluster-with-sentinel-and-haproxy.amp.html/). 
+
+I don't think this is necessary in a scenario with IBM Access Manager - a relatively small Redis server should be able to store a very large number of concurrent ISAM/ISVA sessions (100000+) without issue.  
+Introducing components also makes the setup more complex and simpler is better.
 
 ## Start Redis and Sentinels
 
