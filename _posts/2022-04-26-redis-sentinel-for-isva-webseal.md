@@ -3,7 +3,7 @@ layout: post
 title:  "Redis Sentinel for ISVA WebSEAL"
 date:   2022-04-26 10:40:42 +0100
 categories: isva
-tags: isam redis sentinel iag ibm
+tags: isam redis sentinel iag ibm isva
 author: Tom Bosmans
 ---
 Redis is a key-value in-memory database ([Redis.io](https://redis.io)).
