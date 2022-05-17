@@ -3,7 +3,7 @@ layout: post
 title:  "Redis Sentinel for ISVA WebSEAL"
 date:   2022-04-26 10:40:42 +0100
 categories: isva
-tags: isam redis sentinel iag ibm isva
+tags: isam redis sentinel iag ibm isva webseal
 author: Tom Bosmans
 ---
 Redis is a key-value in-memory database ([Redis.io](https://redis.io)).
@@ -72,7 +72,17 @@ user sentinel-user on +client +subscribe +publish +ping +info +multi +slaveof +r
 user replica-user on +@all allkeys >REPLICARANDOMPASSWORD
 ````
 
-And the masteruser/masterauth that are used for replication, should also be in ALL redis.conf files.
+*NOTE*
+If you are going to use the same Redis Sentinel setup for your Federation Runtime as well, you need to use a slightly different configuration for the default user:
+
+````
+user default on nopass -@all +hello
+````
+
+This has to do with the Lettuce Java Redis client that is used in the Liberty Runtime.
+
+
+The masteruser/masterauth that are used for replication, should also be in ALL redis.conf files.
 
 ````
 masteruser replica-user
@@ -101,6 +111,8 @@ So passwords should be very long (+20 characters).
 
 That said, it's still a good idea to disable the default unnamed user, and create separate users for the different tasks.
 So in this case, we'll create a user for the ISAM systems to use, a user for Sentinel and a Replica user (for replication).
+
+The isam user needs to have some specific rights as documented here: (https://www.ibm.com/docs/en/sva/10.0.3?topic=limiting-redis-commands)
 
 |user|role|
 |---|---|
@@ -155,8 +167,8 @@ To start everything, you can use the services that are created:
 
 You can also enable them to start on boot, if you like.
 
-   sudo systemctl enable redis
-   sudo systemctl enable redis-sentinel
+    sudo systemctl enable redis
+    sudo systemctl enable redis-sentinel
 
 # ISAM/ISVA
 
@@ -165,9 +177,9 @@ You can also enable them to start on boot, if you like.
 Redis can be used as a replacement for the DSC in WebSEAL.
 The configuration uses ISAM-specific terms as "redis collection" and "redis servers" .  
 
-The Redis client in ISAM uses some commands to find what server is the master (ROLE command) .
+The Redis client in WebSEAL uses some Redis commands to find what server is the master (specifically, the `ROLE` command) .
 
-The Redis client in ISAM does not automatically "discover" the replica('s) in a Redis Sentinel setup, so you do have to define the Servers in the Collection, in ISAM.
+The Redis client in WebSEAL does not automatically "discover" the replica('s) in a Redis Sentinel setup, so you do have to define the Servers in the Collection, in ISAM.
 
 ## Configuration in ISAM
 
@@ -222,9 +234,14 @@ AUTH isam ThePassWordForISAM
 KEYS *
 ````
 
-You can now see the isam keys.
+You can now see the isam keys.  Up to 3 keys can be created per user session (https://www.ibm.com/docs/en/sva/10.0.2?topic=overview-redis-keys)
 
-### Test fail over
+### Test session persistence on WebSEAL
+If you don't use DSC or Redis, you are logged out if the Reverse Proxy restarts.
+
+So you can now restart the reverse proxy, and you will remain logged in.
+
+### Test fail over of Redis
 
 To force a failover, you can use the DEBUG command.  This will make the replica take over the role of the master, and demote the master to replica.
 
