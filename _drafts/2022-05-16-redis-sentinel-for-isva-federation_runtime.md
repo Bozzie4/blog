@@ -147,9 +147,14 @@ The documentation is again a bit sparse at the moment, although the actual imple
 
 There's a new Redis Server Connection type (starting in 10.0.2), where you can configure the connection to your Redis (Sentinel) environment.
 
+![Image:Redis server connection](/assets/img/redis_serverconnection_redis.PNG)
+
+Servers:
+
+![Image:Redis server connection servers](/assets/img/redis_server_connection_redis_servers.PNG)
 
 
-### Configure the Advanced configuration properties
+### Configure Advanced configuration properties
 
 In 10.0.3, there's been a change to the options for the storage of persistent, shared data for the Federation runtime.  
 Previously, you could select:
@@ -168,6 +173,8 @@ For the DMap option, you then have 2 choices for the actual store:
 - HVDB
 
 The option to not use shared, persistent storage also still exists (as it did pre-10.0.3) - in memory.
+
+![Image:Federation store for Redis](/assets/img/redis_federation_session_persistence_store.PNG)
 
 ## Test
 
