@@ -15,7 +15,7 @@ A simpler way is to use a lookup plugin in your `when` statement.
 Note that this is particularly useful for text files (xml, yaml ini, txt, ...), not so much for binary files !
 
 # File lookup
-You can use the file lookup and catch the error (requires Ansible , to check if the file exists:
+You can use the file lookup and catch the error (requires at least Ansible 2.6), to check if the file exists:
 
 ````
 - hosts: localhost
@@ -25,7 +25,7 @@ You can use the file lookup and catch the error (requires Ansible , to check if 
     - lookup('file', '/tmp/testfile', errors='warn')
 ````
 
-When the file does not exists, it's going to print a warning message and skip the execution of the task (in this case: `debug`)
+If the file does not exists, the lookup plugin is going to print a warning message and skip the execution of the task (in this case: `debug`), because the result is not true-ish.
 
 # Fileglob lookup
 
