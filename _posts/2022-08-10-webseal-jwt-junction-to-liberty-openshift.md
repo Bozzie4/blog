@@ -262,10 +262,23 @@ E checkSecurity SESN0008E: A user authenticated as anonymous has attempted to ac
 
 #### dump.jsp
 
-Accessing <https://\<isamhost\>/openidtest/dump.jsp>, requires you to log on.  After you log in, it dumps the content of the jwt token sent by WebSEAL, and informatio on the authenticated user.
+Accessing <https://your-isam-system/openidtest/dump.jsp>, requires you to log on.  After you log in, it dumps the content of the jwt token sent by WebSEAL, and informatio on the authenticated user.
 
 ![Image:API Junction](/assets/img/openshift/isam_dumpjsp.png)
 
+#### whoami.jsp
+
+Accessing <https://your-isam-system/openidtest/whoami.jsp>, equally requires you to log on.  It dumps the content a summary the user data:
+
+![Image:API Junction](/assets/img/openshift/isam_dumpjsp.png)
+
+#### rolea/whoami.jsp
+
+The resources that are only accessible for users in "role A", are also accessible, because we put "groupa" in the `groups` claim in the jwt token:
+
+![Image:API Junction](/assets/img/openshift/isam_rolea_whoami.png)
+
+Note that there is NO LtpaToken in this case (see the server.xml configuration).
 
 # <a name="mpjwt"></a> Configuration for mpJwt
 
