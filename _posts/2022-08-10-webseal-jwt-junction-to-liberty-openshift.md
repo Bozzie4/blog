@@ -22,11 +22,13 @@ I've explored 2 of them:
 - MicroProfile JWT feature (mpJwt)
 
 ### openid Connect Client feature
-This is the feature originally used in Shane's blog.
+
+This is the OpenLiberty feature originally used in Shane's blog.
 
 <https://openliberty.io/docs/latest/reference/config/openidConnectClient.html>
 
 It's suitable for traditional web applications, and likely easy to integrate in existing applications.
+
 
 ### MicroProfile JWT version 1.2
 
