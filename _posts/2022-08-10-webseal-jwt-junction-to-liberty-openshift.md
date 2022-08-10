@@ -1,7 +1,7 @@
 ---
 layout: post
 title:  "Use the WebSEAL jwt junction to Liberty on Openshift"
-date:   2022-08-10 14:28:42 +0100
+date:   2022-08-10 12:28:42 +0100
 categories: isva
 tags: openshift isam liberty jwt webseal mpjwt openid oidc
 author: Tom Bosmans
