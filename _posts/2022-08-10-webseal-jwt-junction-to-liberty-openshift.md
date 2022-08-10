@@ -164,7 +164,7 @@ Configure the openidConnectClient feature:
 
 The important items here are
 - inboundPropagation set to required, to enable (or rather force) jwt authentication
-- issuerIdentifier: the `ìss` claim, must match the jwt WebSeal configuration
+- issuerIdentifier: the ` ìss` claim, must match the jwt WebSeal configuration
 - jwkEndpointUrl: the jwks endpoint (points to WebSeal's jwks app)
 - headerName: the openidConnectClient allows to use a custom headerName, in this case : jwt
 
@@ -189,9 +189,10 @@ The important items here are
 ### Open Liberty Trust certificates
 
 The signer CA certificate to access the jwkEndpointUrl MUST be in the default trust store, the default trust store (if not configured otherwise) is the same as the default key store : `defaultKeyStore`.
+
 To add signer certificates at runtime (when Open Liberty starts) automatically, you need to create an environment variable that is named `cert_<name of keystore>`, so in this case : `cert_defaultKeyStore`.
 
-In Linux (for instance to run the development environment using maven), this looks like this:
+In Linux (for instance, to run the development environment using maven), this looks like this:
 
 ```bash
 export cert_defaultKeyStore=<full_path_to_ca_file>
@@ -548,7 +549,7 @@ Maven allows you to run in development mode, so changes to code or configuration
 
 This is all pretty easy and explained on the Open Liberty website.
 
-# Links
+# Additional Links
 
 <https://openliberty.io/blog/2021/03/26/MP-JWT-1.2.html>
 <https://openliberty.io/docs/latest/reference/feature/mpJwt-2.0.html>
