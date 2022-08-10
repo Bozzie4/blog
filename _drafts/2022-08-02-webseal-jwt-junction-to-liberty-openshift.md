@@ -46,6 +46,8 @@ Using standard routes will work too, though.  But with normal routes, you are al
 
 I'm not actually going into the application configuration details here.
 
+![Image:OpenShift Project](/assets/img/openshift/openshift_openidtest.PNG)
+
 ### Podman Container
 
 The Openshift configuration basically runs containers.
@@ -65,13 +67,161 @@ https://www.ibm.com/docs/en/sva/10.0.4?topic=solutions-json-web-tokens-in-http-h
 
 ## Liberty
 
+
+
 ## WebSeal
 
 ### Junction
 
+
+
+
 ### jwt configuration
 
-````
+
+
+### jwks endpoint
+
+Using the local-apps stanza, you can add the jwks application , that will create a jwks endpoint based on the SSL keystore that is assigned to the Reverse Proxy.
+
+I also enable the cred-viewer application, because it's a convenient way to see what's in the credential.
+
+```properties
+[local-apps]
+jwks = jwks.json
+cred-viewer = credviewer
+```
+
+# Configuration for mpJwt
+
+I've used a Guide for security the microprofile using jwt and added the creating of a Container image that can be deployed on OpenShift (or run locally with Podman or Docker).
+I've also modified the application a bit so it works with microProfile 5.0 , and I've added a couple of the custom Claims.
+
+https://github.com/OpenLiberty/guide-microprofile-jwt
+
+## Podman/Docker
+
+### Container file
+
+This is a sample container file that you can use.
+
+Notice the isam.pem CA file; that is the public key for the self-signed certificate I'm using in my ISAM Virtual machine.
+The principal is important here, because to allow OpenLiberty to connect to ssl endpoints, OpenLiberty needs the CA trusts.
+By adding environment variables named for the keystores in Liberty (eg `cert_defaultKeyStore`), these public keys can be added at runtime.
+You could use 'update-trust' to combine multiple into a single .pem file that you can add (I don't need that here).
+
+```bash
+FROM docker.io/library/open-liberty:kernel-slim-java17-openj9
+#
+#  Add signer cert for isam
+#
+ADD ["isam.pem", \
+	"/etc/pki/ca-trust/source/anchors/"]
+
+USER default
+#
+# Default adding cert_defaultKeyStore
+#
+ENV cert_defaultKeyStore=/etc/pki/ca-trust/source/anchors/isam.pem
+
+COPY --chown=default:0 /src/main/liberty/config /config
+
+#-> this does not work if you don't have internet access
+# You may want to use a different liberty image in that case
+RUN features.sh
+
+COPY --chown=default:0 target/*.war /config/apps
+
+RUN configure.sh
+```
+
+The default user has id 1001.
+
+
+### Build
+To build the application, and package it in a Container, you can do something like this:
+
+```bash
+cd <directory>
+mvn package
+podman build -t mpjwtpublic:v1.0.0 .
+podman run -d --replace --name mpjwtpublic -p 9080:9080 -p 9443:9443 --add-host isam.tombosmans.eu:10.168.73.248 mpjwtpublic:v1.0.0
+```
+
+Note the `--add-host` to add an entry to the container's /etc/hosts file, for the jwksUri resolution further down.  This is entirely optional and obviously not necessary if your dns is working correctly.
+
+To make the container available in OpenShift, you can publish the container to a repository of your choice (eg. quay.io or a private repository):
+
+    podman login <repo>
+    podman push <repo>/mpjwtpublic:v0.0.0.4
+
+## Liberty
+
+### Server.xml
+
+#### Add the feature microProfile-5.0 feature:
+
+```xml
+<featureManager>
+    <feature>microProfile-5.0</feature>
+</featureManager>
+```
+
+It contains a bunch of stuff, among which mpJwt-2.0.
+
+#### Enable the ports
+
+```xml
+<httpEndpoint id="defaultHttpEndpoint"
+  host="*"
+  httpPort="9080"
+  httpsPort="9443" />
+```
+
+#### Configure mpJwt
+
+In older version of the mpJwt feature, you needed to configure it in the `microprofile-config.properties` file in the webapp itself.
+Today, all of the configuration can be done in the server.xml directly (if you'd like).
+
+Some of the configuration is exclusively available in the server.xml, by the way.  The jwksUri is not an option in the microprofile-config.properties.
+
+This is a very simple configuration:
+
+```xml
+<mpJwt id="testJWT"
+  issuer="https://issuer"
+  jwksUri="https://isam.tombosmans.eu:444/jwks.json"
+  tokenHeader="Authorization"
+  userNameAttribute="sub"
+/>
+```
+
+- jwksUri: this points to the jwks endpoint on WebSeal
+- issuer: the issuer needs to match the `iss` claim
+- userNameAttribute: changes the default `upn` of the mpJwt profile to the default in oidc `sub`
+
+## WebSeal
+
+### General configuration
+
+I've just added a user the local repository , so I'm able to login.
+
+### Junction
+
+This junction is a transparent path junction to the "/api" application.
+
+![Image:API Junction](/assets/img/openshift/openshift_webseal_junction_api.png)
+
+The server to connect to, obviously depends on your backend.
+Here, this is a local Podman installation, connecting on the http port.
+
+![Image:API Junction](/assets/img/openshift/openshift_webseal_junction_servers.png)
+
+With OpenShift, this would the Route url to your application, or the url for the Ingress you've configured (for instance, Istio Service Mesh).
+
+### jwt configuration
+
+```properties
 [jwt:/api]
 key-label = jwtsign
 claim = text::https://issuer::iss
@@ -84,7 +234,10 @@ include-empty-claims = false
 hdr-name = Authorization
 hdr-format = Bearer %TOKEN%
 lifetime = 0
-````
+```
+
+The groups claim needs to contain the roles that can be used with the `@RolesAllowed` annotation.
+Notice the syntax, you must enclose multiple values in square brackets.
 
 ### jwks endpoint
 
@@ -92,77 +245,112 @@ Using the local-apps stanza, you can add the jwks application , that will create
 
 I also enable the cred-viewer application, because it's a convenient way to see what's in the credential.
 
-````
+```properties
 [local-apps]
 jwks = jwks.json
 cred-viewer = credviewer
-````
-
-# Configuration for mpJwt
-
-I've used the Getting Started application and instructions to create a Container image that can be deployed on OpenShift (or run locally with Podman or Docker).
-
-https://openliberty.io/guides/getting-started.html
-
-To build the application, and package it in a Container, you can do something like this:
-
-    cd <directory>
-    mvn package
-    podman build -t mpjwtpublic:v0.0.4 .
-    podman run -d --replace --name mpjwtpublic -p 9080:9080 -p 9443:9443 mpjwtpublic:v0.0.4
-
-To make the container available in OpenShift, you can publish the container to a repository of your choice (eg. quay.io or a private repository):
-
-    podman login <repo>
-    podman push <repo>/mpjwtpublic:v0.0.0.4
-
-## Liberty
-
-
-
-### Server.xml
-
-Add the feature mpJwt feature:
-
-      <featureManager>
-        ...
-        <feature>mpJwt-2.0</feature>
-      </featureManager>
-
-Enable the ports
-
-      <httpEndpoint id="defaultHttpEndpoint"
-        host="*"
-        httpPort="9080"
-        httpsPort="9443" />
-
-Configure mpJwt
-
-In older version of the mpJwt feature, you needed to configure it in the `microprofile-config.properties` file in the webapp itself.
-Today, most of the configuration can be done in the server.xml directly:
-
-    <mpJwt id="mympjwt" issuer="https://isam.bosmans.eu"
-            jwksUri="https://isam.bosmans.eu/jwks.json"
-            authFilterRef="myAuthFilter"
-            ignoreApplicationAuthMethod="false"
-            mapToUserRegistry="false"
-            tokenHeader="Authorization"
-    />
-
-- jwksUri: this points to the jwks endpoint on WebSeal
-- issuer: the issuer needs to match the `iss` claim
-- authFilterRef: a reference to the authFilter, where you can define what application you want to protect
-
-
-    <authFilter id="myAuthFilter">
-      <webApp id="guide-security-intro.war"
-      name="guide-security-intro.war"
-      matchType="contains"/>
-    </authFilter>
-
+```
 
 ### Test application
 
-<!-- [Link]({{ site.baseurl }}{% link _posts/2012-11-30-3.-install-tivoli-directory-server.md %} "Install Tivoli Directory server"). -->
+#### RolesEndpoint
+
+This endpoint is directly taken from the original sample and merely updated to work with microProfile 5.0.
+
+#### ClaimsEndpoint
+
+This piece of code includes 2 ways to retrieve Claim values:
+- through Injection of the JsonWebToken, which allows access to the raw jwt token as well as the claims
+- through Injection of the individual Claims.  Examples below are of a standard jwt claim ("iss"), and of a custom claim ("AZN_CRED_BROWSER_INFO"), added by WebSeal's jwt junction.
+
+The user needs to be part of the Echoers role to access the /api/claims url (this is accomplished by the `groups` claim added in WebSeal's jwt configuration)
+
+```java
+package dev.microprofile.jwt;
+
+import java.security.Principal;
+
+import jakarta.annotation.security.RolesAllowed;
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.QueryParam;
+import jakarta.ws.rs.core.Context;
+import jakarta.ws.rs.core.SecurityContext;
+
+// CLAIM
+import jakarta.inject.Inject;
+import org.eclipse.microprofile.jwt.*;
+import jakarta.json.JsonArray;
+
+@RequestScoped
+@Path("claims")
+public class ClaimsEndpoint {
+    @Inject
+    private JsonWebToken callerPrincipal;
+
+    @Inject
+    @Claim("iss")
+    private String issuer;
+
+    @Inject
+    @Claim("AZN_CRED_BROWSER_INFO")
+    private String claimBrowserInfo;
+
+    @Inject
+    @Claim("AZN_CRED_REGISTRY_ID")
+    private String claimRegistryId;
+
+    @GET
+    @Path("test")
+
+    public String getTest() {
+        return "issuer: " + issuer + "\n<br/>browser:" + claimBrowserInfo + "\n<br/>registry id:" + claimRegistryId;
+    }
+    @GET
+    @RolesAllowed("Echoer")
+
+    public String echoInput(@Context SecurityContext sec, @QueryParam("input") String input) {
+        Principal user = sec.getUserPrincipal();
+        System.out.println("Issuer " + issuer);
+        if (callerPrincipal == null) {
+          return "user="+user.getName();
+        }
+        return "user="+user.getName() + "\n" + callerPrincipal.getRawToken() + "\n<br/>claim: " + callerPrincipal.getClaim("AZN_CRED_PRINCIPAL_UUID");
+    }
+}
+```
+
+#### Login to WebSeal
+
+So to access the url's, you'll have to login to ISAM first.
+
+![Image:API Junction](/assets/img/openshift/isam_login.png)
+
+##### /api/claims
+
+Then you can access the endpoints.
+
+![Image:API Claims](/assets/img/openshift/isam_api_claims.png)
+
+Notice the full jwt claim displayed (from the JsonWebToken object), as well as the issuer value and the value of the `AZN_CRED_PRINCIPAL_UUID`
+WebSeal claim, added by .getClaim().
+
+##### /api/claims/test
+
+This endpoint uses the @Claim("AZN_CRED_BROWSER_INFO") Annotation to access the claim info.
+
+![Image:API Claims](/assets/img/openshift/isam_api_claims_test.png)
+
 
 # Maven
+
+To run the samples locally, you need Maven installed.
+Maven allows you to run in development mode, so changes to code or configuration are immediately visible.
+
+# Links
+
+https://openliberty.io/blog/2021/03/26/MP-JWT-1.2.html
+https://openliberty.io/docs/latest/reference/config/mpJwt.html
+https://download.eclipse.org/microprofile/microprofile-jwt-auth-1.2/microprofile-jwt-auth-spec-1.2.html#_additional_claims
