@@ -60,6 +60,8 @@ I'm not actually going into the application configuration details here.
 
 ![Image:OpenShift Project](/assets/img/openshift/openshift_openidtest.PNG)
 
+**TIP:** What is likely necessary (depending on the configuration of the service mesh), is setting the "Server Name Indicator (SNI)" value when you create a junction.
+
 ### Podman Container
 
 The Openshift configuration basically runs containers.
