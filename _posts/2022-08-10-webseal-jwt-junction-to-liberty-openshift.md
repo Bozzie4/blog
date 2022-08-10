@@ -22,9 +22,9 @@ This means the route into the applications has to go through an exposed route/in
 1. [Configuration for openidconnectclient](#openidconnectclient)
 1. [Configuration for mpJwt](#mpJwt)
 
-#<a name="components"></a> Components
+# <a name="components"></a> Components
 
-##<a name="openliberty"></a> Open Liberty
+## <a name="openliberty"></a> Open Liberty
 There's several options in Open Liberty to enable the jwt authentication.
 I've explored 2 of them:
 
@@ -48,7 +48,7 @@ MicroProfile enables you to develop and deploy cloud-native Java applications as
 
 This obviously makes perfect sense on the OpenShift platform....
 
-##<a name="openshift"></a> Redhat Openshift
+## <a name="openshift"></a> Redhat Openshift
 
 ### Redhat Service Mesh
 
@@ -67,7 +67,7 @@ You can also run the containers on any other platform and connect IBM Security V
 
 However, the hostnames and ports you would need to use will be different in that case and this would only be sufficient for a test setup, not a real production setup.
 
-##<a name="jwtjunction"></a> WebSEAL jwt junction
+## <a name="jwtjunction"></a> WebSEAL jwt junction
 
 So on the IBM Verify Access Appliance, the big improvement is that you can generate a jwt token directly on WebSEAL, without needing the Federation nor Advanced Access Control module.  It behaves more or less similar to the older LTPA single signon type : a token (cookie or header) is inserted with every request to the backend.
 
@@ -75,13 +75,13 @@ It's available since version 10.0.0, but improves in later fixpacks.  My setup i
 
 <https://www.ibm.com/docs/en/sva/10.0.4?topic=solutions-json-web-tokens-in-http-headers>
 
-#<a name="sm"></a> Source material
+# <a name="sm"></a> Source material
 
 The source material is available through github:
 
 <https://github.com/Bozzie4/isam-liberty-jwt>
 
-#<a name="openidconnectclient"></a> Configuration for openidconnectclient
+# <a name="openidconnectclient"></a> Configuration for openidconnectclient
 
 I'm using the exact same SubjectDumperEAR.ear application that I got from Shane's blog : <https://community.ibm.com/community/user/security/blogs/shane-weeden1/2016/11/11/isam-902-the-jwt-sts-module-and-junction-sso-to-we>
 
@@ -266,7 +266,7 @@ Accessing <https://\<isamhost\>/openidtest/dump.jsp>, requires you to log on.  A
 ![Image:API Junction](/assets/img/openshift/isam_dumpjsp.png)
 
 
-#<a name="mpjwt"></a> Configuration for mpJwt
+# <a name="mpjwt"></a> Configuration for mpJwt
 
 I've used a Guide for security the microprofile using jwt and added the creating of a Container image that can be deployed on OpenShift (or run locally with Podman or Docker).
 I've also modified the application a bit so it works with microProfile 5.0 , and I've added a couple of the custom Claims.
