@@ -166,7 +166,7 @@ Configure the openidConnectClient feature:
 
 The important items here are
 - inboundPropagation set to required, to enable (or rather force) jwt authentication
-- issuerIdentifier: the ` ìss` claim, must match the jwt WebSeal configuration
+- issuerIdentifier: the `iss` claim, must match the jwt WebSeal configuration
 - jwkEndpointUrl: the jwks endpoint (points to WebSeal's jwks app)
 - headerName: the openidConnectClient allows to use a custom headerName, in this case : jwt
 
