@@ -365,7 +365,8 @@ Note that there is NO LtpaToken in this case (see the server.xml configuration).
 
 # <a name="mpjwt"></a> Configuration for mpJwt
 
-I've used a Guide for security the microprofile using jwt and added the creating of a Container image that can be deployed on OpenShift (or run locally with Podman or Docker).
+I've used this "**Securing microservices with JSON Web Tokens**" guide and added the creating of a Container image (for running locally with Podman or Docker, or OpenShift).
+
 I've also modified the application a bit so it works with microProfile 5.0 , and I've added a couple of the custom Claims.
 
 <https://github.com/OpenLiberty/guide-microprofile-jwt>
@@ -377,8 +378,12 @@ I've also modified the application a bit so it works with microProfile 5.0 , and
 This is a sample container file that you can use.
 
 Notice the isam.pem CA file; that is the public key for the self-signed certificate I'm using in my ISAM Virtual machine.
-The principal is important here, because to allow OpenLiberty to connect to ssl endpoints, OpenLiberty needs the CA trusts.
+Of course you would need to use your own self-signed file here.
+
+It is important here, because OpenLiberty needs the CA trusts to connect to ssl endpoints and specifically the **jwks** endpoint.
 By adding environment variables named for the keystores in Liberty (eg `cert_defaultKeyStore`), these public keys can be added at runtime.
+
+
 
 ```bash
 #THIS IS THE LIGHT IMAGE, BUT THEN WE DON'T HAVE FEATURES (Ubuntu based)
@@ -435,7 +440,6 @@ For example, to add the environment variable cert_defaultKeyStore using Podman, 
 podman run -d --replace --name openidtest -p 9081:9081 --add-host isam.tombosmans.eu:10.20.30.40 
  --env 'cert_defaultKeyStore=/etc/ssl/certs/ca-certificates.crt' 
  openidconnectclient:v1.0.0
-
 ```
 
 ### Build
