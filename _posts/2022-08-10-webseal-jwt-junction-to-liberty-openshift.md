@@ -56,7 +56,7 @@ The MicroProfile is meant for web services, and there's no JSESSIONID cookie cre
 
 The openidconnectClient sample runs a traditional web application (`servlet-5.0` feature), and as such there is a JSESSIONID cookie. 
 
-Depending on the configuration of the openidconnectClient feature, you can avoid that an LTPA Cookie is sent (see [disableLtpaCookie](#openidconnectclient))
+Depending on the configuration of the openidconnectClient feature, you can avoid that an LTPA Cookie is sent (see [disableLtpaCookie](#openidconnectclientconfig))
 
 ## <a name="containers"></a> Containers
 
@@ -111,9 +111,11 @@ The source material is available through github:
 
 <https://github.com/Bozzie4/isam-liberty-jwt>
 
-# <a name="openidconnectclient"></a> Configuration for openidconnectclient
+# <a name="openidconnectclientconfig"></a> Configuration for openidconnectclient
 
-I'm using the exact same SubjectDumperEAR.ear application that I got from Shane's blog : <https://community.ibm.com/community/user/security/blogs/shane-weeden1/2016/11/11/isam-902-the-jwt-sts-module-and-junction-sso-to-we>
+I'm using the exact same SubjectDumperEAR.ear application that I got from Shane's blog :
+
+<https://community.ibm.com/community/user/security/blogs/shane-weeden1/2016/11/11/isam-902-the-jwt-sts-module-and-junction-sso-to-we>
 
 ## Container
 
