@@ -15,13 +15,9 @@ This means this has become a lot simpler.
 
 I've added the configuration with the microProfile JWT feature, and added some very simple samples.
 
-Please note that I've used a setup that creates junctions to OpenLiberty applications running on Containers (ao. Redhat OpenShift Platform), but my IBM Security Verify Access system does *not* run on Containers/OpenShift (I'm still using virtual appliances).
-
-This means the route into the applications has to go through an exposed route/ingress, not through internal services.
-
 1. [Components](#components)
     1. [Open Liberty](#openliberty)
-    1. [Redhat OpenShift](#openshift)
+    1. [Containers](#containers)
     2. [WebSeal jwt SSO](#jwtjunction)
 1. [Source Material](#sm)
 1. [Configuration for openidconnectclient feature](#openidconnectclient)
@@ -51,13 +47,37 @@ MicroProfile enables you to develop and deploy cloud-native Java applications as
 
 <https://openliberty.io/docs/latest/microprofile.html>
 
-This obviously makes perfect sense on the OpenShift platform....
+This obviously also makes perfect sense in Container environments, like the OpenShift platform
 
-## <a name="openshift"></a> Redhat Openshift
+### Cookies ... njam njam
 
-### Redhat Service Mesh
+Now there's a difference in the way the 2 samples operate.
+The MicroProfile is meant for web services, and there's no JSESSIONID cookie created (it's supposed to be stateless).
 
-I've used Redhat Service Mesh (<https://www.redhat.com/en/technologies/cloud-computing/openshift/what-is-openshift-service-mesh>) during the tests.
+The openidconnectClient sample runs a traditional web application (`servlet-5.0` feature), and as such there is a JSESSIONID cookie. 
+
+Depending on the configuration of the openidconnectClient feature, you can avoid that an LTPA Cookie is sent (see [disableLtpaCookie](#openidconnectclient))
+
+## <a name="containers"></a> Containers
+
+Some notes on Containers : I've prepared 2 Open Liberty Containers that run the 2 cases (mpJwt and openidconnectClient).
+
+### Podman Container
+
+You can run the containers for Open Liberty on any other platform and connect IBM Security Verify Access to them.
+
+I've used Podman myself, but Docker works too.
+This would only be sufficient for a test setup, not a real production setup.
+
+### Redhat OpenShift
+
+The Openshift configuration basically runs containers.
+
+Please note that I've used a setup that creates junctions to OpenLiberty applications running on Containers (in addition to Podman I've also used the Redhat OpenShift Platform), but my IBM Security Verify Access system does *not* run on Containers/OpenShift (I'm still using virtual appliances).
+
+This means the route into the applications has to go through an exposed route/ingress, not through internal services.
+
+I've used Redhat Service Mesh (<https://www.redhat.com/en/technologies/cloud-computing/openshift/what-is-openshift-service-mesh>) myself.
 There's some additional configuration related to this Service Mesh required (although this depends on how you configure the Service Mesh).
 Using standard routes will work too, though.  But with normal routes, you are almost obliged to use Virtual Host junctions, while with the Service Mesh, transparent path junctions can match the configuration.
 
@@ -67,12 +87,7 @@ I'm not actually going into the application configuration details here.
 
 **TIP:** What is likely necessary (depending on the configuration of the service mesh), is setting the "Server Name Indicator (SNI)" value when you create a junction.
 
-### Podman Container
 
-The Openshift configuration basically runs containers.
-You can also run the containers on any other platform and connect IBM Security Verify Access to them.
-
-However, the hostnames and ports you would need to use will be different in that case and this would only be sufficient for a test setup, not a real production setup.
 
 ## <a name="jwtjunction"></a> WebSEAL jwt junction
 
@@ -151,6 +166,18 @@ COPY --chown=1001:0 ear/*.ear /config/dropins
 RUN configure.sh
 ```
 
+## Build
+The application is supplied as an `.ear` file.
+
+You can build and run the container:
+
+```bash
+podman build -t openidconnectclient:v1.0.0 .
+podman run -d --replace --name openidtest -p 9081:9081 --add-host isam.tombosmans.eu:10.168.73.248 openidconnectclient:v1.0.0
+```
+
+The `--add-host` parameter adds an entry to the Container's /etc/hosts file, to enable the connnection from the Open Liberty server to the jwks endpoint.
+
 ## Open Liberty
 
 ### Add feature
@@ -173,7 +200,7 @@ Add the openidConnectClient feature to the server.xml:
     httpsPort="9443" />
 ```
 
-### Configure the feature
+### <a name="openidconnectclient"></a> Configure the openidConnectClient feature
 
 Configure the openidConnectClient feature:
 
@@ -387,11 +414,16 @@ podman run -d --replace --name openidtest -p 9081:9081 --add-host isam.tombosman
 ```
 
 ### Build
-To build the application, and package it in a Container, you can do something like this:
+To build the application, and package it in a Container, you need to first package the application (using Maven):
 
 ```bash
 cd <directory>
 mvn package
+```
+
+Then you can build the Container:
+
+```bash
 podman build -t mpjwtpublic:v1.0.0 .
 podman run -d --replace --name mpjwtpublic -p 9080:9080 -p 9443:9443 --add-host isam.tombosmans.eu:10.168.73.248 mpjwtpublic:v1.0.0
 ```
@@ -587,6 +619,22 @@ This endpoint uses the @Claim("AZN_CRED_BROWSER_INFO") Annotation to access the 
 
 ![Image:API Claims](/assets/img/openshift/isam_api_claims_test.png)
 
+
+# Open Liberty
+
+To enable tracing of the jwt consumption process on Liberty, you can add this to the server.xml.
+
+```xml
+<logging traceSpecification="*=audit:com.ibm.ws.security.jwt.*=finer"/>
+```
+
+You can also enable this at runtime by creating a file at `/config/configDropins/overrides/tracing.xml`
+
+```xml
+<server>
+<logging traceSpecification="*=audit:com.ibm.ws.security.jwt.*=finer"/>
+</server>
+```
 
 # Maven
 
