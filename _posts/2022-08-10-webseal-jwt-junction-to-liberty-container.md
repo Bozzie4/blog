@@ -47,7 +47,7 @@ MicroProfile enables you to develop and deploy cloud-native Java applications as
 
 <https://openliberty.io/docs/latest/microprofile.html>
 
-This obviously also makes perfect sense in Container environments, like the OpenShift platform
+This obviously also makes perfect sense in Container environments, like the OpenShift platform.
 
 ### Cookies ... njam njam
 
