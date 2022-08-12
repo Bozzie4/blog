@@ -134,7 +134,15 @@ The source material is available through github:
 
 <https://github.com/Bozzie4/isam-liberty-jwt>
 
-# <a name="openidconnectclientconfig"></a> Configuration for openidconnectclient
+So to clone this repository:
+
+```bash
+cd <directory_of_your_choice>
+git clone https://github.com/Bozzie4/isam-liberty-jwt.git
+cd isam-liberty-jwt
+```
+
+# <a name="openidconnectclientconfig"></a> Configuration for Liberty with openidConnectClient feature
 
 I'm using the exact same SubjectDumperEAR.ear application that I got from Shane's blog :
 
@@ -197,6 +205,7 @@ The application is supplied as an `.ear` file.
 You can build and run the container:
 
 ```bash
+cd openidconnectclient/
 podman build -t openidconnectclient:v1.0.0 .
 podman run -d --replace --name openidtest -p 9081:9081 --add-host isam.tombosmans.eu:10.168.73.248 openidconnectclient:v1.0.0
 ```
@@ -383,8 +392,6 @@ Of course you would need to use your own self-signed file here.
 It is important here, because OpenLiberty needs the CA trusts to connect to ssl endpoints and specifically the **jwks** endpoint.
 By adding environment variables named for the keystores in Liberty (eg `cert_defaultKeyStore`), these public keys can be added at runtime.
 
-
-
 ```bash
 #THIS IS THE LIGHT IMAGE, BUT THEN WE DON'T HAVE FEATURES (Ubuntu based)
 FROM docker.io/library/open-liberty:kernel-slim-java17-openj9
@@ -437,20 +444,20 @@ Note that you don't really need to put the `cert_defaultKeyStore` environment va
 For example, to add the environment variable cert_defaultKeyStore using Podman, use `--env` :
 
 ```bash
-podman run -d --replace --name openidtest -p 9081:9081 --add-host isam.tombosmans.eu:10.20.30.40 
+podman run -d --replace --name mpjwtpublic -p 9081:9081 --add-host isam.tombosmans.eu:10.20.30.40 
  --env 'cert_defaultKeyStore=/etc/ssl/certs/ca-certificates.crt' 
- openidconnectclient:v1.0.0
+ mpjwtpublic:v1.0.0
 ```
 
 ### Build
 To build the application, and package it in a Container, you need to first package the application (using Maven):
 
 ```bash
-cd <directory>
+cd <your-directory>/isam-liberty-jwt/mpJwt_demo
 mvn package
 ```
 
-Then you can build the Container:
+Then you can build and run the Container:
 
 ```bash
 podman build -t mpjwtpublic:v1.0.0 .
@@ -459,10 +466,12 @@ podman run -d --replace --name mpjwtpublic -p 9080:9080 -p 9443:9443 --add-host 
 
 Note the `--add-host` to add an entry to the container's /etc/hosts file, for the jwksUri resolution further down.  This is entirely optional and obviously not necessary if your dns is working correctly.
 
-To make the container available in OpenShift, you can publish the container to a repository of your choice (eg. quay.io or a private repository):
+To make the container publicly available (for instance, to deploy to OpenShift), you can publish the container to a repository of your choice (eg. quay.io or a private repository):
 
-    podman login <repo>
-    podman push <repo>/mpjwtpublic:v0.0.0.4
+```bash
+podman login <repo>
+podman push <repo>/mpjwtpublic:v1.0.0
+```
 
 ## Liberty
 
