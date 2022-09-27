@@ -683,8 +683,8 @@ This is all pretty easy and explained on the Open Liberty website.
 
 # Additional Links
 
-<https://openliberty.io/blog/2021/03/26/MP-JWT-1.2.html>
-<https://openliberty.io/docs/latest/reference/feature/mpJwt-2.0.html>
-<https://openliberty.io/docs/latest/reference/config/mpJwt.html>
-<https://download.eclipse.org/microprofile/microprofile-jwt-auth-1.2/microprofile-jwt-auth-spec-1.2.html#_additional_claims>
-<https://openliberty.io/blog/2019/12/06/microprofile-32-health-metrics-190012.html#ssl>
+- <https://openliberty.io/blog/2021/03/26/MP-JWT-1.2.html>
+- <https://openliberty.io/docs/latest/reference/feature/mpJwt-2.0.html>
+- <https://openliberty.io/docs/latest/reference/config/mpJwt.html>
+- <https://download.eclipse.org/microprofile/microprofile-jwt-auth-1.2/microprofile-jwt-auth-spec-1.2.html#_additional_claims>
+- <https://openliberty.io/blog/2019/12/06/microprofile-32-health-metrics-190012.html#ssl>
