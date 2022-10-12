@@ -56,8 +56,9 @@ I didn't immediately realize this was true for vaults as well !
 So on AAP, there's a process that gets passed the Vault credential from the configuration , and everything works fine.
 However, running this locally with ansible-navigator, no such solution exists, and we're confined to using workarounds ...
 
-The documentation proposes 2 solutions : https://ansible-navigator.readthedocs.io/en/latest/faq/#how-can-i-use-a-vault-password-with-ansible-navigator
-, I used this approach:
+The documentation proposes 2 solutions : <https://ansible-navigator.readthedocs.io/en/latest/faq/#how-can-i-use-a-vault-password-with-ansible-navigator>. 
+
+I use this approach (using the --vault-id parameter):
 
 I create a `vault_password.sh` file in the root project/playbook directory and make it executable:
 ````bash
@@ -92,7 +93,7 @@ And this also works with good old `ansible-playbook`:
 ansible-playbook playbook.yml -i inventory/inventory1/ --vault-id "DEV@vault_password.sh"
 ````
 
-Again, in AAP, this just works (with credentials from AAP).
+Again, in AAP, this just works (with vault credentials from AAP).
 
 
 
