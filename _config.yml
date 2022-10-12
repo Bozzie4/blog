@@ -124,3 +124,6 @@ pagination:
   sort_reverse: true
 # Produces a cleaner folder structure when using categories
 permalink: /:year/:month/:title.html
+
+# Set this for github actions
+future: true
