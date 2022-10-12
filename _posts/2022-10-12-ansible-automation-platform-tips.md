@@ -1,7 +1,7 @@
 ---
 layout: post
 title:  "Ansible automation platform gotcha"
-date: 2022-12-10 12:50:00 +0100
+date: 2022-10-12 12:50:00 +0100
 categories: ansible
 tags: ansible aap tower ansible-navigator ee
 author: Tom Bosmans
