@@ -1,6 +1,6 @@
 ---
 layout: post
-title:  "Ansible automation platform gotcha"
+title:  "Ansible automation platform gotchas"
 date: 2022-10-12 12:50:00 +0100
 categories: ansible
 tags: ansible aap tower ansible-navigator ee
@@ -12,6 +12,24 @@ Ansible Execution environments come with the big promise that this allows develo
 Unfortunately, that is not yet the case.
 
 I've ran into a couple of problems myself during the migration from plain ansible-playbook with Tower to ansible-navigator with AAP.
+
+# Collections
+A nice feature in Tower and Ansible Automation platform is that collections and roles are installed automatically,
+with the proper collections/requirements.yml and/or roles/requirements.yml file.
+
+This is not the case in ansible-navigator.
+
+The suggestion in the docs is to use ansible galaxy from your host-system, and place the collections 
+in the project directory (see <https://ansible-navigator.readthedocs.io/en/latest/faq/#where-should-ansible-collections-be-placed-when-using-an-execution-environment>).
+Alternatively, you can prepackage the collections you want in a custom image, but then you are in a situation 
+where you may still override the collection at runtime on Tower, and not so in ansible-navigator...
+
+Both approaches seems a bit awkward. 
+
+This command should give the same result in ansible-navigator, as what happens in AAP.
+
+    ansible-galaxy collections install -r collections/requirements -p ./collections
+
 
 # Ansible.cfg - inventories in Tower and AAP
 So this is not strictly related to AAP, since I also ran into the problem on Tower.
