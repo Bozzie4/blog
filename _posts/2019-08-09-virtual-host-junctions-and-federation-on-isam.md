@@ -25,7 +25,18 @@ For federation, you may get away with just that change, as long as you setup sep
   
 See this older article by Philip Nye on the related topic of Context Based Access control:
 [https://www.ibm.com/developerworks/mobile/library/se-accessmanager/index.html](https://www.ibm.com/developerworks/mobile/library/se-accessmanager/index.html)  
-  
+
+To enable Single Sign on between your virtual host and base webseal ( that now are accessed on the same hostnamee ), you do need to enable shared-domain-cookies.
+You don't need to define a domain, the standard host-based cookie is fine. 
+
+    [junction]  
+    match-vhj-first = no  
+
+    [session]  
+    shared-domain-cookie = yes  
+
+Other approaches would be to use DSC or Redis for session sharing.
+
 # Single federation per Reverse Proxy instance and session sharing
   
 For the OIDC Federation, I opted for a slightly different approach though.
@@ -50,7 +61,7 @@ In the Webseald.conf configuration file , I set fhe following parameters:
     ssl-session-cookie-name = PD-S-SESSION-ID-rp1  
  
 This enables the sharing of the webseal session between the junctions (including virtual host junctions) within a reverse proxy (webseal).  
-This is not necessary if you use DSC , and this does not work if you don't have a single "cookie domain" .
+This is not necessary if you use DSC or Redis Session Sharing, and this does not work if you don't have a single "cookie domain" .
 
 ## Federations
   
