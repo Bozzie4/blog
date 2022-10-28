@@ -26,13 +26,16 @@ For federation, you may get away with just that change, as long as you setup sep
 See this older article by Philip Nye on the related topic of Context Based Access control:
 [https://www.ibm.com/developerworks/mobile/library/se-accessmanager/index.html](https://www.ibm.com/developerworks/mobile/library/se-accessmanager/index.html)  
 
-To enable Single Sign on between your virtual host and base webseal ( that now are accessed on the same hostnamee ), you do need to enable shared-domain-cookies.
-You don't need to define a domain, the standard host-based cookie is fine. 
+To enable Single Sign on between your virtual host and base webseal ( that now are accessed on the same hostname ), you do need to enable shared-domain-cookies.
+You don't need to define a domain, the standard host-based cookie is fine.
 
-    [junction]  
+The infocenter explains this in more detail:
+[https://www.ibm.com/docs/en/sva/10.0.4?topic=hosting-virtual-host-junction-solution](https://www.ibm.com/docs/en/sva/10.0.4?topic=hosting-virtual-host-junction-solution)
+
+    [junction]
     match-vhj-first = no  
 
-    [session]  
+    [session] 
     shared-domain-cookie = yes  
 
 Other approaches would be to use DSC or Redis for session sharing.
@@ -47,7 +50,6 @@ And by setting up a "master" federation partner, I can kick off federation on al
 ## Webseal configuration
   
 In the Webseald.conf configuration file , I set fhe following parameters:  
-
   
     [junction]  
     match-vhj-first = yes  
