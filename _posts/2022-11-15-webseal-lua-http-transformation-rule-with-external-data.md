@@ -1,7 +1,7 @@
 ---
 layout: post
 title:  "WebSEAL LUA http transformation rules with external data"
-date: 2022-10-12 12:50:00 +0100
+date: 2022-11-15 14:50:00 +0100
 categories: isva
 tags: isam isva webseal lua ibm iag transformation
 author: Tom Bosmans
