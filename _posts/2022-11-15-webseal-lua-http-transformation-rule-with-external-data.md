@@ -173,7 +173,8 @@ You should now have 2 files in the current directory:
 - context.yaml (the webseal context)
 
 ````bash
-podman run --rm -v ${PWD}:/lua_test:z --entrypoint iag_lua_transformation_test icr.io/ibmappgateway/ibm-application-gateway:22.07 -c /lua_test/context.yaml -s /lua_test/load_from_http.lua
+podman run --rm -v ${PWD}:/lua_test:z --entrypoint iag_lua_transformation_test \
+ icr.io/ibmappgateway/ibm-application-gateway:22.07 -c /lua_test/context.yaml -s /lua_test/load_from_http.lua
 ````
 
 **Note:** in podman, the `:z` option in the volume mount seems necessary.  The error message is not particularly helpful, but if you get the message below, it's likely the volume mount files are not accessible by the container.
