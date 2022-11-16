@@ -20,7 +20,7 @@ And there's a test program available, so you can test your lua scripts before de
 The ISVA WebSEAL documentation itself is limited, but there's more examples at these locations:
 
 - IBM-Security's Github : <https://github.com/IBM-Security/isam-support/tree/master/config-example/webseal/http-transformations>
-- IAG documentation : <https://docs.verify.ibm.com/gateway/docs/tasks-http-transformations>).
+- IAG documentation : <https://docs.verify.ibm.com/gateway/docs/tasks-http-transformations>.
 
 # Lua transformation rule using http.requests
 
@@ -93,6 +93,10 @@ for i,v in ipairs(thejsonbody) do
     end
 end
 ````
+
+The lua script reads the configuration data and then matches the current url of the request in WebSEAL with the `url` value.
+If there's a match, a header `X-LUA-Processed` is added to be sent to the backend (useless, I know, but this merely shows the concept).
+
 ## Test the rule
 
 ### Prepare context.yaml
