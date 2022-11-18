@@ -3,7 +3,7 @@ layout: post
 title:  "String formatting in Ansible"
 date:   2022-03-18 10:52:42 +0100
 categories: ansible
-tags: isva, ansible, devops, isam, ibmsecurity, yaml, jinja
+tags: isva ansible devops isam ibmsecurity yaml jinja
 author: Tom Bosmans
 ---
 This post is about configuring ISAM WebSeal using the IBM Security Ansible Collection <https://github.com/IBM-Security/isam-ansible-collection>, but it is valid for any string related operation in Ansible yaml files.
