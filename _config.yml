@@ -31,8 +31,8 @@ disqus:
   shortname: gwbasics
 show_excerpts: True
 mastodon:
-  mastodon: tbosmans
-  instance: mastodon.online
+  - username: tombosmans
+    instance: mastodon.online
 
 #excerpt_separator: <!--more-->
 google_analytics: UA-41563410-1

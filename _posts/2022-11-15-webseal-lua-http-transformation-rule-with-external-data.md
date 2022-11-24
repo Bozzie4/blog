@@ -10,6 +10,7 @@ author: Tom Bosmans
 With IBM Security Verify Access 10.0.4 came the possibility to use LUA scripting for HTTP Transformation rules, in addition to the existing XML HTTP Transformation rules.
 
 This is a huge improvement!
+
 Creating transformations using LUA scripts is a lot more intuitive than the XML transformation rules, and there's also new possiblities coming with the LUA transformation rules.
 
 You can now also modify the body of the http response, and it's possible to connect to external sources during the execution of a transformation rule.

@@ -32,10 +32,6 @@ I'm not a developer, but I do try to contribute here and there:
 
 [Tom Bosmans](https://be.linkedin.com/in/tombosmans?trk=profile-badge)
 
-### Mastodon
-
-<a rel="me" href="https://mastodon.online/@tombosmans">Mastodon</a>
-
 ### Personal
 
 I'm married and I have 2 children, Kaat and Gitte.
