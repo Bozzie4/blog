@@ -10,6 +10,10 @@ permalink: /links/
 
 [Software Engineer Leo Farrell - IBM Security Access Manager](https://www.ibm.com/blogs/security-identity-access/author/leofarrell/ )
 
+[Antony Galiamov's blog](https://www.anthonygaliamov.com/)
+
+[Hans Vandeweghes blog](https://www.hansvandeweghe.com/)
+
 ## General
 [A Portal to a Portal](http://portal2portal.blogspot.com/ )
 
