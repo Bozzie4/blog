@@ -108,7 +108,7 @@ Lua trace (level: 5): {"response" : "ok"}
 ````
 
 In Loggly, it will look like something like this:
-![Image:loggly results](/assets/img/loggly_result.png)
+![Image:loggly results](/assets/img/loggly_result2.png)
 
 Notice that the json message that we sent in the LUA rule, is parsed in separate fields.
 
