@@ -3,7 +3,7 @@ layout: post
 title:  "WebSEAL LUA http transformation rule for logging"
 date: 2022-12-14 09:00:00 +0100
 categories: isva
-tags: isam isva webseal lua ibm iag transformation logging
+tags: isam isva webseal lua ibm iag transformation logging loggly
 author: Tom Bosmans
 ---
 
@@ -20,8 +20,13 @@ So let's try this out.
 I don't have QRadar, so I'm using Loggly here.
 
 ## Loggly
+I've registered for a trial account at Loggly <https://www.loggly.com/>, since that seemed to be the fastest way to get a logging http endpoint up and running.
+
+The HTTP/HTTPS event logger can be accessed by urls like this:
 
     curl -H "content-type:text/plain" -d "Hello" http://logs-01.loggly.com/inputs/<TOKEN>/tag/http/
+
+The `<TOKEN>` is linked to your account, so private.
 
 ## Transformation rule
 
