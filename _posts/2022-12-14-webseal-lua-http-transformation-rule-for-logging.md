@@ -16,6 +16,7 @@ A blog post by my colleague got me thinking that we could use the LUA transforma
 So let's try this out!
 
 Since I don't have a QRadar installation handy, I'm using Loggly here.
+The events are sent using HTTP POST in both cases, so it's likely that you can exchange the Loggly endpoint with a QRadar endpoint.
 
 # Loggly
 
