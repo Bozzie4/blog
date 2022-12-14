@@ -28,6 +28,8 @@ The HTTP/HTTPS event logger can be accessed by urls like this:
 
 The `<TOKEN>` is linked to your account, so private.
 
+Note that this is a HTTP POST request.
+
 ## Transformation rule
 
 You can edit the `loguri` parameter to point to your own personal loggly account. Replace the `<TOKEN>` with your personal token.
