@@ -44,7 +44,7 @@ local http_headers = require "http.headers"
 local r =  assert(request.new_from_uri("http://logs-01.loggly.com/inputs/<TOKEN>/tag/isva/"))
 r.headers:upsert(":method", "POST")
 r.headers:upsert("content-type", "application/json")
-assert(r:set_body("{'url': '"..HTTPRequest.getURL().."', 'username': '"..Session.getUsername().."'}"))
+assert(r:set_body('{"url": "'..HTTPRequest.getURL()..'", "username": "'..Session.getUsername()..'"}'))
 
 local h, res = assert(r:go())
 
@@ -109,6 +109,8 @@ Lua trace (level: 5): {"response" : "ok"}
 
 In Loggly, it will look like something like this:
 ![Image:loggly results](/assets/img/loggly_result.png)
+
+Notice that the json message that we sent in the LUA rule, is parsed in separate fields.
 
 # WebSeal configuration
 
