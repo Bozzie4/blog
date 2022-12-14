@@ -55,9 +55,7 @@ Note that this is only a proof of concept, you'd need to verify that there is an
 
 ## Examples for lua
 The `http-request` modules are included with ISVA 10.0.4+, but it's a bit difficult to find examples.  
-The source on Github actually contains the best examples:
-
-https://github.com/daurnimator/lua-http
+The source on Github <https://github.com/daurnimator/lua-http> actually contains the best examples.
 
 ## Test the rule
 
