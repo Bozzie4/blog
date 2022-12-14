@@ -7,8 +7,8 @@ tags: isam isva webseal lua ibm iag transformation logging
 author: Tom Bosmans
 ---
 
-This is a small follow-up post to my previous post on LUA transformation rules to retrieve external data (
-[Link]({{ site.baseurl }}{% link _posts/2022-11-15-webseal-lua-http-transformation-rule-with-external-data.md %} "WebSEAL LUA http transformation rules with external data"))
+This is a small follow-up post to my previous post on LUA transformation rules to retrieve external data 
+[Link]({{ site.baseurl }}{% link _posts/2022-11-15-webseal-lua-http-transformation-rule-with-external-data.md %} "WebSEAL LUA http transformation rules with external data")
 
 A blog post by my colleague got me thinking that we could use the LUA transformation rules for logging to REST logging systems:
 <https://www.hansvandeweghe.com/2020/05/05/send-infomap-events-to-qradar/>
@@ -59,7 +59,7 @@ https://github.com/daurnimator/lua-http
 ### Prepare context.yaml
 
 You can generate a context.yaml using `dumpContext` (in lua script), or by creating one yourself.
-See this blog post on how to do that :  [Link]({{ site.baseurl }}{% link _posts/22022-11-15-webseal-lua-http-transformation-rule-with-external-data.md %} "WebSEAL LUA HTTP Tranformation rule with external data"), 
+See this blog post on how to do that :  [Link]({{ site.baseurl }}{% link _posts/2022-11-15-webseal-lua-http-transformation-rule-with-external-data.md %} "WebSEAL LUA HTTP Tranformation rule with external data"), 
 or check the official documentation.
 
 I'm using this example context:
