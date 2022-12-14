@@ -13,13 +13,12 @@ This is a small follow-up post to my previous post on LUA transformation rules t
 A blog post by my colleague got me thinking that we could use the LUA transformation rules for logging to REST logging systems:
 <https://www.hansvandeweghe.com/2020/05/05/send-infomap-events-to-qradar/>
 
-# Lua transformation rule using http.requests
+So let's try this out!
 
-So let's try this out.
+Since I don't have a QRadar installation handy, I'm using Loggly here.
 
-I don't have QRadar, so I'm using Loggly here.
+# Loggly
 
-## Loggly
 I've registered for a trial account at Loggly <https://www.loggly.com/>, since that seemed to be the fastest way to get a logging http endpoint up and running.
 
 The HTTP/HTTPS event logger can be accessed by urls like this:
@@ -30,7 +29,7 @@ The `<TOKEN>` is linked to your account, so private.
 
 Note that this is a HTTP POST request.
 
-## Transformation rule
+# Transformation rule with http.requests
 
 You can edit the `loguri` parameter to point to your own personal loggly account. Replace the `<TOKEN>` with your personal token.
 
@@ -111,9 +110,9 @@ Lua trace (level: 5): {"response" : "ok"}
 In Loggly, it will look like something like this:
 ![Image:loggly results](/assets/img/loggly_result.png)
 
-## WebSeal configuration
+# WebSeal configuration
 
-### webseald.conf
+## webseald.conf
 
 Once you've tested the rule, you can deploy it in WebSEAL.
 
@@ -126,7 +125,3 @@ loghttp = loggly.lua
 [http-transformations:loghttp]
 request-match = request:* /mga/*
 ````
-
- 
-
-
