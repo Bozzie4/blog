@@ -7,4 +7,4 @@ pagination:
   enabled: true
 title: my posts
 ---
-I keep this blog to write down stuff I dug into.
+I keep this blog to write down stuff I ran into along the way.

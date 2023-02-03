@@ -1,118 +1,118 @@
 {
- "uuid": "0a87fbd4-e2ff-4390-b1ee-88e86edd7ca7",
- "lastMigration": 25,
- "name": "Reflector",
- "endpointPrefix": "",
- "latency": 0,
- "port": 3001,
- "hostname": "0.0.0.0",
- "folders": [],
- "routes": [
-   {
-     "uuid": "1dda6d05-360f-4e69-bbe9-21e0f0cad637",
-     "documentation": "Only look at the first element in the pagename",
-     "method": "get",
-     "endpoint": "mockoon/:pageName/*",
-     "responses": [
-       {
-         "uuid": "189a7fa1-29ef-40f5-a2f3-8d910800e4a8",
-         "body": "{\n  \"uri\": \"{{urlParam 'pageName'}}\",\n  \"user\": \"{{header 'IV-USER' 'anonymous'}}\"\n}",
-         "latency": 0,
-         "statusCode": 200,
-         "label": "",
-         "headers": [
-           {
-             "key": "Content-Encoding",
-             "value": "application/json"
-           }
-         ],
-         "bodyType": "INLINE",
-         "filePath": "",
-         "databucketID": "",
-         "sendFileAsBody": false,
-         "rules": [],
-         "rulesOperator": "OR",
-         "disableTemplating": false,
-         "fallbackTo404": false,
-         "default": true
-       }
-     ],
-     "enabled": true,
-     "responseMode": "DISABLE_RULES"
-   },
-   {
-     "uuid": "fdca9dfd-1ae0-4602-bcc2-e4fbc106924f",
-     "documentation": "Root",
-     "method": "get",
-     "endpoint": "mockoon/:pageName",
-     "responses": [
-       {
-         "uuid": "fd84891c-7ede-4d41-87b6-99a5affe792a",
-         "body": "{\n  \"uri\": \"{{urlParam 'pageName'}}\",\n  \"user\": \"{{header 'IV-USER' 'anonymous'}}\"\n}",
-         "latency": 0,
-         "statusCode": 200,
-         "label": "",
-         "headers": [
-           {
-             "key": "Content-Encoding",
-             "value": "application/json"
-           }
-         ],
-         "bodyType": "INLINE",
-         "filePath": "",
-         "databucketID": "",
-         "sendFileAsBody": false,
-         "rules": [],
-         "rulesOperator": "OR",
-         "disableTemplating": false,
-         "fallbackTo404": false,
-         "default": true
-       }
-     ],
-     "enabled": true,
-     "responseMode": "DISABLE_RULES"
-   }
- ],
- "rootChildren": [
-   {
-     "type": "route",
-     "uuid": "fdca9dfd-1ae0-4602-bcc2-e4fbc106924f"
-   },
-   {
-     "type": "route",
-     "uuid": "1dda6d05-360f-4e69-bbe9-21e0f0cad637"
-   }
- ],
- "proxyMode": false,
- "proxyHost": "",
- "proxyRemovePrefix": false,
- "tlsOptions": {
-   "enabled": false,
-   "type": "CERT",
-   "pfxPath": "",
-   "certPath": "",
-   "keyPath": "",
-   "caPath": "",
-   "passphrase": ""
- },
- "cors": true,
- "headers": [
-   {
-     "key": "Content-Type",
-     "value": "application/json"
-   }
- ],
- "proxyReqHeaders": [
-   {
-     "key": "",
-     "value": ""
-   }
- ],
- "proxyResHeaders": [
-   {
-     "key": "",
-     "value": ""
-   }
- ],
- "data": []
+  "uuid": "0a87fbd4-e2ff-4390-b1ee-88e86edd7ca7",
+  "lastMigration": 25,
+  "name": "Reflector",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3001,
+  "hostname": "0.0.0.0",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "1dda6d05-360f-4e69-bbe9-21e0f0cad637",
+      "documentation": "Only look at the first element in the pagename",
+      "method": "get",
+      "endpoint": "mockoon/:pageName/*",
+      "responses": [
+        {
+          "uuid": "189a7fa1-29ef-40f5-a2f3-8d910800e4a8",
+          "body": "{\n  \"uri\": \"{{urlParam 'pageName'}}\",\n  \"user\": \"{{header 'IV-USER' 'anonymous'}}\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [
+            {
+              "key": "Content-Encoding",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": "DISABLE_RULES"
+    },
+    {
+      "uuid": "fdca9dfd-1ae0-4602-bcc2-e4fbc106924f",
+      "documentation": "Root",
+      "method": "get",
+      "endpoint": "mockoon/:pageName",
+      "responses": [
+        {
+          "uuid": "fd84891c-7ede-4d41-87b6-99a5affe792a",
+          "body": "{\n  \"uri\": \"{{urlParam 'pageName'}}\",\n  \"user\": \"{{header 'IV-USER' 'anonymous'}}\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [
+            {
+              "key": "Content-Encoding",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": "DISABLE_RULES"
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "fdca9dfd-1ae0-4602-bcc2-e4fbc106924f"
+    },
+    {
+      "type": "route",
+      "uuid": "1dda6d05-360f-4e69-bbe9-21e0f0cad637"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": []
 }
