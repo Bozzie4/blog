@@ -3,20 +3,18 @@ layout: post
 title: "Cloud-init in vmware workstation"
 date: 2023-04-11 10:40:42 +0100
 categories: cloud
-tags: cloud-init, vmware
+tags: cloud-init, vmware, redhat
 author: Tom Bosmans
 ---
-
-# Why ?
 
 I wanted to quickly setup a virtual machine on my laptop using VMWare Workstation and Redhat 9. 
 I generally don't think about that too much and do that manually (shame on me).
 
 But now I saw a KVM guest image on the Redhat site, and I thought "Let's use that".
 
-I could start it up fine (after converting the qcow format to vmdk - https://blog.ktz.me/migrate-qcow2-images-from-kvm-to-vmware/), but I can't login to the guest afterwards.
+I could start it up fine (after converting the qcow format to vmdk - <https://blog.ktz.me/migrate-qcow2-images-from-kvm-to-vmware/>), but I can't login to the guest afterwards.
 
-It's possible to set a root password using a separate tool (https://access.redhat.com/solutions/641193), but I got on another track - why not use cloud-init instead ?
+It's possible to set a root password using a separate tool (<https://access.redhat.com/solutions/641193>), but I got on another track - why not use cloud-init instead ?
 
 # Cloud-init and vmware workstation
 
@@ -87,7 +85,7 @@ Next, I want to preconfigure the network for these virtual machines, and I want 
 
 A tutorial for qemu is here:
 
-https://cloudinit.readthedocs.io/en/latest/tutorial/qemu.html
+<https://cloudinit.readthedocs.io/en/latest/tutorial/qemu.html>
 
 
 <!-- [Link]({{ site.baseurl }}{% link _posts/2012-11-30-3.-install-tivoli-directory-server.md %} "Install Tivoli Directory server"). -->
