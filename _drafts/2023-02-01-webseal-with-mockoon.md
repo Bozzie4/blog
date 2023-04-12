@@ -66,6 +66,9 @@ It will look like this:
 
 The service is really simple: when you call it, it will respond with a JSON that contains the first part of the uri that you requested, and with the IV-USER header.
 
+This is also the reason a simple webserver is not helpful in this case: you'd need to define all or at least a lot more paths upfront.
+This mockoon service will always respond with a valid "page".
+
 # Gentlemen, start your containers
 
 On a linux server/client, we can run the services that we've developed locally.
@@ -82,7 +85,8 @@ CONTAINER ID  IMAGE                         COMMAND          CREATED        STAT
 4c7b03e0ff9e  docker.io/mockoon/cli:latest  -d data -p 3001  9 seconds ago  Up 9 seconds ago  0.0.0.0:3001->3001/tcp  mockoon-service
 ```
 
-If you don't see a running container, you need to prepare an selinux policy (or disable selinux in the container altogether) - see below under [SELinux policy for rootless podman on RHEL](#udica).
+If you don't see a running container, you need to prepare an selinux policy (or disable selinux in the container altogether),
+see below under [SELinux policy for rootless podman on RHEL](#udica).
 
 You can then test the service:
 
@@ -94,6 +98,13 @@ $ curl http://localhost:3001/mockoon/root/root
 }
 ```
 
+# Create a tcp junction
+
+You can now create a TCP WebSeal junction to point to your mockoon mock service.
+
+
+
+# Configure a jwt junction
 
 
 
@@ -127,7 +138,7 @@ Run udica:
 
     sudo udica -j mockoon-container.json mockoon-service
 
-This creates this output:
+That command creates this output:
 
 ```bash
 Policy mockoon-service created!
