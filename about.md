@@ -34,8 +34,7 @@ I'm not a developer, but I do try to contribute here and there:
 
 ### Personal
 
-I'm married and I have 2 children, Kaat and Gitte.
-
+I'm married and I have 2 children.
 
 <style>
   .strava-badge- { display: inline-block; height: 48px; }
