@@ -64,11 +64,11 @@ It's obviously better to copy that converted vmdk file into the folder you're pu
 Then add a CD-ROM drive and select the `seed.iso` image you created, with the cloud-init user-data and meta-data.
 
 It needs to end up looking something like this:
-![VMWare workstation](/home/tbosmans/blog/assets/img/cloudinit/vmware_workstation_cdrom.png "vmware")
+![VMWare workstation](/assets/img/cloudinit/vmware_workstation_cdrom.png "vmware")
 
 Start the virtual machine up , and you'll notice that the hostname I defined in `meta-data` is set:
 
-![cloud-init](/home/tbosmans/blog/assets/img/cloudinit/vmware_redhat91.png "RHEL91")
+![cloud-init](/assets/img/cloudinit/vmware_redhat91.png "RHEL91")
 
 You can now login with username `cloud-user` and the password defined in user-data.
 
