@@ -412,13 +412,13 @@ That playbook can import the playbook using `import_playbook`, with the fqcn (fu
 
 ## Ansible Automation Platform preparation
 
-To run the 
+To run the playbooks on Ansible Automation Platform, we need to define a number of components:
 
-- Credentials
-- Execution environment
-- Project
-- Inventory
-- Task
+- [Credentials](#Credentials)
+- [Execution environment](#Execution environment)
+- [Project](#Project)
+- [Inventory](#Inventory)
+- [Task](#Task)
 
 ### Credentials
 
@@ -443,7 +443,28 @@ This is the same Execution Environment we use to run ansible-navigator and it's 
 
 ### Project
 
-### Inventory (with source)
+The Project 
+
+![Image:Project](/assets/img/isva_ee/aap_project.png)
+
+In this case, we have the inventory as part of the Project.
+
+### Inventory
+
+Create a new inventory.
+
+![Image:Inventory](/assets/img/isva_ee/aap_inventory.png)
+
+After initially saving the inventory, the `Sources` tab becomes available.
+
+![Image:Saved inventory](/assets/img/isva_ee/aap_inventory_aftersave.png)
+
+Now we can add a Source, where we can select "Sourced from a Project".
+Select the Project we created earlier (because that includes the inventory as well).
+
+![Image:Saved inventory](/assets/img/isva_ee/aap_inventory_source.png)
+
+Obviously you could split this into 2 separate projects : a Project with the Playbooks and a Project that contains your inventories.
 
 ### Task
 
