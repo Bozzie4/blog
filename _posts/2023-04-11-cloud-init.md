@@ -3,7 +3,7 @@ layout: post
 title: "Cloud-init in vmware workstation"
 date: 2023-04-11 10:40:42 +0100
 categories: cloud
-tags: cloud-init, vmware, redhat
+tags: cloud-init vmware redhat
 author: Tom Bosmans
 ---
 

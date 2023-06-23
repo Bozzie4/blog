@@ -1,11 +1,14 @@
 ---
 layout: post
 title:  "Cloud-init for ISVA 10.0.6 with VMWare workstation"
-date: 2022-12-14 09:00:00 +0100
+date: 2023-06-23 16:00:00 +0100
 categories: isva
-tags: isam isva 10.0.6 cloud cloud-init
+tags: isva
 author: Tom Bosmans
 ---
+
+**TL;DR The new cloud-init feature in ISVA 10.0.6 cannot be used together with VMWare workstation.**
+
 A new feature in IBM Security Verify Access v10.0.6 is cloud-init for networking configuration.
 https://www.ibm.com/docs/en/sva/10.0.6?topic=configuration-setting-network-cloud-init-user-data
 
