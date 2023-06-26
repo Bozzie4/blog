@@ -1,3 +1,7 @@
+---
+
+[![build my Jekyll blog](https://github.com/Bozzie4/blog/actions/workflows/jekyll-build-deploy.yml/badge.svg)](https://github.com/Bozzie4/blog/actions/workflows/jekyll-build-deploy.yml)
+
 # Jekyll
 
 # Migration from Domino
