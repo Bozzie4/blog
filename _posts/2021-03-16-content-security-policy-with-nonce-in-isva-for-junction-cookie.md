@@ -45,7 +45,7 @@ Every script tag then needs to include a nonce.
 Hash
 ====
 
-To accommodate the piece of code that's added for the IV_JCT cookie, you can generate a sha256 hash value.
+To accommodate the piece of code that's added by WebSEAL for the IV_JCT cookie, you can generate a sha256 hash value.
 You need to generate a hash by taking all the text between the 'script' tags - including all carriage returns, spaces, tabs and whatnot.
 I paste that text into a text file, and then use openssl to generate the hashes.
 
@@ -53,7 +53,7 @@ I paste that text into a text file, and then use openssl to generate the hashes.
     document.cookie = "IV_JCT=%2Fmga; path=/; secure";
     </SCRIPT>
 
-The hash value for the piece of javascript code is the same for everyone using ISAM, so you could add it to all your WebSeal junctions (if they use -j).
+The hash value for the piece of javascript code is the same for everyone using ISAM, so you could add it to your WebSeal `/mga` junction (that is created using -j).
 
 To generate it, you need to copy all the code (including comments, whitespace, tabs, carriage returns and what else) , put it in a file and generate the hash:
 
@@ -69,3 +69,6 @@ Precede it with "sha256-" and add to the header:
     templateContext.response.setHeader("Content-Security-Policy","default-src
           'self'; script-src 'nonce-"+templateContext.macros   ["@TEMPLATENONCE@"]+"' 'sha256-1ICPqU0KcyH0XeAruG+H5+h7JCqchnCGp1SD7g5JON8=';");
     %>
+
+**NOTE** The wizards create the /mga junction with the javascript cookie option.  That is not CSP compliant (`inline`).  Setting the Junction Cookie generation to `httpheader` avoids all of that.  
+In that case, the cookie is planted on the browser using html (not javascript), thus avoiding the CSP problems.  It should not be necessary anyway to have a junction cookie for the /mga junction !
