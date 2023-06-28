@@ -102,8 +102,6 @@ $ curl http://localhost:3001/mockoon/root/root
 
 You can now create a TCP WebSeal junction to point to your mockoon mock service.
 
-
-
 # Configure a jwt junction
 
 
