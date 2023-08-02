@@ -124,6 +124,7 @@ The required Python libraries. You can define versions here if you need to (itâ€
 
 The `execution-environment.yml` as shown here, includes the requirements directly, but it's still possible to use a requirements.txt file.
 
+
 ---
 > **NOTE**
 If you have a running Python virtual environment for the IBM ISAM
@@ -137,15 +138,18 @@ So if you want to add a custom Python repository (like test.pypi.org), we can ad
 
     RUN pip install --upgrade --index-url https://test.pypi.org/simple/ --no-deps tbosmans-isam-demo
 
+
+
 ---
 > **NOTE**
 It is actually possible to define an index-url in the requirements.txt file, 
 but this means that ALL python requirements are then taken from that index-url , eg. test.pypi.org)
 ---
 
+
 ---
 > **ALSO NOTE**
-You can introduce your own /etc/pip.conf file, by using a `prepend_base' build step.
+You can introduce your own /etc/pip.conf file, by using a `prepend_base` build step.
 For instance (if you have etc/pip.conf in the _build directory): `ADD _build/etc /etc` 
 ---
 
