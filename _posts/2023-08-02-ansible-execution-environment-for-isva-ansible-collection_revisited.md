@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Ansible Execution Environment for the IBM ISVA Ansible collection revisited"
-date: 2023-0-02 15:17:00 +0100
+date: 2023-08-02 15:17:00 +0100
 categories: ansible
 tags: ansible tower isva isam ansible-galaxy ansible-navigator ee aap ansible-automation-platform awx ansible-builder
 author: Tom Bosmans
