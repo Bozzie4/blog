@@ -143,12 +143,8 @@ So if you want to add a custom Python repository (like test.pypi.org), we can ad
 ---
 > **NOTE**
 It is actually possible to define an index-url in the requirements.txt file, 
-but this means that ALL python requirements are then taken from that index-url , eg. test.pypi.org)
----
+but this means that ALL python requirements are then taken from that index-url , eg. test.pypi.org).
 
-
----
-> **ALSO NOTE**
 You can introduce your own /etc/pip.conf file, by using a `prepend_base` build step.
 For instance (if you have etc/pip.conf in the _build directory): `ADD _build/etc /etc` 
 ---
@@ -324,18 +320,18 @@ command_timeout = 180
 
 # Install Collections locally
 
-So we have installed a collection into the Execution environment, so this is strictly not necessary.
+So we have installed a collection into the Execution environment, which means that these next steps are not strictly necessary.
+However, this is the recommended approach, because you can update your collections without having to build a new Execution Environment !
 
-In ansible-navigator, the playbook directory is made available in the execution environment.
+
+In `ansible-navigator`, the playbook directory is made available in the execution environment.
+
 So by installing the collections into the `./collections` directory adjacent to the playbook directory,
 it will be available in the container.
 
 ```bash
 ansible-galaxy collection install -r collections/requirements.yml -p ./collections --force
 ```
-
-Again, this is not strictly necessary, since we pre-installed the collection, but it allows you to use 
-a different or newer version of the collection.
 
 # Vault Passwords with ansible-navigator
 
@@ -360,11 +356,6 @@ So before starting ansible-navigator, you need to store the vault password in th
 
 Make sure to prepend the `export` command with a space (` `), to keep it out of the command history !
 
----
-> **NOTE**
-There's an option in ansible-navigator now, to enable prompts. 
----
-
 ```bash
  export ANSIBLE_VAULT_SECRET=my_password
 ```
@@ -374,6 +365,12 @@ Then you can start ansible-navigator and use `--vault-id` to link your vault wit
 ``` bash
 ansible-navigator run playbook.yml -i myinventory --vault-id "VAULTID@vault_password.sh"
 ```
+
+---
+> **NOTE**
+There's an option in ansible-navigator now, to enable prompts (similar behaviour to ansible-playbook).
+I have not used it myself.
+---
 
 # Vaults in Ansible Automation Platform
 
@@ -412,7 +409,7 @@ The inventory parameter (`-i`) is optional, because we included an inventory in 
 
 ## Run playbooks from the collection
 
-You can also run playbooks from the ibm.isam collection, using a fqcn notation:
+You can also run playbooks directly from the ibm.isam collection, using a fqcn notation:
 
 ``` bash
 ansible-navigator run ibm.isam.connectivity_check.yml -l 172.16.73.131
@@ -430,7 +427,7 @@ You can start a bash session in the Execution environment using the `exec` comma
 
 As mentioned earlier, it's not possible to run playbooks directly from a collection in Ansible Automation Platform (because the UI demands a playbook in the configuration of a Task).
 
-That playbook can import the playbook using `import_playbook`, with the fqcn (fully qualified collection name)
+That playbook can import the playbook using `import_playbook`, with the fqcn (fully qualified collection name).
 
 ```yaml
 ---
