@@ -1,23 +1,21 @@
 ---
 layout: post
 title: "Ansible Execution Environment for the IBM ISVA Ansible collection revisited"
-date: 2023-05-16 14:48:00 +0100
+date: 2023-0-02 15:17:00 +0100
 categories: ansible
 tags: ansible tower isva isam ansible-galaxy ansible-navigator ee aap ansible-automation-platform awx ansible-builder
 author: Tom Bosmans
 ---
-So this is a follow-up to an earlier blog entry I wrote.
+This is a follow-up to an earlier blog entry I wrote.
 
-Ansible-runner is still a thing, but you should use ansible-navigator instead.
-
-So the goal is to create a custom virtual environment (as a container image), make that image available (for instance on a public repository or on your local Automation hub instance) so it’s available to your developers and to Automation Platform (Tower).
+Ansible-builder is greatly simplified, and included in `ansible-navigator` (I say included, but it's installed together with ansible-navigator).
 
 # Ansible Builder
 
-## Install ansible-builder
+## Install ansible-builder v3.0 or higher
 
 Install Ansible Builder, the tool to build a new execution environment. 
-This example installs ansible-builder (and ansible) in a separate Python virtual environment (using a separate virtual environment is optional).
+This example installs ansible-navigator (with ansible-builder) in a separate Python virtual environment (using a separate virtual environment is optional).
 
 Note that you must have Python 3.8 or up, otherwise ansible-builder does not work.
 
@@ -25,9 +23,10 @@ Note that you must have Python 3.8 or up, otherwise ansible-builder does not wor
 python3.9 -m pip install virtualenv
 python3.9 -m virtualenv ~/venvansiblebuilder
 source ~/venvansiblebuilder/bin/activate
-pip install ansible-builder 
-
+pip install ansible-navigator --upgrade
 ```
+
+You MUST have version v3.0 or higher for ansible-navigator and ansible-builder.
 
 ## Configure the image
 
@@ -63,39 +62,67 @@ There's a newer version format here in comparison to the previous blog post (and
 
 ``` yaml
 ---
-version: 2
+version: 3
 
 images:
   base_image:
-    name: quay.io/ansible/network-ee:latest
-  builder_image:
-    name: quay.io/ansible/ansible-builder:latest
+    name: quay.io/centos/centos:stream9
 
 dependencies:
-  python: requirements.txt
+  ansible_core:
+    package_pip: ansible-core>=2.15
+  ansible_runner:
+    package_pip: ansible-runner
+  python:
+    - requests
+    - jmespath>=1.0.1
+    - PyYAML>=6.0
+    - python_ldap
+    - ibmsecurity==2023.7.6.0
+    - cryptography==37.0.2
+    - python-dateutil
+    - setuptools>=68.0.0
+  python_interpreter:
+     package_system: "python3.9" # default python in CentOS9 stream
   galaxy: requirements.yml
-  system: bindep.txt
+  system:
+    - gcc [platform:rpm]
+    - glibc-devel [platform:rpm]
+    - make [platform:rpm]
+    - git [platform:rpm]
+    - python3-devel [platform:centos]
+    - python3.9-devel [platform:rpm]
+    - openldap-devel
+    # support for libselinux
+    - python3-libselinux [platform:rpm]
+
+additional_build_files:
+    - src: files/ansible.cfg
+      dest: configs
 
 additional_build_steps:
-  prepend:
-    WORKDIR ~
-    RUN pip3 install --upgrade pip setuptools
-  append:
-    RUN echo Successfully built the IBM ISAM Ansible Execution Environment with ibmsecurity 2023.4.26.0
-```
+  prepend_galaxy:
+    - ADD _build/configs/ansible.cfg /etc/ansible/ansible.cfg
+  prepend_builder:
+    - USER root
+    - RUN dnf update -y
+    - RUN /usr/bin/python3 -m pip install --upgrade pip
+  append_final:
+    RUN echo Successfully built the IBM ISAM Ansible Execution Environment with ibmsecurity 2023.7.6.0
+````
 
-The `images.base_image` (previously EE_BASE_IMAGE) is the base image to start from. The versions match
-specific Ansible versions. You can find the available base ansible-runner images on quay.io:
+The `images.base_image` (previously `EE_BASE_IMAGE` for version 1) is the base image to start from.
 
-<https://quay.io/repository/ansible/ansible-runner?tab=tags>
+There is no separate builder image anymore.
 
-This is still true, but I've now based my image on `network-ee` .
-
-A good starting point would also be `ghcr.io/ansible/creator-ee:v0.14.1` as a source, since this is the default that ansible-navigator is using.
+You can start from any base image, if you have a Red Hat subscription, you can use one of the standard Execution environments that come with Ansible Automation Platform, 
+eg. `registry.redhat.io/ansible-automation-platform-23/ee-minimal-rhel8:latest`
 
 ### requirements.txt (Python)
 
 The required Python libraries. You can define versions here if you need to (it’s a Python requirements file, after all)
+
+The `execution-environment.yml` as shown here, includes the requirements directly, but it's still possible to use a requirements.txt file.
 
 ---
 > **NOTE**
@@ -103,24 +130,24 @@ If you have a running Python virtual environment for the IBM ISAM
 Collection, you can start with `pip freeze > requirements.txt`.
 ---
 
-The contents of the file:
-
-```
-requests
-jmespath
-PyYAML
-python_ldap
-ibmsecurity==2023.4.26.0
-cryptography
-python-dateutil
-```
-
-Custom Python libraries cannot be added here, because ansible builder does not support "Private repos". 
-So if you want to add a custom Python repository (like test.pypi.org), we can add this in the `prepend` section of
+Custom Python libraries cannot be added here, because pip requirements do not support "Private repos" in addition to pypi.org. 
+So if you want to add a custom Python repository (like test.pypi.org), we can add this in the `prepend_final` section of
 
 `additional_build_steps`.
 
     RUN pip install --upgrade --index-url https://test.pypi.org/simple/ --no-deps tbosmans-isam-demo
+
+---
+> **NOTE**
+It is actually possible to define an index-url in the requirements.txt file, 
+but this means that ALL python requirements are then taken from that index-url , eg. test.pypi.org)
+---
+
+---
+> **ALSO NOTE**
+You can introduce your own /etc/pip.conf file, by using a `prepend_base' build step.
+For instance (if you have etc/pip.conf in the _build directory): `ADD _build/etc /etc` 
+---
 
 ### requirements.yml (Galaxy)
 
@@ -139,7 +166,7 @@ collections:
 ### bindep.txt (linux)
 
 The required linux system packages. What’s in here will be passed to
-`dnf` (the default package manager on Cent OS)
+`dnf` (the default package manager on Cent OS).  Note that the EE's from AAP use `microdnf`.  You need to add an `options.package_manager_path: /usr/bin/microdnf` variable. 
 
     # necessary for ibmsecurity:
     python38-devel
@@ -178,16 +205,15 @@ Once you have prepared the configuration files, you can build the image.
 You can immediately tag it (`-t`) and give it verbose output (`-v 3` , 2 is the default but is not very informative).
 
 ``` bash
-ansible-builder build -v 3 -t ibm-isva-ee:0.0.5
+ansible-builder build -v 3 -t ibm-isva-ee:1.0.0
 ```
 
 ### Problems during build
 
 If you run into problems during build, it’s a good idea to pull in the latest base images from Quay.io.
-Specifically the ansible-builder image needs to be refreshed manually, it will NOT automatically update.
 
 ``` bash
-podman pull quay.io/ansible/ansible-builder:latest
+podman pull quay.io/centos/centos:stream9
 ```
 
 And then try again.
@@ -215,13 +241,6 @@ interface unless you have at least a 'Developer' plan with them.
 
 Now you can run playbooks using Ansible Navigator with the image you just
 created yourself, or with the image I created earlier.
-
-## Install Ansible Navigator locally
-
-Install ansible runner on your host system, optionally in a virtual
-environment
-
-    pip install ansible-navigator
 
 ## Prepare file structure
 
@@ -337,6 +356,11 @@ So before starting ansible-navigator, you need to store the vault password in th
 
 Make sure to prepend the `export` command with a space (` `), to keep it out of the command history !
 
+---
+> **NOTE**
+There's an option in ansible-navigator now, to enable prompts. 
+---
+
 ```bash
  export ANSIBLE_VAULT_SECRET=my_password
 ```
@@ -443,7 +467,7 @@ This is the same Execution Environment we use to run ansible-navigator and it's 
 
 ### Project
 
-The Project 
+The Project links to the Git repo that contians your playbooks.
 
 ![Image:Project](/assets/img/isva_ee/aap_project.png)
 
@@ -468,3 +492,15 @@ Obviously you could split this into 2 separate projects : a Project with the Pla
 
 ### Task
 
+Finally, in the task, you link the Project, Inventory and the actual playbook you want to execute.
+
+![Image:task](/assets/img/isva_ee/aap_task.png)
+
+Note that you would definitely need a credential here.
+
+## Run the task
+
+So now you can run the task.  This creates a job. 
+If everything works correctly, you'll see the successful completion and the ansible log !
+
+![Image:aap_job](/assets/img/isva_ee/aap_job.png)
