@@ -212,6 +212,8 @@ ansible-builder build -v 3 -t ibm-isva-ee:1.0.0
 
 If you run into problems during build, it’s a good idea to pull in the latest base images from Quay.io.
 
+In this case:
+
 ``` bash
 podman pull quay.io/centos/centos:stream9
 ```
@@ -355,6 +357,7 @@ So before starting ansible-navigator, you need to store the vault password in th
 `ANSIBLE_VAULT_PASSWORD`.
 
 Make sure to prepend the `export` command with a space (` `), to keep it out of the command history !
+This does not make the password completely secure or invisible though.  It is still stored in the `/proc` filesystem (ao. under `/proc/self/environ` for the logged in user).
 
 ```bash
  export ANSIBLE_VAULT_SECRET=my_password

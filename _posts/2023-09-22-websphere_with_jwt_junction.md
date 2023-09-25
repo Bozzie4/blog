@@ -1,20 +1,20 @@
 ---
 layout: post
 title:  "Authenticate to WebSphere using the WebSEAL jwt junction"
-date: 2022-12-14 09:00:00 +0100
+date: 2023-09-22 20:00:00 +0100
 categories: isva
-tags: isam isva webseal websphere ibm testing jwt oidc
+tags: isam isva webseal websphere ibm testing jwt oidc jython
 author: Tom Bosmans
 ---
 
 In a recent project, I wanted to quickly setup a jwt junction to a WebSphere Traditional Server (actually to a HCL Portal Server).
 
-[WebSphere container images](https://www.ibm.com/docs/en/was/9.0.5?topic=cloud-running-websphere-application-server-in-container "WebSphere") 
+I used a WebSphere Container image, that you can find here : [WebSphere container images](https://www.ibm.com/docs/en/was/9.0.5?topic=cloud-running-websphere-application-server-in-container "WebSphere") 
 
 That did not go as seamless as I had expected !
 
-I suppose the moral of the story is that hardly anybody is still using WebSphere Traditional, and everybody is using Liberty/OpenLiberty (or a different flavored java application server).
 
+I suppose the moral of the story is that hardly anybody is still using WebSphere Traditional, and everybody is using Liberty/OpenLiberty (or a different flavored java application server).
 
 # WebSphere
 
@@ -22,11 +22,16 @@ For this setup, I'll just run a WebSphere container on my local machine using Po
 I'll setup the default application (aka. Snoop), configure OIDCRP as TAI and import certificates.
 This is all bundled in the build.
 
+A repository with example files needed to run this setup yourself is here : <https://github.com/Bozzie4/isva-websphere-jwt>
+
+This includes the ContainerFile , and some jython scripts to configure WebSphere.
+
 ## OIDCRP TAI properties
 
 The OIDC TAI has a number of properties, and although the documentation lists only some properties as required (See 
 <https://www.ibm.com/docs/en/was-nd/9.0.5?topic=party-openid-connect-relying-custom-properties#csec_oidprop__usejwtfromrequest>), in reality a lot more properties are necessary to get the TAI to work.
 
+These are the properties (as defined in the source information here <https://github.com/Bozzie4/isva-websphere-jwt>)
 
 | parameter                                       | value                                | description                                                                                                                                                 |
 |-------------------------------------------------|--------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -93,7 +98,7 @@ podman exec -it was /bin/bash
 
 You can now access the WebSphere console (using https://localhost:9043/ibm/console) , and username `wsadmin` and the password you defined in the PASSWORD file (in my case, `passw0rd`).
 
-![isc.png](../assets/img/was_isc_with_installed_apps.png)
+![isc.png](/assets/img/was_isc_with_installed_apps.png)
 
 This shows that both pre-configured applications are installed and running.
 
@@ -106,7 +111,7 @@ You can also access the installed DefaultApplication (https://localhost:9443/sno
 
 I've created 2 certificates in my reverse proxy's `pdsrv` keystore, and exported their public keys.
 
-![pdsrv_certificates.png](../assets/img/pdsrv_certificates.png)
+![pdsrv_certificates.png](/assets/img/pdsrv_certificates.png)
 
 **Note:**  These need to be added (or at least the public keys) to the WebSphere's NodeDefaultTrustStore.
 (This is already part of the ContainerFile build)
@@ -129,11 +134,11 @@ cred-viewer=credviewer
 
 You can now create an SSL WebSeal junction to point to the new application server.
 
-![webseal_ssl_junction.png](../assets/img/webseal_ssl_junction.png)
+![webseal_ssl_junction.png](/assets/img/webseal_ssl_junction.png)
 
 However , I'm using a TCP junction, because that's a lot simpler (with every restart of the WebSphere container, it starts with a different certificate).
 
-![webseal_tcp_junction.png](../assets/img/webseal_tcp_junction.png)
+![webseal_tcp_junction.png](/assets/img/webseal_tcp_junction.png)
 
 ## Configure a jwt junction
 
@@ -173,11 +178,11 @@ So everything is ready  on both WebSeal and WebSphere.
 Start by accessing the snoop url through the webseal hostname : <https://`webseal-hostname`/snoop> 
 This shows the login page of WebSeal (only authenticated users can access the /snoop junction).
 
-![webseal login](../assets/img/snoop_login.png)
+![webseal login](/assets/img/snoop_login.png)
 
 The snoop servlet is configured for Application security, so it's not accessible for unauthenticated users.
 
-![snoop_jwt_user1](../assets/img/snoop_jwt_user1.png)
+![snoop_jwt_user1](/assets/img/snoop_jwt_user1.png)
 
 The jwt is visible (not in the screenshot) a bit lower on the page, but the important info here is the "User Principal", which comes from the jwt.
 
