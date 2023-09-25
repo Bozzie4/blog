@@ -130,6 +130,8 @@ jwks=jwks.json
 cred-viewer=credviewer
 ```
 
+**NOTE** there's an issue in ISVA v10.0.5 , where the `kid` does not match the `key-label` from the jwt junction.  There's a hotfix for this, or you can use v10.0.6. 
+
 ## Create an SSL junction
 
 You can now create an SSL WebSeal junction to point to the new application server.
@@ -160,6 +162,30 @@ hdr-format = Bearer %TOKEN%
 lifetime = 800
 renewal-window = 15
 ```
+
+### jwt result
+
+The resulting jwt looks like this (through <https://jwt.io>). 
+
+![webseal_jwt_junction_resulting_jwt.png](/assets/img/webseal_jwt_junction_resulting_jwt.png)
+
+You can use the `key` from your jwks local-apps , to also verify the signature.
+And as always, don't throw private or sensitive (production) data in a public website (base64 decode the part between the first and second dot `.` )
+
+```json
+{
+  "exp": 1695655299,
+  "nbf": 1695654369,
+  "iat": 1695654499,
+  "jti": "5c4e77e6-5bb5-11ee-ba24-000c29b389f8",
+  "iss": "https://issuer",
+  "aud": "fake_audience",
+  "sub": "user1",
+  "traceid": "5c4d1036-5bb5-11ee-ba24-000c29b389f8"
+}
+```
+
+If you have the DefaultApplication working in the end, you can simply pickup the jwt from the output of /snoop (the incoming headers are shown)
 
 ## Setup ACLs
 
