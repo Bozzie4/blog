@@ -147,12 +147,11 @@ The documentation is again a bit sparse at the moment, although the actual imple
 
 There's a new Redis Server Connection type (starting in 10.0.2), where you can configure the connection to your Redis (Sentinel) environment.
 
-![Image:Redis server connection](/assets/img/redis_serverconnection_redis.PNG)
+![Image:Redis server connection](/assets/img/redis_serverconnection_redis.PNG "redis server connection")
 
 Servers:
 
 ![Image:Redis server connection servers](/assets/img/redis_server_connection_redis_servers.PNG)
-
 
 ### Configure Advanced configuration properties
 

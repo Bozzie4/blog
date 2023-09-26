@@ -42,12 +42,14 @@ These are the properties (as defined in the source information here <https://git
 | provider_1.excludedPathFilter|/ibm/.*,/admin/.*                     | ... except these                                                                                                                                            |
 | provider_1.filter                               | request-url%=/snoop/                 | I'm not sure what this filter adds to the first one ....                                                                                                    |
 | provider_1.tokenReuse                           | true                                 | This indicates that an incoming token can be reused (this will be the case with the webseal junction, the same jwt will be sent as long as it's still valid |
-| provider_1.signVerifyAlias                      | signer                               | The name of the alias, in both the local keystore and jwks.json                                                                                             |
+| provider_1.signVerifyAlias                      | signer                               | The name of the alias, in both the local truststore and jwks.json                                                                                           |
 | provider_1.audiences                            | ALL_AUDIENCES                        | Required, because of the TAI...                                                                                                                             |
-| provider_1.setLtpaCookie                        | true                                 | This generates an ltpa cookie, so the jwt is only used on the first request                                                                                 |
-| provider_1.useRealm                             | WAS_DEFAULT                          | Required, otherwise the authentication fails (it obviously can be any WebSphere domain                                                                      |
+| provider_1.setLtpaCookie                        | true                                 | Optional, this generates an ltpa cookie, so the jwt is only used on the first request                                                                      |
+| provider_1.useRealm                             | WAS_DEFAULT                          | Required, otherwise the authentication fails (it obviously can be any WebSphere domain)                                                                     |
 | provider_1.jwkEndpointUrl                       | https://default.verifyaccess.local/jwks.json | This is the jwks endpoint on ISVA, it does not work atm                                                                                                     |
 | provider_1.signatureAlgorithm                   | RS256                                | The algoritm.  Must be RS256 for the jwt junction                                                                                                           |
+
+You can find the jython script to configure the TAI in the Git repository.
 
 Compared to the OpenLiberty/Liberty features that support jwt (eg. mpJwt or openidconnect), this TAI expect more claims to be available although the OIDC specification clearly defines them as optional.
 
@@ -72,7 +74,7 @@ Build an image based on the containerfile:
 
     podman build -f ContainerFile -t mywebsphere .
 
-**Note** the container will /etc/hosts file , to make the jwkEndPoint available.
+**Note** the container will copy your local `/etc/hosts` file.  So to make the jwkEndPoint available, you can add an entry to your hosts' `/etc/hosts` file, it will be added to the container's `/etc/hosts` file.
 
 And now start a new container based on the image:
 
@@ -211,6 +213,7 @@ The snoop servlet is configured for Application security, so it's not accessible
 ![snoop_jwt_user1](/assets/img/snoop_jwt_user1.png)
 
 The jwt is visible (not in the screenshot) a bit lower on the page, but the important info here is the "User Principal", which comes from the jwt.
+This indicates the user is authenticated (and authorized) correctly in WebSphere and in the /snoop application.
 
 ## Next steps
 
