@@ -33,21 +33,21 @@ The OIDC TAI has a number of properties, and although the documentation lists on
 
 These are the properties (as defined in the source information here <https://github.com/Bozzie4/isva-websphere-jwt>)
 
-| parameter                                       | value                                | description                                                                                                                                                 |
-|-------------------------------------------------|--------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| provider_1.useJwtFromRequest                    | required                             ||
-| provider_1.identifier                           | isvajwt                              | This is a unique id in WebSphere                                                                                                                            |
-| provider_1.issuerIdentifier                     | https://issuer                       | This is the issuer as defined in the incoming jwt                                                                                                           |
-| provider_1.interceptedPathFilter                | /.*                                  | This instructs the OIDC TAI to intercept ALL incoming requests ...                                                                                          |
-| provider_1.excludedPathFilter|/ibm/.*,/admin/.*                     | ... except these                                                                                                                                            |
-| provider_1.filter                               | request-url%=/snoop/                 | I'm not sure what this filter adds to the first one ....                                                                                                    |
-| provider_1.tokenReuse                           | true                                 | This indicates that an incoming token can be reused (this will be the case with the webseal junction, the same jwt will be sent as long as it's still valid |
-| provider_1.signVerifyAlias                      | signer                               | The name of the alias, in both the local truststore and jwks.json                                                                                           |
-| provider_1.audiences                            | ALL_AUDIENCES                        | Required, because of the TAI...                                                                                                                             |
-| provider_1.setLtpaCookie                        | true                                 | Optional, this generates an ltpa cookie, so the jwt is only used on the first request                                                                      |
-| provider_1.useRealm                             | WAS_DEFAULT                          | Required, otherwise the authentication fails (it obviously can be any WebSphere domain)                                                                     |
-| provider_1.jwkEndpointUrl                       | https://default.verifyaccess.local/jwks.json | This is the jwks endpoint on ISVA, it does not work atm                                                                                                     |
-| provider_1.signatureAlgorithm                   | RS256                                | The algoritm.  Must be RS256 for the jwt junction                                                                                                           |
+| parameter                                       | value       | description                                                                                                                                                 |
+|-------------------------------------------------|-------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| provider_1.useJwtFromRequest                    | required    ||
+| provider_1.identifier                           | isvajwt     | This is a unique id in WebSphere                                                                                                                            |
+| provider_1.issuerIdentifier                     | `https://issuer`| This is the issuer as defined in the incoming jwt                                                                                                           |
+| provider_1.interceptedPathFilter                | `/.*`       | This instructs the OIDC TAI to intercept ALL incoming requests ...                                                                                          |
+| provider_1.excludedPathFilter|`/ibm/.*,/admin/.*`| ... except these                                                                                                                                            |
+| provider_1.filter                               | `request-url%=/snoop/` | I'm not sure what this filter adds to the first one ....                                                                                                    |
+| provider_1.tokenReuse                           | true        | This indicates that an incoming token can be reused (this will be the case with the webseal junction, the same jwt will be sent as long as it's still valid |
+| provider_1.signVerifyAlias                      | signer      | The name of the alias, in both the local truststore and jwks.json                                                                                           |
+| provider_1.audiences                            | `ALL_AUDIENCES` | Required, because of the TAI...                                                                                                                             |
+| provider_1.setLtpaCookie                        | true        | Optional, this generates an ltpa cookie, so the jwt is only used on the first request                                                                      |
+| provider_1.useRealm                             | `WAS_DEFAULT` | Required, otherwise the authentication fails (it obviously can be any WebSphere domain)                                                                     |
+| provider_1.jwkEndpointUrl                       | `https://default.verifyaccess.local/jwks.json`| This is the jwks endpoint on ISVA, it does not work atm                                                                                                     |
+| provider_1.signatureAlgorithm                   | `RS256`      | The algoritm.  Must be RS256 for the jwt junction                                                                                                           |
 
 You can find the jython script to configure the TAI in the Git repository.
 
@@ -120,6 +120,8 @@ I've created 2 certificates in my reverse proxy's `pdsrv` keystore, and exported
 
 **Note:**  It should not be necessary to include the `signer` key, this is the public key for the key that will be used to sign the jwt.
 This key should be available through jwks.json (the local app), but for some reason, WebSphere cannot handle a JWK Set document that does not contain a `use` claim.
+
+**Update:** There is a hotfix available on v10.0.6 (from IBM Support), to include the `use` claim in the jwks.json of the jwks local-app in WebSeal.
 
 ## Enable the jwks local app
 
