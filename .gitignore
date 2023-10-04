@@ -7,8 +7,11 @@ Gemfile.lock
 venv/
 /assets/img/Thumbs.db
 /Thumbs.db
-.idea/
+.idea/**
 /package.json
 /package-lock.json
-
+.vscode
+.DS_Store
+/.vscode
+.vscode/**
 /node_modules/
