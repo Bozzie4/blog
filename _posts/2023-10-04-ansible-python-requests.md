@@ -31,7 +31,8 @@ So I went digging a little bit further.
 Ansible modules (in particular the ones in `awx.awx`) use the `ansible.module_utils.urls.Request` Class to create https connections.
 (https://github.com/ansible/awx/blob/devel/awx_collection/plugins/module_utils/controller_api.py)
 
-Little bit of example code of this module:
+Little snippet of example code of this module, showing the imports:
+
 ```python
 from __future__ import absolute_import, division, print_function
 
@@ -85,7 +86,7 @@ Notice how I also commented out `validate_certs: no` .
 
 This resolves the initial error!
 
-*NOTE* : I'm still confused why this environment variable would be used 
+*NOTE* : I'm still confused why this environment variable would be relevant at all.
 
 # Conclusion
 
