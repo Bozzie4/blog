@@ -17,15 +17,20 @@ azn-decision = aznapi
 ```
 
 Here's the documentation about the application:
-https://www.ibm.com/docs/en/sva/10.0.5?topic=applications-authorization-rest-api
+<https://www.ibm.com/docs/en/sva/10.0.5?topic=applications-authorization-rest-api>.
+
 
 This comes in handy, and if you have a tool like Postman, it can be useful to quickly verify your ACL and POP settings.
 Furthermore, this tool also gives the results for the (newer) API Access Control settings (which also create POP's and ACL's under the cover).
+
 
 But if you are in a situation where you need to enable developers or product managers of backend applications to make sure the access control is set correctly, 
 this is not very easy, because you need to have intimate knowledge of how the Policy database works in WebSEAL.
 
 So we can provide a simple wrapper web application that does that for use:
+
+
+
 
 ![](/assets/img/webseal_aznapi/screenshot1.png)
 
