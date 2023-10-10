@@ -27,7 +27,7 @@ this is not very easy, because you need to have intimate knowledge of how the Po
 
 So we can provide a simple wrapper web application that does that for use:
 
-![](../assets/img/webseal_aznapi/screenshot1.png)
+![](/assets/img/webseal_aznapi/screenshot1.png)
 
 This demo application utilizes some Carbon Design components (<https://carbondesignsystem.com/>) and simply calls the 
 `azn-decision` WebSEAL local app.
@@ -45,7 +45,7 @@ We obviously need to configure the `azn-decision` local application on WebSEAL (
 
 I've put an unauthenticated ACL on the /aznapi endpoint. 
 
-![](../assets/img/webseal_aznapi/aznapi_acl.png)
+![](/assets/img/webseal_aznapi/aznapi_acl.png)
 
 I've got the `isam_authsvc_unauth` acl here - but you'll only have this if you ran the AAC wizard earlier.
 
@@ -73,14 +73,14 @@ You will probably want to change the WebSEAL Object name to match your situation
 
 I put both these files in the `pkmspublic` folder in the Management Root.
 
-![](../assets/img/webseal_aznapi/management_root.png)
+![](/assets/img/webseal_aznapi/management_root.png)
 
 This means the files are accessible by unauthenticated users (no ACL is necessary).
 
 # Example : POP
 
 I created a POP through WebSEAL's API Access Control Policies.
-![](../assets/img/webseal_aznapi/pop_api_access_control.png)
+![](/assets/img/webseal_aznapi/pop_api_access_control.png)
 
 This is an example of a custom attribute that should be part of the user's credential before he's granted access.
 This is similar to IAG's authorization model (https://docs.verify.ibm.com/gateway/docs/yaml-authorization-rules), which is more 
@@ -88,16 +88,16 @@ geared towards using any attribute in a credential as is likely in OAuth scenari
 
 Anyway, the result in the Policy database is this POP:
 
-![](../assets/img/webseal_aznapi/pop_requires.png)
+![](/assets/img/webseal_aznapi/pop_requires.png)
 
 And I can just add this POP to an Object in my WebSEAL ObjectSpace:
 
-![](../assets/img/webseal_aznapi/pop_attached_to_jct1.png)
+![](/assets/img/webseal_aznapi/pop_attached_to_jct1.png)
 
 Now I can see that my user1 would not have access , if the customAttribute is not present.
 The `attributes` output gives an indication why the user doesn't have access (`	{"AZN_PERMINFO_FAIL_REASON":"268809260"}`).
 
-![](../assets/img/webseal_aznapi/aclchecker_no_access.png)
+![](/assets/img/webseal_aznapi/aclchecker_no_access.png)
 
 And if the customAttribute is there, my user1 will have access !
 

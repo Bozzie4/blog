@@ -6,6 +6,7 @@
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
-    <orderEntry type="module" module-name="isam-liberty-jwt" />
+    <orderEntry type="module" module-name="verify-access-quick-docs" />
+    <orderEntry type="module" module-name="blog_assets" />
   </component>
 </module>
