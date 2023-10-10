@@ -74,7 +74,9 @@ You need:
 - aznapi.js : the javascript code that performs the actual call to WebSEAL (using the Fetch API)
 - aclchecker.html : the html file to open
 
+
 You will probably want to change the WebSEAL Object name to match your situation.
+
 
 I put both these files in the `pkmspublic` folder in the Management Root.
 
@@ -85,9 +87,12 @@ This means the files are accessible by unauthenticated users (no ACL is necessar
 # Example : POP
 
 I created a POP through WebSEAL's API Access Control Policies.
+
 ![](/assets/img/webseal_aznapi/pop_api_access_control.png)
 
 This is an example of a custom attribute that should be part of the user's credential before he's granted access.
+
+
 This is similar to IAG's authorization model (https://docs.verify.ibm.com/gateway/docs/yaml-authorization-rules), which is more 
 geared towards using any attribute in a credential as is likely in OAuth scenarios.
 
@@ -95,16 +100,26 @@ Anyway, the result in the Policy database is this POP:
 
 ![](/assets/img/webseal_aznapi/pop_requires.png)
 
+
 And I can just add this POP to an Object in my WebSEAL ObjectSpace:
+
 
 ![](/assets/img/webseal_aznapi/pop_attached_to_jct1.png)
 
-Now I can see that my user1 would not have access , if the customAttribute is not present.
+
+Now I can veriy that my user1 would not have access , if the customAttribute is not present.
+The application is available on <https://webseal.hostname.tld/pkmspublic/aclchecker.html>.
+
 The `attributes` output gives an indication why the user doesn't have access (`	{"AZN_PERMINFO_FAIL_REASON":"268809260"}`).
+
 
 ![](/assets/img/webseal_aznapi/aclchecker_no_access.png)
 
-And if the customAttribute is there, my user1 will have access !
+
+And if the customAttribute is there, I know my user1 will have access !
+
+![](/assets/img/webseal_aznapi/aclchecker_access.png)
+
 
 # Future enhancements
 
