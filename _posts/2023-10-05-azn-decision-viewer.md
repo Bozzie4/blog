@@ -68,7 +68,7 @@ http-rsp-header = Content-Security-Policy:TEXT{default-src 'self'; script-src 's
 
 ### Upload the wrapper application to WebSEAL
 
-The source files of the application are here: <https://github.com/Bozzie4/blog_assets/tree/main/Isva_Carbon_Pages>.
+The source files of the application are here: <https://github.com/Bozzie4/blog_assets/tree/main/anapi/Isva_Carbon_Pages>.
 
 You need:
 - aznapi.js : the javascript code that performs the actual call to WebSEAL (using the Fetch API)
@@ -93,7 +93,7 @@ I created a POP through WebSEAL's API Access Control Policies.
 This is an example of a custom attribute that should be part of the user's credential before he's granted access.
 
 
-This is similar to IAG's authorization model (https://docs.verify.ibm.com/gateway/docs/yaml-authorization-rules), which is more 
+This is similar to IAG's authorization model (<https://docs.verify.ibm.com/gateway/docs/yaml-authorization-rules>), which is more 
 geared towards using any attribute in a credential as is likely in OAuth scenarios.
 
 Anyway, the result in the Policy database is this POP:
@@ -131,7 +131,7 @@ This application should just fill in the correct technical details for the user:
 
 # IBM Application Gateway
 
-The same local app is also a part of IAG (https://docs.verify.ibm.com/gateway/docs/yaml-server-local_applications-azn_decision).
+The same local app is also a part of IAG (<https://docs.verify.ibm.com/gateway/docs/yaml-server-local_applications-azn_decision>).
 This means that we can use this same simple application , to check authorizations on IAG as well !
 
 
