@@ -68,9 +68,10 @@ http-rsp-header = Content-Security-Policy:TEXT{default-src 'self'; script-src 's
 
 ### Upload the wrapper application to WebSEAL
 
-The source files of the application are here: <https://github.com/Bozzie4/blog_assets/tree/main/anapi/Isva_Carbon_Pages>.
+The source files of the application are here: <https://github.com/Bozzie4/blog_assets/tree/main/Isva_Carbon_Pages/aznapi>.
 
 You need:
+
 - aznapi.js : the javascript code that performs the actual call to WebSEAL (using the Fetch API)
 - aclchecker.html : the html file to open
 
@@ -108,7 +109,7 @@ And I can just add this POP to an Object in my WebSEAL ObjectSpace:
 
 
 Now I can veriy that my user1 would not have access , if the customAttribute is not present.
-The application is available on <https://webseal.hostname.tld/pkmspublic/aclchecker.html>.
+The application is available on <https://mywebseal.domain.tld/pkmspublic/aclchecker.html>.
 
 The `attributes` output gives an indication why the user doesn't have access (`	{"AZN_PERMINFO_FAIL_REASON":"268809260"}`).
 
