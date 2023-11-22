@@ -132,7 +132,7 @@ This application should just fill in the correct technical details for the user:
 
 # IBM Application Gateway
 
-The same local app is also a part of IAG (<https://docs.verify.ibm.com/gateway/docs/yaml-server-local_applications-azn_decision>).
+The same local app is also a part of IAG (<https://www.ibm.com/docs/en/iag/23.10.0?topic=server-local-applicationsauthorization-decision>).
 This means that we can use this same simple application , to check authorizations on IAG as well !
 
 
