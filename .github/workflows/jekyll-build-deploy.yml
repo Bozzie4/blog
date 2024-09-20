@@ -27,7 +27,7 @@ jobs:
     steps:
     - uses: actions/download-artifact@v4
       with:
-        name: downloadedfiles
+        name: build
         path: build
     - name: Prepare SSH key and known hosts
       run: |
