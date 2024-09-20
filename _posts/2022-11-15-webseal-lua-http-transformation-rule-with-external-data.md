@@ -98,6 +98,8 @@ end
 The lua script reads the configuration data and then matches the current url of the request in WebSEAL with the `url` value.
 If there's a match, a header `X-LUA-Processed` is added to be sent to the backend (useless, I know, but this merely shows the concept).
 
+**Update**: lua-http does not specifically support TLS, and ssl enabled connections will only work when you have a certificate signed by a global public CA.
+
 ## Test the rule
 
 ### Prepare context.yaml
