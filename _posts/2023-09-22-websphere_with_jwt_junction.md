@@ -115,8 +115,12 @@ I've created 2 certificates in my reverse proxy's `pdsrv` keystore, and exported
 
 ![pdsrv_certificates.png](/assets/img/pdsrv_certificates.png)
 
-**Note:**  These need to be added (or at least the public keys) to the WebSphere's NodeDefaultTrustStore.
-(This is already part of the ContainerFile build)
+These need to be added (or at least the public keys) to the WebSphere's NodeDefaultTrustStore.
+(This is already part of the ContainerFile build).
+
+Or better put, WebSphere needs 1 of these 2 signer certificates:
+- if you use the jwks.json endpoint, WebSphere needs the `default` signer to be able to contact to endpoint using https.
+- if you don't use the jwks.json endpoint, WebSphere needs the `signer` key.
 
 **Note:**  It should not be necessary to include the `signer` key, this is the public key for the key that will be used to sign the jwt.
 This key should be available through jwks.json (the local app), but for some reason, WebSphere cannot handle a JWK Set document that does not contain a `use` claim.
