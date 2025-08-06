@@ -20,10 +20,10 @@ Enter Proton mail !
 
 These Swiss guys (and/or girls) pride themselves on privacy and security, so that sounded good.
 
-https://proton.me/
+<https://proton.me/>
 
 Use this referal link if you want to sign up :
-https://pr.tn/ref/YRGNC3PGD360
+<https://pr.tn/ref/YRGNC3PGD360>
 
 
 # Migration
