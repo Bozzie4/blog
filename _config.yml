@@ -44,12 +44,12 @@ theme: minima
 #theme: minimal-mistakes-jekyll # blah
 plugins:
   #- match_regex
-  #- jekyll-paginate-v2
-  - jekyll-paginate
+  - jekyll-paginate-v2
+  # - jekyll-paginate
   - jekyll-feed
   - jekyll-sitemap
   - jekyll-seo-tag
-  # - jekyll-archives
+  - jekyll-archives
 
 # Exclude from processing.
 # The following items will not be processed, by default.
